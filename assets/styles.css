@@ -335,7 +335,7 @@ figure.review { margin: 0; }
 .pinfo h3 { font-family: var(--sans); font-size: var(--fs-14); font-weight: 600; letter-spacing: 0; color: var(--ink); margin: 0 0 8px; }
 .pinfo p { margin: 0; font-size: var(--fs-16); line-height: 1.6; color: var(--ink-2); max-width: 46ch; }
 @media (max-width: 960px) {
-  .faq__head, .faq__list { grid-column: 1 / -1; grid-row: auto; position: static; } .pinfo { grid-template-columns: 1fr; } }
+  .pinfo { grid-template-columns: 1fr; } }
 @media (max-width: 600px) { .pinfo { grid-template-columns: 1fr; } .pinfo > div { padding: var(--s2) 0; } }
 .calc { grid-column: 1 / -1; background: var(--surface); border-radius: var(--r); padding: var(--s5) clamp(20px, 3vw, 48px); display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--s3) var(--gap); }
 .calc h3 { grid-column: 1 / -1; font-family: var(--display); font-weight: 600; font-size: var(--fs-24); letter-spacing: -0.01em; color: var(--ink); }
@@ -537,7 +537,7 @@ figure.review { margin: 0; }
   .about__text, .about__media { grid-column: 1 / -1; }
   .prices__head, .prices__table { grid-column: 1 / -1; }
   .two__a, .two__b { grid-column: 1 / -1; }
-  .faq__head, .faq__list { grid-column: 1 / -1; }
+  .faq__head, .faq__list { grid-column: 1 / -1; grid-row: auto; position: static; }
   .contact__main, .contact__map { grid-column: 1 / -1; }
   .map { min-height: 360px; }
   .contact__info { max-width: 620px; }
