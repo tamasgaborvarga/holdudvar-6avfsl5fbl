@@ -151,6 +151,10 @@ a { color: inherit; }
   transition: border-color .2s ease, color .2s ease;
 }
 .lang-btn:hover { border-color: var(--accent); color: var(--accent); }
+/* a nyelvváltó link (a, nem button): a .nav a / .nav ul a szabályok ne írják felül */
+.lang-btn { display: inline-flex; align-items: center; justify-content: center; text-decoration: none; }
+.nav a.lang-btn, .nav ul a.lang-btn { display: inline-flex; align-items: center; justify-content: center; padding: 0 10px; font: 600 var(--fs-13)/1 var(--display); letter-spacing: .02em; color: var(--ink); }
+.nav a.lang-btn:hover { color: var(--accent); }
 
 /* ---------- gombok, linkek, chipek ---------- */
 .btn {
@@ -407,12 +411,7 @@ figure.review { margin: 0; }
 .two__b { grid-column: 7 / span 6; }
 .two h2 + p { margin-top: var(--s3); }
 .two .facts { margin-top: var(--s4); }
-.faq__brief { margin-top: var(--s5); font-size: var(--fs-16); }
-.faq__rules { margin-top: var(--s3); }
-.faq__rules > div { grid-template-columns: 96px 1fr; }
-.faq__rules dd { font-size: var(--fs-14); }
 .faq__facts { margin-top: 12px; }
-@media (max-width: 600px) { .hr-extra { display: none; } }
 .sub { margin-top: var(--s5); }
 .sub h3 { font-size: var(--fs-18); letter-spacing: -0.01em; margin-bottom: var(--s2); font-weight: 600; }
 
@@ -423,7 +422,8 @@ figure.review { margin: 0; }
 .faq__head p { margin-top: var(--s3); color: var(--muted); }
 .faq__list { grid-column: 6 / span 7; grid-row: 1; }
 .faq__group + .faq__group { margin-top: var(--s6); }
-.faq__group h3 { font-size: var(--fs-24); margin-bottom: var(--s2); }
+.faq__group h3 { font-size: var(--fs-24); margin-bottom: var(--s2); display: flex; align-items: center; gap: 12px; }
+.faq__group h3 .ic { width: 24px; height: 24px; }
 .faq details { border-bottom: 1px solid var(--line-2); }
 .faq__group h3 + details { border-top: 1px solid var(--line-2); }
 .faq summary {
@@ -584,11 +584,11 @@ figure.review { margin: 0; }
   .nav ul a { display: block; padding: 16px 0; font-family: var(--display); font-weight: 600; font-size: 22px; letter-spacing: -0.015em; line-height: 1.2; color: var(--ink); }
   .nav ul a[aria-current="true"] { color: var(--accent); }
   .logo { font-size: 19px; }
-  .tools .lang-btn { display: none; }
+  .tools .lang-btn, .nav .tools a.lang-btn { display: none; }
   .nav ul li.nav-tools { display: flex; align-items: center; gap: 12px; padding-top: var(--s3); border-top: 0; }
   .nav ul a.nav-call { display: inline-flex; flex: 1; padding: 0 22px; font-family: var(--sans); font-weight: 500; font-size: 16px; letter-spacing: 0; color: var(--on-accent); }
   .nav-call .ic { stroke: currentColor; }
-  .nav-tools .lang-btn { height: 40px; min-width: 52px; font-size: var(--fs-14); }
+  .nav-tools .lang-btn, .nav ul .nav-tools a.lang-btn { height: 40px; min-width: 52px; font-size: var(--fs-14); }
 }
 @media (max-width: 960px) {
 }
@@ -705,7 +705,7 @@ a, button, summary, select, label { touch-action: manipulation; }
   .f-bottom ul { gap: 0 var(--s3); }
   /* nyitott menü: teljes magasság, a lap mögötte nem görög */
   .nav ul { height: calc(100dvh - var(--header-h)); overflow-y: auto; overscroll-behavior: contain; }
-  .nav-tools .lang-btn { height: 44px; }
+  .nav-tools .lang-btn, .nav ul .nav-tools a.lang-btn { height: 44px; }
   html.menu-open { overflow: hidden; }
 }
 
