@@ -603,6 +603,15 @@ figure.review { margin: 0; }
   .btns .btn { width: 100%; }
 }
 
+/* ---------- zöld nyitókép: a fejléc a lap tetején a nyitóképpel egy színű, görgetve visszavált ---------- */
+body:has(.hero.section--green) .site-header:not(.is-scrolled):not(.is-open) {
+  --bg: #3F5E4B; --ink: #F5F3EE; --muted: #C9D3CB; --line: rgba(245, 243, 238, .22); --line-2: rgba(245, 243, 238, .38); --accent: #F5F3EE;
+  color: var(--ink);
+}
+.site-header { transition: border-color .2s ease, background-color .25s ease; }
+.hero.section--green { padding-top: var(--s6); }
+.hero.section--green .hero__media .ph { box-shadow: 0 30px 60px -30px var(--shadow); }
+
 /* ---------- galéria: kategória-navigáció ---------- */
 .gal-nav { margin: calc(-1 * var(--s2)) 0 var(--s5); }
 .gal-nav__list { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0; padding: 0; }
