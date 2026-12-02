@@ -42,6 +42,18 @@
   var lb = document.getElementById('lightbox');
   var items = Array.prototype.slice.call(document.querySelectorAll('#galeria [data-lb]'));
   var cur = 0;
+  // asztalon a nyilak a kép két oldalán függőlegesen középen, a bezárás a jobb oldali oszlopban a kép tetejéhez igazítva — mind 20 px-re a képtől
+  var lbWide = window.matchMedia('(min-width: 601px)');
+  function placeLb() {
+    if (!lb || !lb.open) return;
+    var im = lb.querySelector('.lb__img'), bs = ['.lb__prev', '.lb__next', '.lb__close'].map(function (q) { return lb.querySelector(q); });
+    if (!im || !lbWide.matches) { bs.forEach(function (b) { b.style.cssText = ''; }); return; }
+    var r = im.getBoundingClientRect(), g = 20, w = 48, cy = r.top + r.height / 2 - w / 2;
+    bs[0].style.cssText = 'left:' + Math.max(8, r.left - g - w) + 'px;top:' + cy + 'px;transform:none';
+    bs[1].style.cssText = 'left:' + Math.min(window.innerWidth - w - 8, r.right + g) + 'px;right:auto;top:' + cy + 'px;transform:none';
+    bs[2].style.cssText = 'left:' + Math.min(window.innerWidth - w - 8, r.right + g) + 'px;right:auto;top:' + r.top + 'px';
+  }
+  window.addEventListener('resize', placeLb);
   function showLb(i) {
     cur = (i + items.length) % items.length;
     var a = items[cur], im = a.querySelector('img');
@@ -55,6 +67,7 @@
     big.alt = im.alt;
     lb.querySelector('.lb__text').textContent = im.alt;
     lb.querySelector('.lb__num').textContent = (cur + 1) + ' / ' + items.length;
+    if (big.complete && big.naturalWidth) placeLb(); else big.onload = placeLb;
     [cur - 1, cur + 1].forEach(function (j) { new Image().src = items[(j + items.length) % items.length].getAttribute('href'); });
   }
   if (lb && items.length && typeof lb.showModal === 'function') {
@@ -271,7 +284,47 @@
         li.appendChild(l); li.appendChild(r); oLines.appendChild(li);
       });
     };
-    renderCalc = compute;
+    // az Üzenet mező a kalkulátor adataiból magától megfogalmazódik; ha a vendég átírja, onnantól nem írjuk felül
+    var fMsg = document.getElementById('f-message'), msgDirty = false, autoMsg = '';
+    if (fMsg) fMsg.addEventListener('input', function () { msgDirty = fMsg.value.trim() !== '' && fMsg.value !== autoMsg; });
+    var MON = { hu: ['január', 'február', 'március', 'április', 'május', 'június', 'július', 'augusztus', 'szeptember', 'október', 'november', 'december'],
+      en: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'] };
+    // időszak tömören: 2027. július 5–7. / 2027. július 30. – augusztus 2. ; 5–7 July 2027 / 30 July – 2 August 2027
+    var range = function (a, b) {
+      var x = parse(a), y = parse(b), sy = x.getFullYear() === y.getFullYear(), sm = sy && x.getMonth() === y.getMonth();
+      if (lang() === 'en') {
+        var E = function (d, m, yr) { return d.getDate() + (m ? ' ' + MON.en[d.getMonth()] : '') + (yr ? ' ' + d.getFullYear() : ''); };
+        return sm ? x.getDate() + '–' + E(y, 1, 1) : E(x, 1, !sy) + ' – ' + E(y, 1, 1);
+      }
+      var H = function (d, yr, m) { return (yr ? d.getFullYear() + '. ' : '') + (m ? MON.hu[d.getMonth()] + ' ' : '') + d.getDate(); };
+      return sm ? H(x, 1, 1) + '–' + y.getDate() + '.' : H(x, 1, 1) + '. – ' + H(y, !sy, 1) + '.';
+    };
+    var who = function (x) {
+      var en = lang() === 'en', t = [x.ad + (en ? (x.ad === 1 ? ' adult' : ' adults') : ' felnőtt')];
+      if (x.ch) t.push(x.ch + (en ? (x.ch === 1 ? ' child' : ' children') + ' aged 2–6' : ' gyermek 2–6 éves'));
+      if (x.inf) t.push(x.inf + (en ? (x.inf === 1 ? ' child' : ' children') + ' aged 0–2' : ' gyermek 0–2 éves'));
+      return t.join(', ');
+    };
+    var writeMsg = function () {
+      if (!fMsg || msgDirty) return;
+      var L = lang(), m = CT[L], list = chosen(), t = '';
+      if (list.length && cIn.value && cOut.value && cOut.value > cIn.value) {
+        var n = Math.round((parse(cOut.value) - parse(cIn.value)) / 864e5);
+        var apts = list.map(function (x) { return x.name + (L === 'en' ? ' apartment: ' : ' apartman: ') + who(x); }).join('; ');
+        if (L === 'en') {
+          t = 'I would like to enquire about a stay for ' + range(cIn.value, cOut.value) + ' (' + n + ' nights). ' + apts + '. ' +
+            (lastTotal ? 'The estimated price according to the calculator is ' + fmt(lastTotal) + '. ' : 'Please send me the price in an offer. ') +
+            'Could you let me know whether these dates are available?';
+        } else {
+          t = 'Szeretnék érdeklődni a ' + range(cIn.value, cOut.value) + ' közötti időszakra (' + n + ' éjszaka). ' + apts + '. ' +
+            (lastTotal ? 'A kalkulátor szerinti becsült szállásdíj ' + fmt(lastTotal) + '. ' : 'Az árat kérem ajánlatban. ') +
+            'Kérem, jelezzék, hogy szabad-e az időpont.';
+        }
+      }
+      autoMsg = t.replace(/ /g, ' ');
+      fMsg.value = autoMsg;
+    };
+    renderCalc = function () { compute(); writeMsg(); };
     var today = new Date(); today.setMinutes(today.getMinutes() - today.getTimezoneOffset());
     cIn.min = cOut.min = today.toISOString().slice(0, 10);
     cIn.addEventListener('change', function () {
@@ -369,7 +422,11 @@
       var en = lang() === 'en';
       var rows = [
         en ? 'Dear Holdudvar Guesthouse,' : 'Kedves Holdudvar Vendégház!',
-        en ? 'I would like to enquire about the following stay:' : 'Az alábbi időpontra szeretnék érdeklődni:',
+        '',
+        v('f-message') || (en ? 'I would like to enquire about the following stay.' : 'Az alábbi időpontra szeretnék érdeklődni.'),
+        '',
+        (en ? 'Kind regards,' : 'Üdvözlettel:'),
+        v('f-name'),
         '',
         '=== FOGLALASI ERDEKLODES ===',
         'Érkezés / Arrival: ' + c.arrive,
@@ -391,9 +448,7 @@
         'Név / Name: ' + v('f-name'),
         'E-mail: ' + v('f-email'),
         'Nyelv / Language: ' + lang(),
-        '=== VEGE ===',
-        '',
-        (lang() === 'en' ? 'Message: ' : 'Üzenet: ') + (v('f-message') || '-')
+        '=== VEGE ==='
       );
       var body = rows.join('\n');
       var subj = 'Foglalási érdeklődés ' + c.arrive + ' - ' + c.depart + ' | ' + c.list.map(function (x) { return x.name; }).join(', ');

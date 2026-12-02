@@ -230,8 +230,8 @@ a.ph:focus-visible { outline-offset: 4px; border-radius: var(--r); }
 .lb { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: rgba(18, 22, 19, .94); color: #F5F3EE; }
 .lb::backdrop { background: rgba(18, 22, 19, .94); }
 .lb[open] { display: grid; place-items: center; }
-.lb__fig { margin: 0; display: grid; gap: 14px; justify-items: center; padding: 64px 72px 32px; max-width: 100%; }
-.lb__img { max-width: min(1600px, calc(100vw - 144px)); max-height: calc(100dvh - 150px); width: auto; height: auto; border-radius: var(--r); }
+.lb__fig { margin: 0; display: grid; gap: 14px; justify-items: center; padding: 64px 92px 32px; max-width: 100%; }
+.lb__img { max-width: min(1600px, calc(100vw - 184px)); max-height: calc(100dvh - 150px); width: auto; height: auto; border-radius: var(--r); }
 .lb__cap { font-size: var(--fs-14); color: #C9D3CB; text-align: center; max-width: 60ch; }
 .lb__num { color: #9AA59C; margin-left: 8px; white-space: nowrap; }
 .lb__btn {
