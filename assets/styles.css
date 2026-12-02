@@ -412,6 +412,7 @@ figure.review { margin: 0; }
 #hazirend .two__b .facts { margin-top: 0; }
 @media (min-width: 961px) { #hazirend .facts > div { grid-template-columns: 160px 1fr; } }
 .faq__facts { margin-top: 12px; }
+@media (max-width: 600px) { .hr-extra { display: none; } }
 .sub { margin-top: var(--s5); }
 .sub h3 { font-size: var(--fs-18); letter-spacing: -0.01em; margin-bottom: var(--s2); font-weight: 600; }
 
