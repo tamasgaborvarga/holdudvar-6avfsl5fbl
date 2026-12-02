@@ -20,6 +20,7 @@ PHOTOS = [
 ]
 
 INK, IVORY = "#202321", "#F5F3EE"
+ICON_BG, ICON_FG = "#3F5E4B", "#FFFFFF"  # favikon: zöld alap, fehér H (user, 2026-12-02)
 
 
 def photos():
@@ -58,8 +59,8 @@ def icons(ttf):
     tx = (32 - gw * s) / 2 - x0 * s
     ty = (32 + gh * s) / 2 + y0 * s
     svg = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">'
-           f'<rect width="32" height="32" rx="6" fill="{INK}"/>'
-           f'<path fill="{IVORY}" transform="translate({tx:.3f} {ty:.3f}) scale({s:.5f} {-s:.5f})" d="{d}"/></svg>')
+           f'<rect width="32" height="32" rx="6" fill="{ICON_BG}"/>'
+           f'<path fill="{ICON_FG}" transform="translate({tx:.3f} {ty:.3f}) scale({s:.5f} {-s:.5f})" d="{d}"/></svg>')
     (ROOT / "favicon.svg").write_text(svg, encoding="utf-8")
 
     # raszter: ugyanaz a körvonal Pillow-poligonként (a H csak egyenes szakaszokból áll)
@@ -78,10 +79,10 @@ def icons(ttf):
         k = 4; px = size * k
         big = Image.new("RGBA", (px, px), (0, 0, 0, 0))
         dr = ImageDraw.Draw(big)
-        dr.rounded_rectangle([0, 0, px - 1, px - 1], radius=radius * k, fill=INK)
+        dr.rounded_rectangle([0, 0, px - 1, px - 1], radius=radius * k, fill=ICON_BG)
         f = px / 32
         for c in contours:
-            dr.polygon([((tx + x * s) * f, (ty - y * s) * f) for x, y in c], fill=IVORY)
+            dr.polygon([((tx + x * s) * f, (ty - y * s) * f) for x, y in c], fill=ICON_FG)
         return big.resize((size, size), Image.LANCZOS)
     raster(180, 0).convert("RGB").save(ICONS / "apple-touch-icon.png")
     r48 = raster(48, 9)
