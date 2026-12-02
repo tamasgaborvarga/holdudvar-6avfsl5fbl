@@ -10,7 +10,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 V2 = ROOT / "tools" / "forras"  # a v2 jogi oldalai, átmásolva
-INDEX = (ROOT / "index.html").read_text(encoding="utf-8")
+SRC = ROOT / "tools" / "src"  # kétnyelvű forrás; a nyilvános oldalakat tools/build_lang.py készíti
+INDEX = (SRC / "index.html").read_text(encoding="utf-8")
 
 head_end = INDEX.index("<script type=\"application/ld+json\">")
 HEAD = INDEX[:head_end]
@@ -60,5 +61,5 @@ for slug, (hu, en, thu, ten) in PAGES.items():
         + '<div class="legal__body">\n' + body.strip() + "\n</div>\n</div></div>\n</main>\n\n"
         + footer
     )
-    (ROOT / f"{slug}.html").write_text(page, encoding="utf-8")
+    (SRC / f"{slug}.html").write_text(page, encoding="utf-8")
     print(slug, len(page), "KITÖLTENDŐ:", page.count("KITÖLTENDŐ"))

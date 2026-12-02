@@ -8,13 +8,13 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = path.resolve(process.argv[2] || 'shots');
-const PAGES = process.argv.slice(3).length ? process.argv.slice(3) : ['index.html', 'impresszum.html', 'adatkezeles.html'];
+const PAGES = process.argv.slice(3).length ? process.argv.slice(3) : ['index.html', 'impresszum.html', 'adatkezeles.html', 'en/index.html', 'en/impresszum.html', 'en/adatkezeles.html'];
 const CHROME = 'C:/Program Files/Google/Chrome/Application/chrome.exe';
 fs.mkdirSync(OUT, { recursive: true });
 
 const TYPES = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.webp': 'image/webp', '.png': 'image/png', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml', '.ico': 'image/x-icon' };
 const server = http.createServer((req, res) => {
-  const p = path.join(ROOT, decodeURIComponent(new URL(req.url, 'http://x').pathname));
+  let p = path.join(ROOT, decodeURIComponent(new URL(req.url, 'http://x').pathname)); if (p.endsWith(path.sep) || (fs.existsSync(p) && fs.statSync(p).isDirectory())) p = path.join(p, 'index.html');
   fs.stat(p, (err, st) => {
     if (err || !st.isFile()) { res.writeHead(404); return res.end('404'); }
     res.writeHead(200, { 'Content-Type': TYPES[path.extname(p)] || 'application/octet-stream' });
@@ -72,7 +72,7 @@ for (const page of PAGES) {
       await send('Emulation.setDeviceMetricsOverride', { width, height: h, deviceScaleFactor: 1, mobile: width < 500 });
       await sleep(500);
       const shot = await send('Page.captureScreenshot', { format: 'png', captureBeyondViewport: false });
-      const file = path.join(OUT, `${page.replace('.html', '')}-${width}-${theme}.png`);
+      const file = path.join(OUT, `${page.replace('.html', '').replace('/', '_')}-${width}-${theme}.png`);
       fs.writeFileSync(file, Buffer.from(shot.result.data, 'base64'));
       report.push({ page, width, theme: info.theme, hscroll: info.sw > info.iw, sw: info.sw, imgs: info.imgs, broken: info.broken, over: info.over, galOverlap: info.galOverlap, console: [...logs] });
     }
@@ -106,12 +106,13 @@ await send('Page.navigate', { url: `http://127.0.0.1:${PORT}/index.html` });
 await sleep(1000);
 const lbinfo = await evalJs(`(async()=>{document.querySelector('[data-lb="felhold-etkezo"]').click();await new Promise(r=>setTimeout(r,200));
   document.querySelector('.lb__next').click();const im=document.querySelector('.lb__img');await new Promise(r=>{if(im.complete&&im.naturalWidth)r();else im.onload=r;setTimeout(r,3000)});
-  const before=document.querySelector('.lb__cap').textContent;document.querySelector('[data-lang-toggle]').click();
-  return {open:document.getElementById('lightbox').open,cap:before,capEn:document.querySelector('.lb__cap').textContent,nw:im.naturalWidth,lang:document.documentElement.lang}})()`);
+  return {open:document.getElementById('lightbox').open,cap:document.querySelector('.lb__cap').textContent,nw:im.naturalWidth,lang:document.documentElement.lang}})()`);
 await sleep(300);
 fs.writeFileSync(path.join(OUT, 'index-1440-lightbox.png'), Buffer.from((await send('Page.captureScreenshot', { format: 'png' })).result.data, 'base64'));
-await evalJs(`localStorage.removeItem('holdudvar_lang')`);
 report.push({ lbinfo });
+await send('Page.navigate', { url: `http://127.0.0.1:${PORT}/en/` });
+await sleep(800);
+report.push({ lbEn: await evalJs(`(async()=>{document.querySelector('[data-lb="felhold-etkezo"]').click();await new Promise(r=>setTimeout(r,200));return {cap:document.querySelector('.lb__cap').textContent,lang:document.documentElement.lang,title:document.title}})()`) });
 console.log(JSON.stringify(report, null, 1));
 ws.close(); chrome.kill(); server.close();
 setTimeout(() => { try { fs.rmSync(prof, { recursive: true, force: true }); } catch {} process.exit(0); }, 800);

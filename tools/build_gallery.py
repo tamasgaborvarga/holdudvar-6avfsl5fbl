@@ -124,7 +124,7 @@ LIGHTBOX = '''<!-- NAGYITO:START -->
 
 
 def main():
-    p = ROOT / "index.html"
+    p = ROOT / "tools" / "src" / "index.html"  # kétnyelvű forrás; a nyilvános oldalakat tools/build_lang.py készíti
     s = p.read_text(encoding="utf-8")
     # apartman-képek: a split__media tartalma az apartman <article>-jében
     for apt, aid in (("Telihold", "apt-telihold"), ("Félhold", "apt-felhold"), ("Holdfény", "apt-holdfeny")):
