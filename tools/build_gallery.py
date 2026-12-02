@@ -3,6 +3,7 @@
 Idempotens: a <!-- GALERIA:START/END --> és <!-- APT-MEDIA:<név> --> jelölők közti részt cseréli.
 Futtatás:  py tools/build_gallery.py
 """
+import unicodedata
 import re
 from pathlib import Path
 from PIL import Image
@@ -85,8 +86,16 @@ def gallery():
            '        <h2 id="gal-title"><span lang="hu">Galéria</span><span lang="en">Gallery</span></h2>',
            f'        <p><span lang="hu">{N} fotó az apartmanokról, a kertről és a teraszról.</span><span lang="en">{N} photos of the apartments, the garden and the terrace.</span></p>',
            '      </div>']
+    # kategória-navigáció: ugrás a csoportokra (a meglévő csoportnevekkel)
+    slug = lambda t: "gal-" + "".join(c for c in unicodedata.normalize("NFD", t.lower()) if c.isalnum() and ord(c) < 128)
+    nav = ['      <nav class="gal-nav reveal" aria-label="Galéria kategóriák" data-en-aria="Gallery categories"><ul class="gal-nav__list">']
+    for hu, en, names in GROUPS:
+        lab = f'<span lang="hu">{hu}</span><span lang="en">{en}</span>' if hu != en else hu
+        nav.append(f'        <li><a href="#{slug(hu)}">{lab} <span class="gal-count">{len(names)}</span></a></li>')
+    nav.append('      </ul></nav>')
+    out += nav
     for gi, (hu, en, names) in enumerate(GROUPS):
-        out.append(f'      <div class="gal-group{" gal-group--flip" if gi % 2 else ""} reveal">')
+        out.append(f'      <div class="gal-group{" gal-group--flip" if gi % 2 else ""} reveal" id="{slug(hu)}">')
         out.append(f'        <h3><span lang="hu">{hu}</span><span lang="en">{en}</span> <span class="gal-count">{len(names)}</span></h3>' if hu != en
                    else f'        <h3>{hu} <span class="gal-count">{len(names)}</span></h3>')
         out.append(f'        <ul class="gal gal--{len(names)}">')

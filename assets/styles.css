@@ -566,7 +566,7 @@ figure.review { margin: 0; }
   .site-header.is-open .nav ul { display: flex; }
   .site-header.is-open { border-bottom-color: var(--line); }
   .nav ul li { border-top: 1px solid var(--line); }
-  .nav ul a { display: block; padding: 16px 0; font-size: var(--fs-18); color: var(--ink); }
+  .nav ul a { display: block; padding: 16px 0; font-family: var(--display); font-weight: 600; font-size: 22px; letter-spacing: -0.015em; line-height: 1.2; color: var(--ink); }
   .nav ul a[aria-current="true"] { color: var(--accent); }
   .logo { font-size: 19px; }
   .tools .lang-btn { display: none; }
@@ -601,6 +601,40 @@ figure.review { margin: 0; }
   .logo { font-size: 18px; }
   .facts > div { grid-template-columns: 1fr; gap: 0; }
   .btns .btn { width: 100%; }
+}
+
+/* ---------- galéria: kategória-navigáció ---------- */
+.gal-nav { margin: calc(-1 * var(--s2)) 0 var(--s5); }
+.gal-nav__list { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0; padding: 0; }
+.gal-nav a {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 18px;
+  border: 1px solid var(--line-2); border-radius: 999px; font-size: var(--fs-14); color: var(--ink); text-decoration: none;
+  transition: border-color .2s ease, color .2s ease, background-color .2s ease;
+}
+.gal-nav a:hover { border-color: var(--accent); color: var(--accent); }
+.gal-nav .gal-count { margin-left: 0; }
+.gal-group { scroll-margin-top: calc(var(--header-h) + var(--s3)); }
+
+/* ---------- asztali kompozíció (1100 px felett; tablet és mobil változatlan) ---------- */
+@media (min-width: 1100px) {
+  /* nyitókép: a fotó szélesebb, a szöveg mellette szellősebb */
+  .hero__text { grid-column: 1 / span 5; }
+  .hero__media { grid-column: 6 / span 7; }
+  .hero__text .lead { max-width: 36ch; }
+  /* árak: balra tarifák és feltételek, jobbra a kalkulátor */
+  .prices { align-items: start; row-gap: var(--s4); grid-template-rows: auto auto 1fr; }
+  .prices__head, .prices__table, .pinfo { grid-column: 1 / span 5; }
+  .prices__head { grid-row: 1; }
+  .prices__table { grid-row: 2; }
+  .pinfo { grid-row: 3; grid-template-columns: 1fr; margin-top: var(--s2); }
+  .pinfo > div { padding: var(--s3) 0; }
+  .calc { grid-column: 7 / span 6; grid-row: 1 / span 3; grid-template-columns: minmax(0, 1fr); padding: var(--s5) clamp(28px, 2.6vw, 44px); }
+  .calc__form, .calc__out, .calc__contact { grid-column: 1 / -1; }
+  .calc__out { min-height: 0; }
+  .calc__foot { flex-direction: column; align-items: stretch; }
+  .calc__foot .btn { align-self: flex-start; }
+  /* vélemények: kényelmes sorhossz a széles kártyákban */
+  .review blockquote p { max-width: 64ch; }
 }
 
 /* ---------- mobil: érintés (csak elrendezés/interakció, a szín- és betűrendszer változatlan) ---------- */
