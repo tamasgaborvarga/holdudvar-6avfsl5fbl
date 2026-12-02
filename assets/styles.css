@@ -449,7 +449,8 @@ figure.review { margin: 0; }
 .map__pin { width: 40px; height: 40px; fill: none; stroke: var(--accent); stroke-width: 1.5; }
 .map__addr { font-family: var(--display); font-weight: 600; font-size: var(--fs-24); letter-spacing: -0.01em; color: var(--ink); }
 .map__text { max-width: 44ch; font-size: var(--fs-14); color: var(--muted); }
-.map__consent .btn { margin-top: var(--s1); }
+.map__consent .btn { margin-top: var(--s1); flex-shrink: 0; }
+.map__consent > * { flex-shrink: 0; }
 .form { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s3) var(--gap); }
 .field { display: grid; gap: 8px; min-width: 0; }
 .field--full { grid-column: 1 / -1; }
@@ -540,6 +541,7 @@ figure.review { margin: 0; }
   .faq__head, .faq__list { grid-column: 1 / -1; grid-row: auto; position: static; }
   .contact__main, .contact__map { grid-column: 1 / -1; }
   .map { min-height: 360px; }
+  .map__consent { position: relative; min-height: 360px; }
   .contact__info { max-width: 620px; }
   .f-a, .f-b, .f-c { grid-column: span 6; }
   .f-a { grid-column: 1 / -1; }
@@ -599,6 +601,35 @@ figure.review { margin: 0; }
   .logo { font-size: 18px; }
   .facts > div { grid-template-columns: 1fr; gap: 0; }
   .btns .btn { width: 100%; }
+}
+
+/* ---------- mobil: érintés (csak elrendezés/interakció, a szín- és betűrendszer változatlan) ---------- */
+html { -webkit-tap-highlight-color: rgba(63, 94, 75, .12); }
+a, button, summary, select, label { touch-action: manipulation; }
+/* érintőképernyőn ne ragadjon be a hover-mozgás; helyette rövid lenyomás-visszajelzés */
+@media (hover: none) {
+  .ph:hover img { transform: none; }
+  .tlink:hover .tlink__a { transform: none; }
+  .btn--primary:active { background: var(--accent-strong); }
+  .btn--secondary:active, .lang-btn:active { border-color: var(--accent); color: var(--accent); }
+  .tlink:active, .inline-link:active, .faq summary:active, .nav ul a:active { color: var(--accent); }
+  .ph:active img { opacity: .88; }
+  .lb__btn:active { background: #3F5E4B; border-color: #3F5E4B; }
+}
+@media (max-width: 780px) {
+  /* legalább 44 px magas érintési felületek */
+  .site-header .logo { display: inline-block; padding: 8px 0; }
+  .tlink { display: inline-flex; align-items: center; min-height: 44px; }
+  .split__body .tlink, .contact__info .tlink { margin-top: var(--s3); }
+  .reviews__meta .inline-link { display: inline-block; padding: 12px 0; }
+  .facts dd a[href^="tel:"], .facts dd a[href^="mailto:"] { display: inline-flex; align-items: center; min-height: 44px; margin: -10px 0; }
+  .site-footer a { display: inline-block; padding: 10px 0; }
+  .site-footer p + p { margin-top: 0; }
+  .f-bottom ul { gap: 0 var(--s3); }
+  /* nyitott menü: teljes magasság, a lap mögötte nem görög */
+  .nav ul { height: calc(100dvh - var(--header-h)); overflow-y: auto; overscroll-behavior: contain; }
+  .nav-tools .lang-btn { height: 44px; }
+  html.menu-open { overflow: hidden; }
 }
 
 @media (prefers-reduced-motion: reduce) {

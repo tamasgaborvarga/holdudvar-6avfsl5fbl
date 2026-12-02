@@ -55,6 +55,7 @@
     big.alt = im.alt;
     lb.querySelector('.lb__text').textContent = im.alt;
     lb.querySelector('.lb__num').textContent = (cur + 1) + ' / ' + items.length;
+    [cur - 1, cur + 1].forEach(function (j) { new Image().src = items[(j + items.length) % items.length].getAttribute('href'); });
   }
   if (lb && items.length && typeof lb.showModal === 'function') {
     var keys = items.map(function (a) { return a.getAttribute('data-lb'); });
@@ -71,6 +72,18 @@
     lb.querySelector('.lb__next').addEventListener('click', function () { showLb(cur + 1); });
     lb.querySelector('.lb__close').addEventListener('click', function () { lb.close(); });
     lb.addEventListener('click', function (e) { if (e.target === lb) lb.close(); });
+    // ujjal lapozás: vízszintes húzás a nagyítóban (függőleges görgetést nem zavar)
+    var tx = null, ty = 0;
+    lb.addEventListener('touchstart', function (e) {
+      if (e.touches.length !== 1) { tx = null; return; }
+      tx = e.touches[0].clientX; ty = e.touches[0].clientY;
+    }, { passive: true });
+    lb.addEventListener('touchend', function (e) {
+      if (tx === null) return;
+      var t = e.changedTouches[0], dx = t.clientX - tx, dy = t.clientY - ty;
+      tx = null;
+      if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.3) showLb(cur + (dx < 0 ? 1 : -1));
+    }, { passive: true });
     lb.addEventListener('keydown', function (e) {
       if (e.key === 'ArrowLeft') { e.preventDefault(); showLb(cur - 1); }
       if (e.key === 'ArrowRight') { e.preventDefault(); showLb(cur + 1); }
@@ -88,6 +101,7 @@
   function setMenu(open) {
     if (!header || !mb) return;
     header.classList.toggle('is-open', open);
+    root.classList.toggle('menu-open', open);
     mb.setAttribute('aria-expanded', String(open));
   }
   if (mb) {
