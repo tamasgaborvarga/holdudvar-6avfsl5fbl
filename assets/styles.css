@@ -639,12 +639,14 @@ figure.review { margin: 0; }
 /* ---------- nyitókép telefonon: fotó felül, teljes szélességben; egy fő gomb ---------- */
 @media (max-width: 600px) {
   .hero.section--green { padding: 0 0 var(--s6); }
-  .hero .grid { row-gap: var(--s4); }
+  /* a fő gomb a legkisebb telefonon (360×640) is az első képernyőn legyen */
+  .hero .grid { row-gap: var(--s3); }
   .hero__media { grid-row: 1; margin: 0 calc(-1 * var(--gut)); }
-  .hero__media .ph, .hero.section--green .hero__media .ph { border-radius: 0; box-shadow: none; aspect-ratio: 4 / 3; }
+  .hero__media .ph, .hero.section--green .hero__media .ph { border-radius: 0; box-shadow: none; aspect-ratio: 16 / 10; }
   .hero__text { grid-row: 2; }
-  .hero__text .lead { margin-top: var(--s2); }
-  .hero__text .btns { margin-top: var(--s4); }
+  .hero h1 { font-size: clamp(34px, 9.6vw, 44px); }
+  .hero__text .lead { margin-top: 12px; font-size: 18px; line-height: 1.45; }
+  .hero__text .btns { margin-top: var(--s3); }
   .hero__text .btns .btn--primary { width: 100%; }
   .hero__text .btns .btn--secondary, .hero__addr { display: none; }
   .hero__place { margin-top: var(--s2); }
