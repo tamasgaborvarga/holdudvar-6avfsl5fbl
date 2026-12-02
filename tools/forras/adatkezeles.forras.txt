@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="hu" data-lang="hu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>document.documentElement.classList.add('js');try{var l=localStorage.getItem('holdudvar_lang');if(l){document.documentElement.setAttribute('data-lang',l);document.documentElement.lang=l}}catch(e){}</script>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta name="theme-color" content="#0A3834">
+<title>Adatkezelési tájékoztató — Holdudvar Vendégház</title>
+<meta name="description" content="A Holdudvar Vendégház adatkezelési tájékoztatója: a kapcsolatfelvételi űrlapon megadott személyes adatok kezelése, célja, jogalapja és az érintettek jogai.">
+<meta name="robots" content="noindex, follow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..500&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css">
+<link rel="canonical" href="https://holdudvarvendeghaz.hu/adatkezeles.html">
+</head>
+<body class="inner">
+<a class="skip-link" href="#main"><span data-lang-hu>Ugrás a tartalomhoz</span><span data-lang-en>Skip to content</span></a>
+
+<header class="nav nav--solid">
+  <div class="nav__inner">
+    <a class="brand" href="index.html" aria-label="Holdudvar Vendégház"><span class="brand__name">Holdudvar Vendégház</span></a>
+    <nav class="nav__links" data-i18n-label="Fő navigáció|Main navigation" aria-label="Fő navigáció">
+      <a class="nav__link" href="index.html"><span data-lang-hu>Kezdőlap</span><span data-lang-en>Home</span></a>
+      <a class="nav__link" href="apartmanok.html"><span data-lang-hu>Apartmanok</span><span data-lang-en>Apartments</span></a>
+      <a class="nav__link" href="galeria.html"><span data-lang-hu>Galéria</span><span data-lang-en>Gallery</span></a>
+      <a class="nav__link" href="kornyek.html"><span data-lang-hu>Környék</span><span data-lang-en>Surroundings</span></a>
+      <a class="nav__link" href="naptar.html"><span data-lang-hu>Naptár</span><span data-lang-en>Calendar</span></a>
+      <a class="nav__link" href="gyik.html"><span data-lang-hu>GYIK</span><span data-lang-en>FAQ</span></a>
+      <a class="nav__link" href="foglalas.html"><span data-lang-hu>Kapcsolat</span><span data-lang-en>Contact</span></a>
+    </nav>
+    <div class="nav__right">
+      <div class="lang-switch" role="group" aria-label="Nyelv / Language"><button type="button" data-lang-btn="hu" lang="hu" aria-pressed="true" aria-label="Magyar">HU</button><span aria-hidden="true">|</span><button type="button" data-lang-btn="en" lang="en" aria-pressed="false" aria-label="English">EN</button></div>
+      <a class="btn btn--sm nav__cta" href="foglalas.html"><span data-lang-hu>Ajánlatkérés</span><span data-lang-en>Enquire</span></a>
+      <button class="burger" type="button" data-i18n-label="Menü|Menu" aria-label="Menü" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobile-menu" role="dialog" aria-modal="true" data-i18n-label="Menü|Menu" aria-label="Menü" aria-hidden="true">
+  <div class="mobile-menu__top">
+    <span class="brand__name">Holdudvar Vendégház</span>
+    <button class="mobile-menu__close" type="button" data-close data-i18n-label="Menü bezárása|Close menu" aria-label="Menü bezárása"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  </div>
+  <nav class="mobile-menu__links" data-i18n-label="Menü|Menu" aria-label="Menü">
+    <a href="index.html"><span data-lang-hu>Kezdőlap</span><span data-lang-en>Home</span></a>
+    <a href="apartmanok.html"><span data-lang-hu>Apartmanok</span><span data-lang-en>Apartments</span></a>
+    <a href="galeria.html"><span data-lang-hu>Galéria</span><span data-lang-en>Gallery</span></a>
+    <a href="kornyek.html"><span data-lang-hu>Környék</span><span data-lang-en>Surroundings</span></a>
+    <a href="naptar.html"><span data-lang-hu>Naptár</span><span data-lang-en>Calendar</span></a>
+    <a href="gyik.html"><span data-lang-hu>GYIK</span><span data-lang-en>FAQ</span></a>
+    <a href="foglalas.html"><span data-lang-hu>Kapcsolat</span><span data-lang-en>Contact</span></a>
+    <a href="hazirend.html"><span data-lang-hu>Házirend</span><span data-lang-en>House rules</span></a>
+  </nav>
+  <div class="mobile-menu__foot">
+    <a class="btn btn--gold btn--block" href="foglalas.html"><span data-lang-hu>Ajánlatkérés</span><span data-lang-en>Request a quote</span> <span class="ar" aria-hidden="true">→</span></a>
+    <p class="mobile-menu__tel"><span data-lang-hu>Telefon</span><span data-lang-en>Phone</span>: <a href="tel:+36202589544">+36 20 258 9544</a></p>
+    <div class="lang-switch" role="group" aria-label="Nyelv / Language"><button type="button" data-lang-btn="hu" lang="hu" aria-pressed="true" aria-label="Magyar">HU</button><span aria-hidden="true">|</span><button type="button" data-lang-btn="en" lang="en" aria-pressed="false" aria-label="English">EN</button></div>
+  </div>
+</div>
+
+<main id="main">
+
+<section class="section">
+  <div class="wrap">
+    <div class="maxch" style="margin:0 auto">
+
+      <p class="eyebrow"><span data-lang-hu>Adatvédelem</span><span data-lang-en>Privacy</span></p>
+      <h1 style="margin-top:10px">Adatkezelési tájékoztató</h1>
+      <p class="muted" style="margin-top:10px"><span data-lang-hu>Hatályos: 2026. július 1-től · A tájékoztató magyar nyelven érhető el.</span><span data-lang-en>Effective from 1 July 2026 · This notice is available in Hungarian.</span></p>
+
+      <!-- ⚠️ MUNKAPÉLDÁNY — élesítés előtt töltsd ki a [KITÖLTENDŐ] mezőket és hagyasd jóvá. Ez a keret nem helyettesíti a jogi tanácsadást. -->
+      <div style="margin-top:24px; padding:16px 18px; border:1px solid var(--line); border-radius:14px; background:var(--pale); font-size:0.9rem">
+        <strong>Megjegyzés:</strong> ez a tájékoztató a Holdudvar Vendégház honlapján keresztül (elsősorban a kapcsolatfelvételi űrlapon) megadott személyes adatok kezelésére vonatkozik.
+      </div>
+
+      <div class="reveal" style="margin-top:44px">
+        <h2 class="h-sub">1. Az adatkezelő</h2>
+        <p style="margin-top:14px">
+          Az adatkezelő megnevezése: <strong>[KITÖLTENDŐ – üzemeltető teljes neve]</strong><br>
+          Székhely / levelezési cím: <strong>[KITÖLTENDŐ – székhely]</strong> (a szálláshely címe: 5350 Tiszafüred, Igari út 21.)<br>
+          Adószám: <strong>[KITÖLTENDŐ]</strong><br>
+          Nyilvántartási szám: <strong>[KITÖLTENDŐ – pl. egyéni vállalkozói nyilvántartási szám]</strong><br>
+          NTAK regisztrációs szám: MA20015846<br>
+          Telefon: <a href="tel:+36202589544">+36 20 258 9544</a>, <a href="tel:+36203942551">+36 20 394 2551</a><br>
+          E-mail: <a href="mailto:holdudvartiszato@gmail.com">holdudvartiszato@gmail.com</a>
+        </p>
+      </div>
+
+      <div class="reveal" style="margin-top:40px">
+        <h2 class="h-sub">2. A kezelt adatok köre, célja és jogalapja</h2>
+        <p style="margin-top:14px">A honlapon elérhető <strong>ajánlatkérő / kapcsolatfelvételi űrlap</strong> kitöltésekor a következő adatokat kezeljük:</p>
+        <ul style="margin-top:12px; padding-left:20px; line-height:1.9">
+          <li>név,</li>
+          <li>e-mail-cím,</li>
+          <li>a vendégek száma (opcionális),</li>
+          <li>tervezett érkezési és távozási időpont (opcionális),</li>
+          <li>az üzenetben Ön által önként megadott további adatok.</li>
+        </ul>
+        <p style="margin-top:14px"><strong>Az adatkezelés célja:</strong> az Ön megkeresésének megválaszolása, ajánlatadás, valamint a foglalás előkészítése és lebonyolítása.</p>
+        <p style="margin-top:10px"><strong>Az adatkezelés jogalapja:</strong> az Ön kérésére történő, szerződéskötést megelőző lépések megtétele, illetve a szerződés teljesítése [GDPR 6. cikk (1) bekezdés b) pont]. Amennyiben a megkeresés nem vezet foglaláshoz, az adatkezelés az Ön hozzájárulásán alapul [GDPR 6. cikk (1) bekezdés a) pont], amelyet bármikor visszavonhat.</p>
+      </div>
+
+      <div class="reveal" style="margin-top:40px">
+        <h2 class="h-sub">3. Az adatok továbbítása, adatfeldolgozók</h2>
+        <p style="margin-top:14px">Az űrlapon megadott adatok a megkeresés kézbesítése érdekében a következő közreműködőkhöz kerülhetnek:</p>
+        <ul style="margin-top:12px; padding-left:20px; line-height:1.9">
+          <li><strong>Tárhelyszolgáltató:</strong> [KITÖLTENDŐ – a honlap tárhelyszolgáltatójának neve és székhelye],</li>
+          <li><strong>Űrlaptovábbító szolgáltatás:</strong> [KITÖLTENDŐ, ha bevezetésre kerül – pl. Web3Forms]; ennek hiányában az űrlap az Ön levelezőprogramján keresztül, e-mailben továbbítja az üzenetet,</li>
+          <li><strong>E-mail szolgáltató:</strong> a beérkező megkereséseket a holdudvartiszato@gmail.com e-mail-fiókban (Google) kezeljük.</li>
+        </ul>
+        <p style="margin-top:14px">Az adatokat harmadik fél részére marketing célból nem adjuk át, és azokkal automatizált döntéshozatalt, profilalkotást nem végzünk.</p>
+      </div>
+
+      <div class="reveal" style="margin-top:40px">
+        <h2 class="h-sub">4. Sütik (cookie-k) és a beágyazott térkép</h2>
+        <p style="margin-top:14px">A honlap a működéséhez nem használ nyomkövető vagy marketing sütiket. A választott nyelvet a böngésző helyi tárolójában (localStorage) tároljuk, kizárólag az Ön kényelme érdekében; ez az információ nem kerül továbbításra.</p>
+        <p style="margin-top:10px">A <em>Kapcsolat</em> oldalon a Google Térkép <strong>alapértelmezetten nem töltődik be</strong>: a térkép csak akkor jelenik meg, ha Ön arra rákattint. A betöltést követően a Google a saját adatkezelési szabályai szerint sütiket helyezhet el, illetve adatokat kezelhet. Erről a Google adatvédelmi tájékoztatója ad felvilágosítást: <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">policies.google.com/privacy</a>.</p>
+      </div>
+
+      <div class="reveal" style="margin-top:40px">
+        <h2 class="h-sub">5. Az adatkezelés időtartama</h2>
+        <p style="margin-top:14px">A megkeresés során megadott adatokat a megkeresés megválaszolásához, illetve a foglalás lebonyolításához szükséges ideig kezeljük. Ha a megkeresés nem vezet foglaláshoz, az adatokat legkésőbb a kapcsolatfelvételtől számított egy éven belül töröljük, kivéve, ha jogszabály hosszabb megőrzést ír elő (pl. a számlázási adatokat a számvitelről szóló 2000. évi C. törvény szerint 8 évig megőrizzük).</p>
+      </div>
+
+      <div class="reveal" style="margin-top:40px">
+        <h2 class="h-sub">6. Az Ön jogai</h2>
+        <p style="margin-top:14px">Ön a kezelt személyes adataival kapcsolatban az alábbi jogokkal élhet: tájékoztatáshoz és hozzáféréshez, helyesbítéshez, törléshez, az adatkezelés korlátozásához, az adathordozhatósághoz való jog, valamint a hozzájárulás visszavonása és a tiltakozás joga. Kérését a fenti elérhetőségeinken jelezheti; azt legkésőbb egy hónapon belül megválaszoljuk.</p>
+      </div>
+
+      <div class="reveal" style="margin-top:40px">
+        <h2 class="h-sub">7. Jogorvoslat</h2>
+        <p style="margin-top:14px">Amennyiben úgy ítéli meg, hogy adatai kezelése nem felel meg a jogszabályoknak, panasszal fordulhat a felügyeleti hatósághoz:</p>
+        <p style="margin-top:12px">
+          <strong>Nemzeti Adatvédelmi és Információszabadság Hatóság (NAIH)</strong><br>
+          1055 Budapest, Falk Miksa utca 9–11.<br>
+          Levelezési cím: 1363 Budapest, Pf. 9.<br>
+          E-mail: <a href="mailto:ugyfelszolgalat@naih.hu">ugyfelszolgalat@naih.hu</a><br>
+          Web: <a href="https://naih.hu" target="_blank" rel="noopener noreferrer">naih.hu</a>
+        </p>
+        <p style="margin-top:14px">Jogainak megsértése esetén bírósághoz is fordulhat.</p>
+      </div>
+
+      <p class="muted" style="margin-top:44px; font-size:0.85rem">Az adatkezelő fenntartja a jelen tájékoztató módosításának jogát; a mindenkor hatályos változat ezen az oldalon érhető el.</p>
+
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <span class="brand__name">Holdudvar Vendégház</span>
+        <p><span data-lang-hu>Három apartmanos vidéki vendégház a Tisza-tó fővárosában, Tiszafüreden.</span><span data-lang-en>A three-apartment countryside guesthouse in Tiszafüred, the capital of Lake Tisza.</span></p>
+        <a class="footer-social" href="https://www.facebook.com/holdudvarvendeghaz" target="_blank" rel="noopener noreferrer" data-i18n-label="Holdudvar a Facebookon|Holdudvar on Facebook" aria-label="Holdudvar a Facebookon"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M15.12 5.32H17V2.14A26.11 26.11 0 0 0 14.26 2c-2.72 0-4.58 1.66-4.58 4.7v2.6H6.61v3.56h3.07V22h3.68v-9.14h3.06l.46-3.56h-3.52V7c0-1.03.28-1.73 1.76-1.73z"/></svg></a>
+      </div>
+      <div class="footer__col">
+        <h2 class="footer__h"><span data-lang-hu>Oldalak</span><span data-lang-en>Pages</span></h2>
+        <ul>
+          <li><a href="apartmanok.html"><span data-lang-hu>Apartmanok</span><span data-lang-en>Apartments</span></a></li>
+          <li><a href="galeria.html"><span data-lang-hu>Galéria</span><span data-lang-en>Gallery</span></a></li>
+          <li><a href="kornyek.html"><span data-lang-hu>Környék</span><span data-lang-en>Surroundings</span></a></li>
+          <li><a href="naptar.html"><span data-lang-hu>Naptár</span><span data-lang-en>Calendar</span></a></li>
+          <li><a href="gyik.html"><span data-lang-hu>GYIK</span><span data-lang-en>FAQ</span></a></li>
+          <li><a href="hazirend.html"><span data-lang-hu>Házirend</span><span data-lang-en>House rules</span></a></li>
+          <li><a href="foglalas.html"><span data-lang-hu>Ajánlatkérés</span><span data-lang-en>Enquiry</span></a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <h2 class="footer__h"><span data-lang-hu>Kapcsolat</span><span data-lang-en>Contact</span></h2>
+        <ul>
+          <li><a href="tel:+36202589544">+36 20 258 9544</a></li>
+          <li><a href="tel:+36203942551">+36 20 394 2551</a></li>
+          <li><a href="mailto:holdudvartiszato@gmail.com">holdudvartiszato@gmail.com</a></li>
+          <li>5350 Tiszafüred, Igari út 21.</li>
+          <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Tiszaf%C3%BCred%20Igari%20%C3%BAt%2021" target="_blank" rel="noopener noreferrer"><span data-lang-hu>Útvonalterv</span><span data-lang-en>Directions</span> ↗</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span>© 2026 Holdudvar Vendégház · <a href="adatkezeles.html"><span data-lang-hu>Adatkezelési tájékoztató</span><span data-lang-en>Privacy notice</span></a> · <a href="impresszum.html"><span data-lang-hu>Impresszum</span><span data-lang-en>Imprint</span></a></span>
+      <span>NTAK reg. MA20015846 · <span data-lang-hu>OTP SZÉP-kártya elfogadóhely</span><span data-lang-en>OTP SZÉP card accepted</span></span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/site.js"></script>
+</body>
+</html>

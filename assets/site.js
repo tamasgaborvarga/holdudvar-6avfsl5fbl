@@ -1,0 +1,366 @@
+/* Holdudvar — nyelv, fejléc, aktív menüpont, belépő mozgás, érdeklődő űrlap. Keretrendszer nélkül. */
+(function () {
+  'use strict';
+  var root = document.documentElement;
+  var EMAIL = 'holdudvartiszato@gmail.com';
+
+  function store(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  function lang() { return root.getAttribute('data-lang') === 'en' ? 'en' : 'hu'; }
+
+  /* ---- nyelv ---- */
+  function applyLang(l) {
+    root.setAttribute('data-lang', l);
+    root.lang = l;
+    // attribútumok és option-szövegek: data-en-* párok
+    document.querySelectorAll('[data-en-alt],[data-en-aria],[data-en-text],[data-en-title]').forEach(function (el) {
+      [['alt', 'data-en-alt'], ['aria-label', 'data-en-aria'], ['title', 'data-en-title']].forEach(function (p) {
+        if (!el.hasAttribute(p[1])) return;
+        if (!el.hasAttribute('data-hu-' + p[0])) el.setAttribute('data-hu-' + p[0], el.getAttribute(p[0]) || '');
+        el.setAttribute(p[0], l === 'en' ? el.getAttribute(p[1]) : el.getAttribute('data-hu-' + p[0]));
+      });
+      if (el.hasAttribute('data-en-text')) {
+        if (!el.hasAttribute('data-hu-text')) el.setAttribute('data-hu-text', el.textContent);
+        el.textContent = l === 'en' ? el.getAttribute('data-en-text') : el.getAttribute('data-hu-text');
+      }
+    });
+    var t = document.querySelector('meta[name="title-' + l + '"]');
+    if (t) document.title = t.content;
+    clearErrors();
+  }
+  document.querySelectorAll('[data-lang-toggle]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var l = lang() === 'en' ? 'hu' : 'en';
+      store('holdudvar_lang', l);
+      applyLang(l);
+      if (lb && lb.open) showLb(cur);
+      renderCalc();
+    });
+  });
+  applyLang(lang());
+
+  /* ---- nagyító ---- */
+  var lb = document.getElementById('lightbox');
+  var items = Array.prototype.slice.call(document.querySelectorAll('#galeria [data-lb]'));
+  var cur = 0;
+  function showLb(i) {
+    cur = (i + items.length) % items.length;
+    var a = items[cur], im = a.querySelector('img');
+    var big = lb.querySelector('.lb__img');
+    if (!big) {
+      big = document.createElement('img');
+      big.className = 'lb__img';
+      lb.querySelector('.lb__fig').insertBefore(big, lb.querySelector('.lb__cap'));
+    }
+    big.src = a.getAttribute('href');
+    big.alt = im.alt;
+    lb.querySelector('.lb__text').textContent = im.alt;
+    lb.querySelector('.lb__num').textContent = (cur + 1) + ' / ' + items.length;
+  }
+  if (lb && items.length && typeof lb.showModal === 'function') {
+    var keys = items.map(function (a) { return a.getAttribute('data-lb'); });
+    document.querySelectorAll('[data-lb]').forEach(function (a) {
+      a.addEventListener('click', function (e) {
+        var i = keys.indexOf(a.getAttribute('data-lb'));
+        if (i < 0) return;
+        e.preventDefault();
+        showLb(i);
+        lb.showModal();
+      });
+    });
+    lb.querySelector('.lb__prev').addEventListener('click', function () { showLb(cur - 1); });
+    lb.querySelector('.lb__next').addEventListener('click', function () { showLb(cur + 1); });
+    lb.querySelector('.lb__close').addEventListener('click', function () { lb.close(); });
+    lb.addEventListener('click', function (e) { if (e.target === lb) lb.close(); });
+    lb.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowLeft') { e.preventDefault(); showLb(cur - 1); }
+      if (e.key === 'ArrowRight') { e.preventDefault(); showLb(cur + 1); }
+    });
+  }
+
+  /* ---- fejléc vonal ---- */
+  var header = document.querySelector('.site-header');
+  function onScroll() { if (header) header.classList.toggle('is-scrolled', window.scrollY > 8); }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  /* ---- hamburgermenü (mobil) ---- */
+  var mb = document.querySelector('.menu-btn');
+  function setMenu(open) {
+    if (!header || !mb) return;
+    header.classList.toggle('is-open', open);
+    mb.setAttribute('aria-expanded', String(open));
+  }
+  if (mb) {
+    mb.addEventListener('click', function () { setMenu(mb.getAttribute('aria-expanded') !== 'true'); });
+    document.querySelectorAll('#nav-list a').forEach(function (a) { a.addEventListener('click', function () { setMenu(false); }); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && header.classList.contains('is-open')) { setMenu(false); mb.focus(); } });
+    window.matchMedia('(min-width: 781px)').addEventListener('change', function () { setMenu(false); });
+  }
+
+  /* ---- aktív menüpont ---- */
+  var links = Array.prototype.slice.call(document.querySelectorAll('.nav a[href^="#"]'));
+  var targets = links.map(function (a) { return document.querySelector(a.getAttribute('href')); });
+  if ('IntersectionObserver' in window && links.length) {
+    var visible = new Map();
+    var spy = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { visible.set(e.target, e.isIntersecting); });
+      var idx = -1;
+      targets.forEach(function (t, i) { if (t && visible.get(t) && idx === -1) idx = i; });
+      links.forEach(function (a, i) {
+        if (i === idx) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+      });
+    }, { rootMargin: '-35% 0px -55% 0px' });
+    targets.forEach(function (t) { if (t) spy.observe(t); });
+  }
+
+  /* ---- belépő mozgás (egyszer) ---- */
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var reveals = document.querySelectorAll('.reveal');
+  if (reduce || !('IntersectionObserver' in window)) {
+    reveals.forEach(function (el) { el.classList.add('is-in'); });
+  } else {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+    reveals.forEach(function (el) { io.observe(el); });
+  }
+
+  /* ---- árkalkulátor (egy vagy több apartman) ---- */
+  var calc = document.getElementById('calc');
+  var PD = document.getElementById('price-data');
+  var renderCalc = function () {};
+  if (calc && PD) {
+    var D = JSON.parse(PD.textContent);
+    var cIn = document.getElementById('c-arrive'), cOut = document.getElementById('c-depart');
+    var ons = Array.prototype.slice.call(calc.querySelectorAll('[data-apt-on]'));
+    var G = {};
+    ons.forEach(function (c) {
+      var n = c.getAttribute('data-apt-on');
+      G[n] = { max: +c.getAttribute('data-max'), on: c };
+      calc.querySelectorAll('[data-apt="' + n + '"]').forEach(function (sel) { G[n][sel.getAttribute('data-k')] = sel; });
+    });
+    // létszám-korlát: 6 év felett + 2–6 év ≤ férőhely; amelyiket épp állították, az marad, a másik igazodik
+    var opts = function (sel, from, to) {
+      var h = ''; for (var i = from; i <= to; i++) h += '<option value="' + i + '">' + i + '</option>';
+      sel.innerHTML = h;
+    };
+    ons.forEach(function (c) {
+      var g = G[c.getAttribute('data-apt-on')];
+      opts(g.ad, 1, g.max); opts(g.ch, 0, g.max - 1); opts(g['in'], 0, g.max);
+      g.ad.value = '2';
+    });
+    var fillG = function (n, changed) {
+      var g = G[n], ad = +g.ad.value, ch = +g.ch.value;
+      if (ad + ch > g.max) {
+        if (changed === g.ch) g.ad.value = String(Math.max(1, g.max - ch));
+        else g.ch.value = String(g.max - ad);
+      }
+    };
+    var oTot = document.getElementById('c-total'), oDet = document.getElementById('c-detail'),
+        oLines = document.getElementById('c-lines'), oMsg = document.getElementById('c-msg');
+    var fmt = function (n) {
+      var t = String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, lang() === 'en' ? ',' : '\u00a0');
+      return lang() === 'en' ? 'HUF\u00a0' + t : t + '\u00a0Ft';
+    };
+    var parse = function (v) { var p = v.split('-'); return new Date(+p[0], +p[1] - 1, +p[2]); };
+    var CT = {
+      hu: { night: ' éjszaka', guest: ' fő', ad: 'felnőtt', ch: 'gyermek (2–6 év)', inf: 'gyermek (0–2 év)', apts: ' apartman', pp: 'fejenként átlagosan ', ppn: '/éj',
+        none: 'Válasszon legalább egy apartmant.',
+        pick: 'Válassza ki az érkezés és a távozás napját.', order: 'A távozás az érkezés utáni nap vagy később legyen.',
+        min: 'Legalább 2 éjszakára fogadunk vendégeket.', one: 'Egy vendég esetén az árat ajánlatban küldjük el.',
+        march: 'Márciusi éjszakákra az árat ajánlatban küldjük el.', closed: 'Március 1. és október 31. között vagyunk nyitva.' },
+      en: { night: ' nights', guest: ' guests', ad: 'adults', ch: 'children (2–6)', inf: 'children (0–2)', apts: ' apartments', pp: 'on average ', ppn: ' per person per night',
+        none: 'Choose at least one apartment.',
+        pick: 'Choose your arrival and departure dates.', order: 'Departure must be at least one day after arrival.',
+        min: 'The minimum stay is 2 nights.', one: 'For one guest in an apartment we send the price in an offer.',
+        march: 'For nights in March we send the price in an offer.', closed: 'We are open from 1 March to 31 October.' }
+    };
+    var chosen = function () {
+      return ons.filter(function (c) { return c.checked; }).map(function (c) {
+        var n = c.getAttribute('data-apt-on'), g = G[n];
+        return { name: n, ad: +g.ad.value, ch: +g.ch.value, inf: +g['in'].value };
+      });
+    };
+    // egy éjszaka díja: minden fizető vendég a 2 fős alapár felét fizeti; 2–6 év fél áron, 0–2 év ingyenes
+    var nightly = function (a, base, x) {
+      var sum = 0, slots = [];
+      for (var i = 0; i < x.ad; i++) slots.push(1);
+      for (var j = 0; j < x.ch; j++) slots.push(0.5);
+      slots.forEach(function (f) { sum += f * base / 2; });
+      return sum;
+    };
+    var people = function (x, m) {
+      var t = x.ad + ' ' + m.ad;
+      if (x.ch) t += ', ' + x.ch + ' ' + m.ch;
+      if (x.inf) t += ', ' + x.inf + ' ' + m.inf;
+      return t;
+    };
+    var lastTotal = 0, lastNights = 0;
+    var compute = function () {
+      var m = CT[lang()], list = chosen();
+      lastTotal = 0; lastNights = 0;
+      ons.forEach(function (c) { var g = G[c.getAttribute('data-apt-on')]; [g.ad, g.ch, g['in']].forEach(function (s) { s.disabled = !c.checked; }); c.closest('.calc__apt').classList.toggle('is-off', !c.checked); });
+      oTot.textContent = ''; oDet.textContent = ''; oMsg.textContent = ''; oLines.innerHTML = '';
+      if (!list.length) { oMsg.textContent = m.none; return; }
+      if (!cIn.value || !cOut.value) { oMsg.textContent = m.pick; return; }
+      var start = parse(cIn.value), end = parse(cOut.value);
+      if (end <= start) { oMsg.textContent = m.order; return; }
+      if (list.some(function (x) { return x.ad + x.ch < 2; })) { oMsg.textContent = m.one; return; }
+      var total = 0, guests = 0, n = 0, march = false, closed = false;
+      list.forEach(function (x) { x.sum = 0; guests += x.ad + x.ch + x.inf; });
+      for (var d = new Date(start); d < end; d.setDate(d.getDate() + 1)) {
+        var mo = d.getMonth() + 1, sz = D.szezon[mo];
+        if (!sz) { if (mo === 3) march = true; else closed = true; continue; }
+        var we = D.hetvege.indexOf(d.getDay()) > -1;
+        list.forEach(function (x) { var a = D.apt[x.name]; x.sum += nightly(a, a.alap[sz][we ? 'hetvege' : 'hetkoznap'], x); });
+        n++;
+      }
+      if (closed) { oMsg.textContent = m.closed; return; }
+      if (march) { oMsg.textContent = m.march; return; }
+      if (n < 2) { oMsg.textContent = m.min; return; }
+      list.forEach(function (x) { total += x.sum; });
+      lastTotal = total; lastNights = n;
+      oTot.textContent = fmt(total);
+      oDet.textContent = (list.length > 1 ? list.length + m.apts + ' · ' : '') + n + m.night + ' · ' + guests + m.guest + ' · ' + m.pp + fmt(total / n / guests) + m.ppn;
+      if (guests !== list.reduce(function (s, x) { return s + x.ad; }, 0)) oDet.textContent = (list.length > 1 ? list.length + m.apts + ' · ' : '') + n + m.night + ' · ' + guests + m.guest;
+      if (list.length > 1 || guests !== list[0].ad) list.forEach(function (x) {
+        var li = document.createElement('li');
+        var l = document.createElement('span'); l.textContent = x.name + ': ' + people(x, m);
+        var r = document.createElement('span'); r.textContent = fmt(x.sum);
+        li.appendChild(l); li.appendChild(r); oLines.appendChild(li);
+      });
+    };
+    renderCalc = compute;
+    var today = new Date(); today.setMinutes(today.getMinutes() - today.getTimezoneOffset());
+    cIn.min = cOut.min = today.toISOString().slice(0, 10);
+    cIn.addEventListener('change', function () {
+      if (cIn.value && (!cOut.value || cOut.value <= cIn.value)) {
+        var x = parse(cIn.value); x.setDate(x.getDate() + 2);
+        cOut.value = x.getFullYear() + '-' + String(x.getMonth() + 1).padStart(2, '0') + '-' + String(x.getDate()).padStart(2, '0');
+      }
+      renderCalc();
+    });
+    calc.addEventListener('change', function (e) {
+      if (e.target === cIn) return;
+      var k = e.target.getAttribute('data-apt'); if (k) fillG(k, e.target);
+      renderCalc();
+    });
+    renderCalc();
+    document.querySelectorAll('a[data-apt]').forEach(function (l) {
+      l.addEventListener('click', function () {
+        ons.forEach(function (c) { c.checked = c.getAttribute('data-apt-on') === l.getAttribute('data-apt'); });
+        renderCalc();
+      });
+    });
+    window.holdudvarCalc = function () {
+      return { list: chosen(), arrive: cIn.value, depart: cOut.value, nights: lastNights, total: lastTotal };
+    };
+  }
+
+  /* ---- térkép: csak kattintásra töltődik be (adatkezelési tájékoztató 4. pont) ---- */
+  document.querySelectorAll('[data-map]').forEach(function (box) {
+    var btn = box.querySelector('[data-map-load]');
+    if (!btn) return;
+    btn.addEventListener('click', function () {
+      var f = document.createElement('iframe');
+      f.src = box.getAttribute('data-map-src');
+      f.title = box.getAttribute('data-map-title') || '';
+      f.loading = 'lazy';
+      f.referrerPolicy = 'no-referrer-when-downgrade';
+      box.innerHTML = '';
+      box.appendChild(f);
+    });
+  });
+
+  /* ---- érdeklődés a kalkulátorból ---- */
+  var form = document.getElementById('kalkulator');
+  var MSG = {
+    hu: {
+      name: 'Kérjük, adja meg a nevét.',
+      email: 'Kérjük, adjon meg egy érvényes e-mail-címet.',
+      dates: 'Kérjük, válassza ki az érkezés és a távozás napját.',
+      apt: 'Kérjük, válasszon legalább egy apartmant.',
+      consent: 'Az elküldéshez el kell fogadnia az adatkezelést.',
+      sum: 'Kérjük, javítsa a megjelölt mezőket.',
+      sent: 'Megnyitottuk a levelezőjét az előre kitöltött üzenettel. Kérjük, küldje el az e-mailt; ha nem nyílt meg, írjon közvetlenül: ' + EMAIL,
+    },
+    en: {
+      name: 'Please enter your name.',
+      email: 'Please enter a valid e-mail address.',
+      dates: 'Please choose your arrival and departure dates.',
+      apt: 'Please choose at least one apartment.',
+      consent: 'Please accept the data processing to send your enquiry.',
+      sum: 'Please correct the marked fields.',
+      sent: 'We opened your e-mail app with the message prefilled. Please send it; if it did not open, write to us directly: ' + EMAIL,
+    }
+  };
+  function setErr(id, text) {
+    var f = document.getElementById(id), e = document.getElementById(id + '-err');
+    if (!f || !e) return;
+    e.textContent = text || '';
+    if (text) f.setAttribute('aria-invalid', 'true'); else f.removeAttribute('aria-invalid');
+  }
+  function clearErrors() {
+    if (!form) return;
+    ['f-name', 'f-email', 'f-consent'].forEach(function (id) { setErr(id, ''); });
+    var st = document.getElementById('f-status'); if (st) st.textContent = '';
+  }
+  if (form) {
+    form.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      var m = MSG[lang()], bad = [], st = document.getElementById('f-status');
+      var v = function (id) { return (document.getElementById(id).value || '').trim(); };
+      var c = window.holdudvarCalc ? window.holdudvarCalc() : { list: [] };
+      clearErrors();
+      if (!v('f-name')) { setErr('f-name', m.name); bad.push('f-name'); }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v('f-email'))) { setErr('f-email', m.email); bad.push('f-email'); }
+      if (!document.getElementById('f-consent').checked) { setErr('f-consent', m.consent); bad.push('f-consent'); }
+      var calcErr = !c.list.length ? m.apt : (!c.arrive || !c.depart || c.depart <= c.arrive) ? m.dates : '';
+      if (calcErr) bad.unshift(!c.list.length ? 'c-on-telihold' : 'c-arrive');
+      if (bad.length) {
+        st.textContent = calcErr ? calcErr + ' ' + m.sum : m.sum;
+        document.getElementById(bad[0]).focus();
+        return;
+      }
+      // Gépi feldolgozáshoz: a kulcsok nyelvtől függetlenül mindig ugyanazok,
+      // soronként egy „Kulcs: érték”, dátum ÉÉÉÉ-HH-NN, összeg szóköz nélkül.
+      var nights = c.nights || Math.round((new Date(c.depart) - new Date(c.arrive)) / 864e5);
+      var en = lang() === 'en';
+      var rows = [
+        en ? 'Dear Holdudvar Guesthouse,' : 'Kedves Holdudvar Vendégház!',
+        en ? 'I would like to enquire about the following stay:' : 'Az alábbi időpontra szeretnék érdeklődni:',
+        '',
+        '=== FOGLALASI ERDEKLODES ===',
+        'Érkezés / Arrival: ' + c.arrive,
+        'Távozás / Departure: ' + c.depart,
+        'Éjszakák / Nights: ' + nights
+      ];
+      c.list.forEach(function (x, i) {
+        rows.push(
+          'Apartman ' + (i + 1) + ' / Apartment ' + (i + 1) + ': ' + x.name,
+          'Apartman ' + (i + 1) + ' felnőtt / adults: ' + x.ad,
+          'Apartman ' + (i + 1) + ' gyermek 2-6 év / children 2-6: ' + x.ch,
+          'Apartman ' + (i + 1) + ' gyermek 0-2 év / children 0-2: ' + x.inf
+        );
+      });
+      var sum = function (k) { return c.list.reduce(function (s, x) { return s + x[k]; }, 0); };
+      rows.push(
+        'Vendégek összesen / Guests total: ' + (sum('ad') + sum('ch') + sum('inf')),
+        'Becsült szállásdíj Ft / Estimated price HUF: ' + (c.total ? c.total : 'ajánlatban / on request'),
+        'Név / Name: ' + v('f-name'),
+        'E-mail: ' + v('f-email'),
+        'Nyelv / Language: ' + lang(),
+        '=== VEGE ===',
+        '',
+        (lang() === 'en' ? 'Message: ' : 'Üzenet: ') + (v('f-message') || '-')
+      );
+      var body = rows.join('\n');
+      var subj = 'Foglalási érdeklődés ' + c.arrive + ' - ' + c.depart + ' | ' + c.list.map(function (x) { return x.name; }).join(', ');
+      window.holdudvarLastMail = { subject: subj, body: body };
+      (window.holdudvarOpenMail || function (u) { window.location.href = u; })('mailto:' + EMAIL + '?subject=' + encodeURIComponent(subj) + '&body=' + encodeURIComponent(body));
+      st.textContent = m.sent;
+    });
+  }
+})();

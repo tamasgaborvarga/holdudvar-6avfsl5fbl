@@ -1,0 +1,146 @@
+"""Apartmanonkénti 3 kép + Galéria szekció + nagyító (dialog) beillesztése az index.html-be.
+
+Idempotens: a <!-- GALERIA:START/END --> és <!-- APT-MEDIA:<név> --> jelölők közti részt cseréli.
+Futtatás:  py tools/build_gallery.py
+"""
+import re
+from pathlib import Path
+from PIL import Image
+
+ROOT = Path(__file__).resolve().parent.parent
+IMG = ROOT / "assets" / "img"
+
+# név: (magyar alt, angol alt)
+P = {
+    "telihold-terasz": ("A Telihold kisház fedett terasza kerti bútorokkal", "The covered terrace of the Telihold cottage with garden furniture"),
+    "telihold-nappali": ("A Telihold nappalija, mögötte a konyha és az étkező", "The Telihold living room, with the kitchen and dining area behind"),
+    "telihold-nappali2": ("A Telihold nappalija szürke ülőgarnitúrával", "The Telihold living room with a grey sofa"),
+    "telihold-konyha": ("Megterített asztal a Telihold étkezőjében", "A laid table in the Telihold dining area"),
+    "telihold-halo": ("A Telihold hálószobája franciaággyal", "The Telihold bedroom with a double bed"),
+    "telihold-furdo": ("A Telihold zuhanyzós fürdőszobája", "The Telihold shower bathroom"),
+    "felhold-nappali": ("A Félhold nappalija sarokkanapéval", "The Félhold living room with a corner sofa"),
+    "felhold-etkezo": ("A Félhold konyhája és étkezőasztala", "The Félhold kitchen and dining table"),
+    "felhold-halo": ("A Félhold hálószobája franciaággyal", "The Félhold bedroom with a double bed"),
+    "felhold-eloszoba": ("A Félhold előszobája fa ajtóval", "The Félhold hallway with a wooden door"),
+    "holdfeny-nappali2": ("A Holdfény nappalija sötét kanapéval", "The Holdfény living room with a dark sofa"),
+    "holdfeny-nappali": ("A Holdfény nappalija festett szekrénnyel", "The Holdfény living room with a painted cabinet"),
+    "holdfeny-konyha": ("A Holdfény konyhája és étkezőasztala", "The Holdfény kitchen and dining table"),
+    "holdfeny-halo1": ("A Holdfény egyik hálószobája két ággyal", "A Holdfény bedroom with two beds"),
+    "holdfeny-halo2": ("Hálószoba a Holdfényben, két ággyal", "Bedroom in Holdfény, with two beds"),
+    "kert": ("A kert és a főépület tornáca esti fényben", "The garden and the main house's porch in evening light"),
+    "udvar": ("A főépület fa oszlopos tornáca és a pázsitos udvar", "The main house's timber-pillared porch and the lawned courtyard"),
+    "kert-napozo": ("Napozóágyak és kerti hinta a pázsiton", "Sun loungers and a garden swing on the lawn"),
+    "terasz-pergola": ("Üvegasztal és székek a fedett teraszon", "A glass table and chairs on the covered terrace"),
+    "terasz-etkezo": ("Hosszú étkezőasztal a fedett teraszon", "A long dining table on the covered terrace"),
+    "terasz-grill": ("A fedett terasz virágládákkal", "The covered terrace with flower boxes"),
+    "terasz-este": ("Fedett faszerkezetes terasz virágokkal és hordókkal", "A covered timber terrace with flowers and barrels"),
+}
+
+GROUPS = [
+    ("Telihold", "Telihold", ["telihold-terasz", "telihold-nappali", "telihold-nappali2", "telihold-konyha", "telihold-halo", "telihold-furdo"]),
+    ("Félhold", "Félhold", ["felhold-nappali", "felhold-etkezo", "felhold-halo", "felhold-eloszoba"]),
+    ("Holdfény", "Holdfény", ["holdfeny-nappali2", "holdfeny-nappali", "holdfeny-konyha", "holdfeny-halo1", "holdfeny-halo2"]),
+    ("Kert és terasz", "Garden and terrace", ["terasz-etkezo", "udvar", "kert-napozo", "terasz-pergola", "terasz-grill", "terasz-este"]),
+]
+
+APT = {"Telihold": ["telihold-terasz", "telihold-nappali", "telihold-halo"],
+       "Félhold": ["felhold-nappali", "felhold-etkezo", "felhold-halo"],
+       "Holdfény": ["holdfeny-nappali", "holdfeny-konyha", "holdfeny-halo1"]}
+
+
+def dims(name):
+    big = Image.open(IMG / f"{name}-1600.webp").size
+    return big
+
+
+def img(name, sizes, lazy=True):
+    w, h = dims(name)
+    hu, en = P[name]
+    return (f'<img src="assets/img/{name}-800.webp" srcset="assets/img/{name}-800.webp 800w, assets/img/{name}-1600.webp {w}w" '
+            f'sizes="{sizes}" width="{w}" height="{h}"{" loading=\"lazy\"" if lazy else ""} '
+            f'alt="{hu}" data-en-alt="{en}">')
+
+
+def link(name, inner, cls="ph"):
+    hu, en = P[name]
+    return (f'<a class="{cls}" href="assets/img/{name}-1600.webp" data-lb="{name}" '
+            f'aria-label="Nagyítás: {hu}" data-en-aria="Enlarge: {en}">{inner}</a>')
+
+
+def apt_media(apt):
+    main, a, b = APT[apt]
+    return ('<div class="apt-media">'
+            + link(main, img(main, "(max-width: 960px) 100vw, 56vw"), "ph ph--32 apt-media__main")
+            + link(a, img(a, "(max-width: 960px) 50vw, 28vw"), "ph ph--32")
+            + link(b, img(b, "(max-width: 960px) 50vw, 28vw"), "ph ph--32")
+            + "</div>")
+
+
+def gallery():
+    N = sum(len(g[2]) for g in GROUPS)
+    out = ['<!-- GALERIA:START -->',
+           '  <section class="section" id="galeria" aria-labelledby="gal-title">',
+           '    <div class="wrap">',
+           '      <div class="section__head reveal">',
+           '        <h2 id="gal-title"><span lang="hu">Galéria</span><span lang="en">Gallery</span></h2>',
+           f'        <p><span lang="hu">{N} fotó az apartmanokról, a kertről és a teraszról.</span><span lang="en">{N} photos of the apartments, the garden and the terrace.</span></p>',
+           '      </div>']
+    for gi, (hu, en, names) in enumerate(GROUPS):
+        out.append(f'      <div class="gal-group{" gal-group--flip" if gi % 2 else ""} reveal">')
+        out.append(f'        <h3><span lang="hu">{hu}</span><span lang="en">{en}</span> <span class="gal-count">{len(names)}</span></h3>' if hu != en
+                   else f'        <h3>{hu} <span class="gal-count">{len(names)}</span></h3>')
+        out.append(f'        <ul class="gal gal--{len(names)}">')
+        for i, n in enumerate(names):
+            # bento, a fotók 3:2-es arányában (alig vág): 5 kép = nagy + 4 kicsi (4 oszlop),
+            # 6 kép = nagy + 5 kicsi (3 oszlop), 4 kép = 2×2 egyforma
+            size = "big" if i == 0 and len(names) != 4 else "sm"
+            sizes = "(max-width: 960px) 100vw, 50vw" if size != "sm" else "(max-width: 960px) 50vw, 25vw"
+            out.append(f'          <li class="g-{size}">' + link(n, img(n, sizes), "ph") + '</li>')
+        out.append('        </ul>')
+        out.append('      </div>')
+    out += ['    </div>', '  </section>', '  <!-- GALERIA:END -->']
+    return "\n".join(out)
+
+
+LIGHTBOX = '''<!-- NAGYITO:START -->
+<dialog class="lb" id="lightbox" aria-label="Fotó nagyítva" data-en-aria="Enlarged photo">
+  <figure class="lb__fig">
+    <figcaption class="lb__cap"><span class="lb__text"></span> <span class="lb__num"></span></figcaption>
+  </figure>
+  <button type="button" class="lb__btn lb__close" aria-label="Bezárás" data-en-aria="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  <button type="button" class="lb__btn lb__prev" aria-label="Előző fotó" data-en-aria="Previous photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <button type="button" class="lb__btn lb__next" aria-label="Következő fotó" data-en-aria="Next photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+</dialog>
+<!-- NAGYITO:END -->'''
+
+
+def main():
+    p = ROOT / "index.html"
+    s = p.read_text(encoding="utf-8")
+    # apartman-képek: a split__media tartalma az apartman <article>-jében
+    for apt, aid in (("Telihold", "apt-telihold"), ("Félhold", "apt-felhold"), ("Holdfény", "apt-holdfeny")):
+        art = s.index(f'aria-labelledby="{aid}"')
+        a = s.index('<div class="split__media">', art) + len('<div class="split__media">')
+        b = s.index('<div class="split__body">', a)
+        b = s.rindex('</div>', a, b)
+        s = s[:a] + "\n            " + apt_media(apt) + "\n          " + s[b:]
+    # galéria
+    if "<!-- GALERIA:START -->" in s:
+        s = re.sub(r"<!-- GALERIA:START -->.*?<!-- GALERIA:END -->", lambda m: gallery(), s, flags=re.S)
+    else:
+        mark = "  <!-- ============ KÖRNYÉK + HÁZIREND ============ -->"
+        s = s.replace(mark, "  " + gallery() + "\n\n" + mark, 1)
+    # nagyító
+    if "<!-- NAGYITO:START -->" in s:
+        s = re.sub(r"<!-- NAGYITO:START -->.*?<!-- NAGYITO:END -->", lambda m: LIGHTBOX, s, flags=re.S)
+    else:
+        s = s.replace('<script src="assets/site.js" defer></script>', LIGHTBOX + '\n\n<script src="assets/site.js" defer></script>', 1)
+    # menüpont
+    if 'href="#galeria"' not in s:
+        s = s.replace('<li><a href="#gyik">', '<li><a href="#galeria"><span lang="hu">Galéria</span><span lang="en">Gallery</span></a></li>\n        <li><a href="#gyik">', 1)
+    p.write_text(s, encoding="utf-8")
+    print("ok, data-lb:", s.count("data-lb="))
+
+
+if __name__ == "__main__":
+    main()
