@@ -504,6 +504,11 @@ figure.review { margin: 0; }
 .site-footer .grid { row-gap: var(--s4); }
 .site-footer .ic { stroke: #A9C8B3; }
 .site-footer .logo, .site-footer a.logo { font-size: 18px; color: var(--ink); }
+.f-social { display: flex; gap: 8px; margin-top: 10px; }
+.site-footer .f-social a { display: inline-grid; place-items: center; width: 44px; height: 44px; padding: 0; margin-left: -10px; border-radius: 999px; }
+.site-footer .f-social a + a { margin-left: 0; }
+.f-social .ic { width: 22px; height: 22px; stroke: #F5F3EE; transition: stroke .2s ease; }
+.site-footer .f-social a:hover { text-decoration: none; background: rgba(245, 243, 238, .08); }
 .f-a { grid-column: 1 / span 4; }
 .f-b { grid-column: 5 / span 4; }
 .f-c { grid-column: 9 / span 4; }
