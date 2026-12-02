@@ -381,6 +381,8 @@ figure.review { margin: 0; }
   .calc__foot .btn { width: 100%; justify-content: center; }
   .calc__apt { grid-template-columns: 1fr; }
   .calc__apt .check { padding-bottom: 0; }
+  .calc__apt .calc__cap { display: inline; margin-left: 4px; font-size: var(--fs-14); }
+  .calc__apt .calc__cap::before { content: "· " / ""; }
   .calc__gs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
