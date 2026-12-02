@@ -376,7 +376,7 @@
       apt: 'Kérjük, válasszon legalább egy apartmant.',
       consent: 'Az elküldéshez el kell fogadnia az adatkezelést.',
       sum: 'Kérjük, javítsa a megjelölt mezőket.',
-      sent: 'Megnyitottuk a levelezőjét az előre kitöltött üzenettel. Kérjük, küldje el az e-mailt; ha nem nyílt meg, írjon közvetlenül: ' + EMAIL,
+      sent: 'Megnyitottuk a levelezőjét az előre kitöltött üzenettel, kérjük, küldje el. Ha nem nyílt meg, másolja ki a szöveget, vagy nyissa meg Gmailben:',
     },
     en: {
       name: 'Please enter your name.',
@@ -385,7 +385,7 @@
       apt: 'Please choose at least one apartment.',
       consent: 'Please accept the data processing to send your enquiry.',
       sum: 'Please correct the marked fields.',
-      sent: 'We opened your e-mail app with the message prefilled. Please send it; if it did not open, write to us directly: ' + EMAIL,
+      sent: 'We opened your e-mail app with the message prefilled, please send it. If it did not open, copy the text or open it in Gmail:',
     }
   };
   function setErr(id, text) {
@@ -455,6 +455,22 @@
       window.holdudvarLastMail = { subject: subj, body: body };
       (window.holdudvarOpenMail || function (u) { window.location.href = u; })('mailto:' + EMAIL + '?subject=' + encodeURIComponent(subj) + '&body=' + encodeURIComponent(body));
       st.textContent = m.sent;
+      // mentőút, ha a gépen nincs levelezőprogram: másolás vagy Gmail
+      var fb = document.getElementById('f-fallback'), gm = document.getElementById('f-gmail');
+      if (fb && gm) {
+        gm.href = 'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(EMAIL) + '&su=' + encodeURIComponent(subj) + '&body=' + encodeURIComponent(body);
+        fb.hidden = false;
+      }
+    });
+    var cp = document.getElementById('f-copy');
+    if (cp) cp.addEventListener('click', function () {
+      var mail = window.holdudvarLastMail, st = document.getElementById('f-status'), en = lang() === 'en';
+      if (!mail) return;
+      var NL = String.fromCharCode(10);
+      var txt = (en ? 'To: ' : 'Címzett: ') + EMAIL + NL + (en ? 'Subject: ' : 'Tárgy: ') + mail.subject + NL + NL + mail.body;
+      var done = function () { st.textContent = en ? 'Copied. Paste it into a new e-mail to ' + EMAIL + '.' : 'Kimásoltuk. Illessze be egy új levélbe, címzett: ' + EMAIL + '.'; };
+      var legacy = function () { var t = document.createElement('textarea'); t.value = txt; t.setAttribute('readonly', ''); t.style.position = 'fixed'; t.style.opacity = '0'; document.body.appendChild(t); t.select(); try { document.execCommand('copy'); } catch (e) {} t.remove(); done(); };
+      if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(txt).then(done, legacy); else legacy();
     });
   }
 })();

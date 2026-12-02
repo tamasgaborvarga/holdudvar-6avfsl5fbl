@@ -57,7 +57,7 @@ def dims(name):
 def img(name, sizes, lazy=True):
     w, h = dims(name)
     hu, en = P[name]
-    return (f'<img src="assets/img/{name}-800.webp" srcset="assets/img/{name}-800.webp 800w, assets/img/{name}-1600.webp {w}w" '
+    return (f'<img src="assets/img/{name}-800.webp" srcset="assets/img/{name}-480.webp 480w, assets/img/{name}-800.webp 800w, assets/img/{name}-1600.webp {w}w" '
             f'sizes="{sizes}" width="{w}" height="{h}"{" loading=\"lazy\"" if lazy else ""} '
             f'alt="{hu}" data-en-alt="{en}">')
 

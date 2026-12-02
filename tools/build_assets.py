@@ -1,4 +1,4 @@
-"""Képek WebP-be (800 + eredeti/max 1600 px) és ikonok (SVG, ICO, apple-touch-icon).
+"""Képek WebP-be (480 + 800 + eredeti/max 1600 px) és ikonok (SVG, ICO, apple-touch-icon).
 
 Futtatás a Holdudvar-zold mappából:  py tools/build_assets.py <inter-tight-variable.ttf>
 Forrás: a v2 („Holdudvar vendeghaz claude design”) valós fotói — az eredetit nem módosítja.
@@ -27,7 +27,7 @@ def photos():
     for name in PHOTOS:
         im = Image.open(SRC / f"{name}.jpg").convert("RGB")
         w, h = im.size
-        for target in (800, 1600):
+        for target in (480, 800, 1600):
             tw = min(target, w)
             th = round(h * tw / w)
             im.resize((tw, th), Image.LANCZOS).save(OUT / f"{name}-{target}.webp", "WEBP", quality=80, method=6)
