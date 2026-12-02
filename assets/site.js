@@ -92,7 +92,32 @@
 
   /* ---- fejléc vonal ---- */
   var header = document.querySelector('.site-header');
-  function onScroll() { if (header) header.classList.toggle('is-scrolled', window.scrollY > 8); }
+  // a fejléc követi az alatta lévő szakasz hátterét
+  var hdrSecs = Array.prototype.slice.call(document.querySelectorAll('main > section, main > div, footer'));
+  function bgOf(el) {
+    while (el && el !== document.documentElement) {
+      var b = getComputedStyle(el).backgroundColor;
+      if (b && b !== 'transparent' && !/rgba\(.*,\s*0\)$/.test(b)) return b;
+      el = el.parentElement;
+    }
+    return getComputedStyle(document.body).backgroundColor;
+  }
+  function syncHeader() {
+    if (!header) return;
+    var y = header.getBoundingClientRect().bottom + 1, under = null;
+    for (var i = 0; i < hdrSecs.length; i++) { var r = hdrSecs[i].getBoundingClientRect(); if (r.top <= y && r.bottom > y) { under = hdrSecs[i]; break; } }
+    if (!under) return;
+    header.style.setProperty('--hdr-bg', bgOf(under));
+    header.classList.toggle('is-dark', under.classList.contains('section--green') || under.tagName === 'FOOTER');
+    // ha a szakasz épp a fejléc alatt kezdődik, a vonal elválaszt; egyébként egy színben olvadnak
+    header.classList.toggle('is-match', under.getBoundingClientRect().top < y - 2);
+  }
+  var hdrTick = false;
+  function onScroll() {
+    if (header) header.classList.toggle('is-scrolled', window.scrollY > 8);
+    if (!hdrTick) { hdrTick = true; requestAnimationFrame(function () { hdrTick = false; syncHeader(); }); }
+  }
+  window.addEventListener('resize', onScroll);
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
