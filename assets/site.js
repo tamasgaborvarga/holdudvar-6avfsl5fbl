@@ -23,12 +23,7 @@
       if (typeof syncHeader === 'function') syncHeader();
     });
   });
-  try {
-    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function (e) {
-      var saved = null; try { saved = localStorage.getItem('holdudvar_theme'); } catch (x) {}
-      if (saved !== 'light' && saved !== 'dark') { applyTheme(e.matches ? 'dark' : 'light'); if (typeof syncHeader === 'function') syncHeader(); }
-    });
-  } catch (e) {}
+  // alapértelmezés: világos mód; sötét csak a látogató választására (nem követi a rendszerbeállítást)
 
   /* ---- nyelv ---- */
   function applyLang(l) {
