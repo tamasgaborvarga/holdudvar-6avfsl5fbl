@@ -20,7 +20,7 @@ PHOTOS = [
 ]
 
 INK, IVORY = "#202321", "#F5F3EE"
-ICON_BG, ICON_FG = "#3F5E4B", "#FFFFFF"  # favikon: zöld alap, fehér H (user, 2026-12-02)
+ICON_BG, ICON_FG = "#0A3834", "#F4F1EA"  # favikon: petrol alap, törtfehér H (user, 2026-12-03)
 
 
 def photos():
