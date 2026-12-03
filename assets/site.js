@@ -286,7 +286,13 @@
     };
     // az Üzenet mező a kalkulátor adataiból magától megfogalmazódik; ha a vendég átírja, onnantól nem írjuk felül
     var fMsg = document.getElementById('f-message'), msgDirty = false, autoMsg = '';
-    if (fMsg) fMsg.addEventListener('input', function () { msgDirty = fMsg.value.trim() !== '' && fMsg.value !== autoMsg; });
+    // az Üzenet mező magassága a tagolt szöveghez igazodik (nem kell görgetni)
+    var fitMsg = function () {
+      if (!fMsg) return;
+      fMsg.style.height = 'auto';
+      fMsg.style.height = (fMsg.scrollHeight + 2) + 'px';
+    };
+    if (fMsg) fMsg.addEventListener('input', function () { msgDirty = fMsg.value.trim() !== '' && fMsg.value !== autoMsg; fitMsg(); });
     var MON = { hu: ['január', 'február', 'március', 'április', 'május', 'június', 'július', 'augusztus', 'szeptember', 'október', 'november', 'december'],
       en: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'] };
     // időszak tömören: 2027. július 5–7. / 2027. július 30. – augusztus 2. ; 5–7 July 2027 / 30 July – 2 August 2027
@@ -310,19 +316,25 @@
       var L = lang(), m = CT[L], list = chosen(), t = '';
       if (list.length && cIn.value && cOut.value && cOut.value > cIn.value) {
         var n = Math.round((parse(cOut.value) - parse(cIn.value)) / 864e5);
-        var apts = list.map(function (x) { return x.name + (L === 'en' ? ' apartment: ' : ' apartman: ') + who(x); }).join('; ');
+        // Tagolt, soronkénti szöveg: egy sor = egy adat, ember és gép is könnyen olvassa.
+        var apts = list.map(function (x) { return x.name + (L === 'en' ? ' apartment: ' : ' apartman: ') + who(x); });
         if (L === 'en') {
-          t = 'I would like to enquire about a stay for ' + range(cIn.value, cOut.value) + ' (' + n + ' nights). ' + apts + '. ' +
-            (lastTotal ? 'The estimated price according to the calculator is ' + fmt(lastTotal) + '. ' : 'Please send me the price in an offer. ') +
-            'Could you let me know whether these dates are available?';
+          t = ['I would like to enquire about the following stay:', '',
+            'Dates: ' + range(cIn.value, cOut.value) + ' (' + n + ' nights)']
+            .concat(apts)
+            .concat(['Estimated price: ' + (lastTotal ? fmt(lastTotal) : 'please send an offer'), '',
+              'Could you let me know whether these dates are available?']).join('\n');
         } else {
-          t = 'Szeretnék érdeklődni a ' + range(cIn.value, cOut.value) + ' közötti időszakra (' + n + ' éjszaka). ' + apts + '. ' +
-            (lastTotal ? 'A kalkulátor szerinti becsült szállásdíj ' + fmt(lastTotal) + '. ' : 'Az árat kérem ajánlatban. ') +
-            'Kérem, jelezzék, hogy szabad-e az időpont.';
+          t = ['Az alábbi időpontra szeretnék érdeklődni:', '',
+            'Időszak: ' + range(cIn.value, cOut.value) + ' (' + n + ' éjszaka)']
+            .concat(apts)
+            .concat(['Becsült szállásdíj: ' + (lastTotal ? fmt(lastTotal) : 'ajánlatban kérem'), '',
+              'Kérem, jelezzék, hogy szabad-e az időpont.']).join('\n');
         }
       }
       autoMsg = t.replace(/ /g, ' ');
       fMsg.value = autoMsg;
+      fitMsg();
     };
     renderCalc = function () { compute(); writeMsg(); };
     var today = new Date(); today.setMinutes(today.getMinutes() - today.getTimezoneOffset());
