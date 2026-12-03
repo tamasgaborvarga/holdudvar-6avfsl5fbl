@@ -1003,3 +1003,30 @@ html[data-theme="dark"] .lang-seg .lang-row__opt[aria-current="true"] { backgrou
 /* sötét mód lábléc: a kitöltött márka-ikonok ne kapjanak körvonalat (elmosódott, vastag hatás) */
 html[data-theme="dark"] .site-footer .f-social .ic { stroke: none; fill: #DCD3C4; transition: fill .2s ease; }
 html[data-theme="dark"] .site-footer .f-social a:hover .ic { fill: #DABB68; }
+
+/* mobil kezdőlap: „holdudvar” — halvány hold és fényudvar a felső üres térben (a név jelentése) */
+.hero__halo { display: none; }
+@media (max-width: 600px) {
+  .hero { position: relative; overflow: hidden; }
+  .hero > .wrap { position: relative; z-index: 1; }
+  .hero__halo {
+    display: block; position: absolute; z-index: 0; pointer-events: none;
+    width: min(88vw, 400px); aspect-ratio: 1; top: calc(var(--s2) - 4vw); right: -26vw;
+    color: var(--accent);
+  }
+  .hero__halo circle { fill: none; stroke: currentColor; stroke-width: 1; }
+  .hero__halo .moon { fill: currentColor; stroke: none; opacity: .10; }
+  .hero__halo .r1 { opacity: .30; }
+  .hero__halo .r2 { opacity: .18; stroke-dasharray: 2 6; }
+  .hero__halo .r3 { opacity: .10; }
+  @media (prefers-reduced-motion: no-preference) {
+    .hero__halo circle { transform-origin: 200px 200px; animation: halo-in 1.6s var(--ease) both; }
+    .hero__halo .r1 { animation-delay: .15s; }
+    .hero__halo .r2 { animation-delay: .3s; }
+    .hero__halo .r3 { animation-delay: .45s; }
+    .hero__halo .r2 { animation: halo-in 1.6s var(--ease) .3s both, halo-spin 120s linear 2s infinite; }
+  }
+}
+@keyframes halo-in { from { opacity: 0; transform: scale(.82); } }
+@keyframes halo-spin { to { transform: rotate(360deg); } }
+html[data-theme="dark"] .hero__halo .moon { opacity: .14; }
