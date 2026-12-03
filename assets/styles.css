@@ -638,7 +638,7 @@ figure.review { margin: 0; }
 
 /* ---------- nyitókép telefonon: fotó felül, teljes szélességben; egy fő gomb ---------- */
 @media (max-width: 600px) {
-  .hero.section--green { padding: 0 0 var(--s6); }
+  .hero, .hero.section--green { padding: 0 0 var(--s6); }
   /* a fő gomb a legkisebb telefonon (360×640) is az első képernyőn legyen */
   .hero .grid { row-gap: var(--s3); }
   .hero__media { grid-row: 1; margin: 0 calc(-1 * var(--gut)); }
