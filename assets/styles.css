@@ -39,7 +39,7 @@
   --r: 6px;
   --ease: cubic-bezier(.2, .7, .2, 1);
   --header-h: 68px;
-  color-scheme: light only;
+  color-scheme: light;
 }
 
 
@@ -770,7 +770,7 @@ a, button, summary, select, label { touch-action: manipulation; }
 
 /* biztonsági sávok (notch, kerekített sarkok, home-indikátor) — viewport-fit=cover mellett */
 .wrap { padding-left: max(var(--gut), env(safe-area-inset-left)); padding-right: max(var(--gut), env(safe-area-inset-right)); }
-.site-footer { padding-bottom: env(safe-area-inset-bottom); }
+.site-footer { padding-bottom: calc(var(--s5) + env(safe-area-inset-bottom)); }
 
 /* nyitókép mobilon: alap térközök */
 @media (max-width: 600px) {
@@ -800,18 +800,6 @@ a, button, summary, select, label { touch-action: manipulation; }
   .apts { row-gap: var(--s6); }
   .split__body .facts > div { padding: 10px 0; }
 
-  /* ártábla: a szezon a sor fölött, alatta a három ár az apartmanok oszlopában */
-  .ptable, .ptable thead, .ptable tbody { display: block; }
-  .ptable__cap { display: block; }
-  .ptable tr { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 10px; border-bottom: 1px solid var(--line); }
-  .ptable thead tr { border-bottom-color: var(--ink); }
-  .ptable tbody tr:last-child { border-bottom: 0; }
-  .ptable th, .ptable td { padding: 0; border: 0; }
-  .ptable thead th { padding: 0 0 10px; text-align: right; }
-  .ptable thead th:first-child { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-  .ptable tbody th { grid-column: 1 / -1; padding: 14px 0 2px; font-size: var(--fs-14); color: var(--muted); }
-  .ptable td { padding: 0 0 14px; font-size: var(--fs-16); }
-
   /* kalkulátor: a nem választott apartman vendégmezői nem foglalnak helyet */
   .calc__apt.is-off { padding: 4px 0; }
   .calc__apt.is-off .calc__gs { display: none; }
@@ -832,10 +820,6 @@ a, button, summary, select, label { touch-action: manipulation; }
 }
 @media (max-width: 374px) {
   .site-header .wrap { gap: 8px; }
-}
-@media (max-width: 600px) {
-  .ptable thead th { border: 0; padding: 0 0 10px; text-align: right; }
-  .ptable td { text-align: right; }
 }
 
 /* =====================================================================
@@ -872,3 +856,64 @@ a, button, summary, select, label { touch-action: manipulation; }
   .hero h1 { margin-top: auto; font-size: clamp(42px, 13.2vw, 58px); }
   .hero { padding-top: var(--s4); }
 }
+
+
+/* =====================================================================
+   SÖTÉT MÓD — ugyanaz a petrol karakter éjszakai tónusban; a tokenek cseréje,
+   így minden komponens követi (a zöld sáv és a lábléc saját tokenjei maradnak)
+   ===================================================================== */
+html[data-theme="dark"] {
+  --bg: #101816;
+  --surface: #17221F;
+  --ink: #ECEAE4;
+  --ink-2: #D0D5D0;
+  --muted: #A1ACA8;
+  --line: #26332F;
+  --line-2: #3A4945;
+  --field: #63726E;
+  --accent: #8FC7BC;
+  --accent-strong: #B7DED6;
+  --on-accent: #0C1513;
+  --shadow: rgba(0, 0, 0, .55);
+  --danger: #E59684;
+  --chip-line: #3F5A55;
+  color-scheme: dark;
+}
+html[data-theme="dark"] .section--green { --bg: #0A2B28; --surface: #103532; }
+html[data-theme="dark"] .site-footer { background: #0A2B28; }
+html[data-theme="dark"] .ph img { filter: brightness(.94); }
+html[data-theme="dark"] ::selection { background: var(--accent); color: var(--on-accent); }
+html[data-theme="dark"] { -webkit-tap-highlight-color: rgba(143, 199, 188, .14); }
+
+/* téma-kapcsoló */
+.theme-btn {
+  appearance: none; background: none; cursor: pointer; color: var(--ink);
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  border: 1px solid var(--line-2); border-radius: 999px;
+  transition: border-color .2s ease, color .2s ease;
+}
+.theme-btn:hover { border-color: var(--accent); color: var(--accent); }
+.theme-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.theme-btn .ic { width: 18px; height: 18px; stroke: currentColor; }
+.theme-btn .ic--sun, html[data-theme="dark"] .theme-btn .ic--moon { display: none; }
+html[data-theme="dark"] .theme-btn .ic--sun { display: block; }
+.theme-btn--bar { position: relative; width: 36px; height: 36px; padding: 0; }
+.theme-btn--bar::after { content: ""; position: absolute; inset: -4px; }
+.theme-btn--menu { display: none; }
+@media (max-width: 780px) {
+  .theme-btn--bar { display: none; }
+  .nav ul li.nav-tools { flex-wrap: wrap; }
+  .theme-btn--menu { display: inline-flex; order: 2; flex: 1 1 100%; height: 48px; font: 500 16px/1 var(--sans); }
+  .nav ul a.nav-call { order: 1; }
+}
+
+/* ártábla mobilon: rövidített hónapnevek, így a szezon és a három ár egy sorba fér
+   (a teljes név a felolvasóknak megmarad) */
+.ptable .mo-s { display: none; }
+@media (max-width: 600px) {
+  .ptable .mo-l { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .ptable .mo-s { display: inline; white-space: nowrap; }
+  .ptable tbody th { white-space: nowrap; }
+}
+.theme-btn .t-to-light, html[data-theme="dark"] .theme-btn .t-to-dark { display: none; }
+html[data-theme="dark"] .theme-btn .t-to-light { display: inline; }

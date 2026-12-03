@@ -7,6 +7,28 @@
   function store(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
   function lang() { return root.getAttribute('data-lang') === 'en' ? 'en' : 'hu'; }
 
+  /* ---- világos / sötét mód: a választás megmarad; amíg nincs választás, a rendszerbeállítást követi ---- */
+  var THEME_BG = { light: '#F4F1EA', dark: '#101816' };
+  function applyTheme(t) {
+    root.setAttribute('data-theme', t);
+    var m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute('content', THEME_BG[t]);
+    document.querySelectorAll('[data-theme-toggle][aria-pressed]').forEach(function (b) { b.setAttribute('aria-pressed', t === 'dark' ? 'true' : 'false'); });
+  }
+  applyTheme(root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light');
+  document.querySelectorAll('[data-theme-toggle]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var t = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      store('holdudvar_theme', t); applyTheme(t);
+      if (typeof syncHeader === 'function') syncHeader();
+    });
+  });
+  try {
+    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function (e) {
+      var saved = null; try { saved = localStorage.getItem('holdudvar_theme'); } catch (x) {}
+      if (saved !== 'light' && saved !== 'dark') { applyTheme(e.matches ? 'dark' : 'light'); if (typeof syncHeader === 'function') syncHeader(); }
+    });
+  } catch (e) {}
+
   /* ---- nyelv ---- */
   function applyLang(l) {
     root.setAttribute('data-lang', l);
