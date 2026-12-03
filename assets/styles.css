@@ -863,16 +863,16 @@ a, button, summary, select, label { touch-action: manipulation; }
 html[data-theme="dark"] {
   /* meleg esti tónus (gyertyafény, sötét fa, len) — nem hideg „tech” szürke */
   --bg: #24211D;
-  --surface: #2D2924;
+  --surface: #302C27;
   --ink: #EFE8DC;
   --ink-2: #DCD3C4;
   --muted: #ADA493;
   --line: #3B3630;
   --line-2: #534C43;
-  --field: #857C6F;
+  --field: #8F8679;
   /* emelkedés: minél „közelebb” van egy felület, annál világosabb (alap < kártya < mező) */
-  --raised: #37322C;
-  --field-bg: #3B362F;
+  --raised: #3B362F;
+  --field-bg: #3E3832;
   --accent: #DABB68;
   --accent-strong: #E8D08E;
   --on-accent: #24211D;
@@ -984,9 +984,9 @@ html[data-theme="dark"] .check input[type="checkbox"]:checked {
 }
 html[data-theme="dark"] .check input[type="checkbox"]:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 html[data-theme="dark"] .check input[type="checkbox"]:disabled { opacity: .45; }
-html[data-theme="dark"] .field input::placeholder, html[data-theme="dark"] .field textarea::placeholder { color: #8E8576; }
+html[data-theme="dark"] .field input::placeholder, html[data-theme="dark"] .field textarea::placeholder { color: #ADA493; }
 /* kapcsoló és szegmens: a gomb/kijelölt rész a világos elem, mint iOS/Material sötétben */
-html[data-theme="dark"] .switch { background: #4A443B; }
+html[data-theme="dark"] .switch { background: #7A7264; }
 html[data-theme="dark"] .switch::after, html[data-theme="dark"] .theme-row[aria-checked="true"] .switch::after { background: #F3EDE2; box-shadow: 0 1px 3px rgba(0,0,0,.4); }
 html[data-theme="dark"] .lang-seg { background: #322D28; box-shadow: inset 0 0 0 1px var(--line); }
 html[data-theme="dark"] .lang-seg .lang-row__opt[aria-current="true"] { background: #4A443B; color: var(--ink); box-shadow: 0 1px 2px rgba(0,0,0,.35); }
