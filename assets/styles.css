@@ -872,12 +872,12 @@ html[data-theme="dark"] {
   --line: #3B3630;
   --line-2: #534C43;
   --field: #7A7266;
-  --accent: #B3C6B1;
-  --accent-strong: #CFDCCB;
+  --accent: #D6C6A8;
+  --accent-strong: #E8DCC4;
   --on-accent: #24211D;
   --shadow: rgba(0, 0, 0, .35);
   --danger: #E4A08C;
-  --chip-line: #5A5A4C;
+  --chip-line: #5E564A;
   color-scheme: dark;
 }
 html[data-theme="dark"] .section--green { --bg: #1D3631; --surface: #243F39; }
