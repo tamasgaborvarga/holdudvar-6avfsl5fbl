@@ -823,7 +823,15 @@ a, button, summary, select, label { touch-action: manipulation; }
 /* =====================================================================
    NYITÓKÉP MOBILON v3 — értékelés a bevezető alatt, 2 gomb
    ===================================================================== */
-.hero__rating { display: none; }
+/* Google-értékelés sor: mobilon és asztalin is */
+.hero__rating { display: block; margin-top: var(--s4); }
+.hero__rating a { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; margin: -10px 0; color: var(--ink); text-decoration: none; font-size: var(--fs-16); }
+.hero__stars { display: inline-flex; gap: 3px; }
+.hero__stars svg { width: 17px; height: 17px; fill: var(--accent); stroke: none; }
+.hero__score { font-weight: 600; }
+.hero__rc { color: var(--muted); text-decoration: underline; text-decoration-color: var(--line-2); text-underline-offset: 4px; transition: color .2s ease; }
+.hero__rating a:hover .hero__rc { color: var(--accent); text-decoration-color: currentColor; }
+.hero__rating a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 4px; }
 @media (max-width: 600px) {
   .hero__rating { display: block; margin-top: var(--s3); }
   .hero__rating a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin: -10px 0; color: var(--ink); text-decoration: none; font-size: var(--fs-14); }
