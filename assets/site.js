@@ -8,7 +8,7 @@
   function lang() { return root.getAttribute('data-lang') === 'en' ? 'en' : 'hu'; }
 
   /* ---- világos / sötét mód: a választás megmarad; amíg nincs választás, a rendszerbeállítást követi ---- */
-  var THEME_BG = { light: '#F4F1EA', dark: '#101816' };
+  var THEME_BG = { light: '#F4F1EA', dark: '#1E2927' };
   function applyTheme(t) {
     root.setAttribute('data-theme', t);
     var m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute('content', THEME_BG[t]);
