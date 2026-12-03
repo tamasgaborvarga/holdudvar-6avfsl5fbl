@@ -760,3 +760,6 @@ a, button, summary, select, label { touch-action: manipulation; }
 .split__body .facts dt.dt-ic { align-items: flex-start; padding-top: 2px; }
 .split__body .facts dt.dt-ic .ic { margin-top: 2px; }
 .split__body .facts dt.dt-ic + dd { align-self: start; }
+.about .facts dt.dt-ic { align-items: flex-start; padding-top: 2px; }
+.about .facts dt.dt-ic .ic { margin-top: 2px; }
+.about .facts dt.dt-ic + dd { align-self: start; }
