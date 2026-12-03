@@ -848,7 +848,17 @@ a, button, summary, select, label { touch-action: manipulation; }
   .hero__trust li { white-space: nowrap; }
   .hero__trust a { display: block; color: inherit; text-decoration: none; }
   .hero__num { display: flex; align-items: baseline; gap: 4px; font: 600 24px/1.1 var(--display); letter-spacing: -0.02em; color: var(--ink); font-variant-numeric: tabular-nums; }
-  .hero__num .hero__star { font-size: 14px; color: var(--accent); transform: translateY(-2px); }
   .hero__lbl { display: block; margin-top: 4px; font-size: var(--fs-13); color: var(--muted); }
   .hero__place { margin-top: var(--s3); }
+}
+
+/* bizalmi sor ikonnal: az ikon a szám előtt, a címke a szám alá igazítva */
+@media (max-width: 600px) {
+  .hero__num { align-items: center; gap: 8px; }
+  .hero__num .ic { width: 20px; height: 20px; stroke-width: 1.5; }
+  .hero__lbl { padding-left: 28px; }
+}
+@media (max-width: 374px) {
+  .hero__trust { gap: 0 var(--s2); }
+  .hero__lbl { padding-left: 0; }
 }
