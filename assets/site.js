@@ -343,6 +343,8 @@
     var today = new Date(); today.setMinutes(today.getMinutes() - today.getTimezoneOffset());
     cIn.min = cOut.min = today.toISOString().slice(0, 10);
     cIn.addEventListener('change', function () {
+      // a távozás legkorábban az érkezés utáni nap lehet (a naptár ne kínáljon korábbit)
+      if (cIn.value) { var y = parse(cIn.value); y.setDate(y.getDate() + 1); cOut.min = y.getFullYear() + '-' + String(y.getMonth() + 1).padStart(2, '0') + '-' + String(y.getDate()).padStart(2, '0'); }
       if (cIn.value && (!cOut.value || cOut.value <= cIn.value)) {
         var x = parse(cIn.value); x.setDate(x.getDate() + 2);
         cOut.value = x.getFullYear() + '-' + String(x.getMonth() + 1).padStart(2, '0') + '-' + String(x.getDate()).padStart(2, '0');

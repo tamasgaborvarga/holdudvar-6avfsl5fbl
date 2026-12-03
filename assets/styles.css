@@ -763,3 +763,88 @@ a, button, summary, select, label { touch-action: manipulation; }
 .about .facts dt.dt-ic { align-items: flex-start; padding-top: 2px; }
 .about .facts dt.dt-ic .ic { margin-top: 2px; }
 .about .facts dt.dt-ic + dd { align-self: start; }
+
+/* =====================================================================
+   MOBIL FINOMHANGOLÁS (2026-12-03) — az asztali nézet változatlan
+   ===================================================================== */
+
+/* biztonsági sávok (notch, kerekített sarkok, home-indikátor) — viewport-fit=cover mellett */
+.wrap { padding-left: max(var(--gut), env(safe-area-inset-left)); padding-right: max(var(--gut), env(safe-area-inset-right)); }
+.site-footer { padding-bottom: env(safe-area-inset-bottom); }
+
+/* nyitókép: bizalmi sor (csak mobilon) */
+.hero__trust { display: none; }
+@media (max-width: 600px) {
+  .hero, .hero.section--green { padding: var(--s5) 0 var(--s5); }
+  .hero__text .lead { margin-top: 14px; }
+  .hero__text .btns { margin-top: var(--s4); display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .hero__text .btns .btn--primary { grid-column: 1 / -1; width: 100%; }
+  .hero__text .btns .btn--secondary, .hero__text .btns .btn.hero-call { display: inline-flex; width: 100%; padding: 0 12px; }
+  .hero__trust {
+    display: grid; grid-template-columns: auto auto auto; justify-content: start; list-style: none; margin: var(--s4) 0 0; padding: 14px 0 0;
+    border-top: 1px solid var(--line); font-size: var(--fs-14); color: var(--ink-2);
+  }
+  .hero__trust li { display: flex; align-items: center; white-space: nowrap; min-height: 20px; }
+  .hero__trust li + li { border-left: 1px solid var(--line-2); margin-left: 12px; padding-left: 12px; }
+  .hero__trust a { display: inline-flex; align-items: center; gap: 5px; min-height: 44px; margin: -12px 0; color: inherit; text-decoration: none; }
+  .hero__star { color: var(--accent); font-size: 13px; }
+  .hero__addr { display: none; }
+  .hero__place { margin-top: 10px; flex-direction: row; font-size: var(--fs-14); }
+}
+@media (max-width: 340px) {
+  .hero__text .btns { grid-template-columns: 1fr; }
+}
+
+/* fejléc: a nyelvváltó mobilon is a sávban van, nem a menü mélyén */
+@media (max-width: 780px) {
+  .tools .lang-btn, .nav .tools a.lang-btn { display: inline-flex; position: relative; height: 36px; min-width: 44px; }
+  .tools .lang-btn::after { content: ""; position: absolute; inset: -4px 0; }
+  .nav-tools .lang-btn, .nav ul .nav-tools a.lang-btn { display: none; }
+  .nav ul a.nav-call { flex: 1 1 100%; }
+  .nav ul { padding-bottom: calc(var(--s3) + env(safe-area-inset-bottom)); }
+}
+
+@media (max-width: 600px) {
+  /* apartmanok: tömörebb ritmus */
+  .apts { row-gap: var(--s6); }
+  .split__body .facts > div { padding: 10px 0; }
+
+  /* ártábla: a szezon a sor fölött, alatta a három ár az apartmanok oszlopában */
+  .ptable, .ptable thead, .ptable tbody { display: block; }
+  .ptable__cap { display: block; }
+  .ptable tr { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 10px; border-bottom: 1px solid var(--line); }
+  .ptable thead tr { border-bottom-color: var(--ink); }
+  .ptable tbody tr:last-child { border-bottom: 0; }
+  .ptable th, .ptable td { padding: 0; border: 0; }
+  .ptable thead th { padding: 0 0 10px; text-align: right; }
+  .ptable thead th:first-child { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .ptable tbody th { grid-column: 1 / -1; padding: 14px 0 2px; font-size: var(--fs-14); color: var(--muted); }
+  .ptable td { padding: 0 0 14px; font-size: var(--fs-16); }
+
+  /* kalkulátor: a nem választott apartman vendégmezői nem foglalnak helyet */
+  .calc__apt.is-off { padding: 4px 0; }
+  .calc__apt.is-off .calc__gs { display: none; }
+  .calc__apt.is-off .check { padding-bottom: 8px; padding-top: 8px; }
+  .calc .check .inline-link { padding: 8px 0; }
+
+  /* vélemények: vízszintes sáv lapozással a hat hosszú kártya egymás alatti sora helyett */
+  .reviews__list {
+    display: flex; gap: 12px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory;
+    margin: 0 calc(-1 * var(--gut)); padding: 0 var(--gut) 6px; scroll-padding: 0 var(--gut); scrollbar-width: none;
+  }
+  .reviews__list::-webkit-scrollbar { display: none; }
+  .reviews__list .review { flex: 0 0 86%; scroll-snap-align: start; justify-content: flex-start; }
+  .reviews__list:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+
+  /* nagyító: a lapozógombok a home-indikátor fölött */
+  .lb__prev, .lb__next { bottom: calc(24px + env(safe-area-inset-bottom)); }
+}
+@media (max-width: 374px) {
+  .site-header .wrap { gap: 8px; }
+  html[lang="en"] .hero__trust { grid-template-columns: auto auto; row-gap: 4px; }
+  html[lang="en"] .hero__trust li:nth-child(3) { grid-column: 1 / -1; border-left: 0; margin-left: 0; padding-left: 0; }
+}
+@media (max-width: 600px) {
+  .ptable thead th { border: 0; padding: 0 0 10px; text-align: right; }
+  .ptable td { text-align: right; }
+}
