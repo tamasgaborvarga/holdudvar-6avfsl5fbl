@@ -741,3 +741,17 @@ a, button, summary, select, label { touch-action: manipulation; }
   .hero__media.hc { grid-template-columns: 1fr; gap: 0; }
   .hero__media.hc .hc__col { display: none; }
 }
+
+/* ---------- mobil kezdőlap: kép nélkül, Hívás gomb a Foglalási érdeklődés alatt ---------- */
+.hero-call { display: none; }
+.hero-call .ic { width: 18px; height: 18px; }
+@media (max-width: 600px) {
+  .hero, .hero.section--green { padding: var(--s6) 0 var(--s4); }
+  .hero__media.hc { display: none; }
+  .hero__text { grid-row: auto; }
+  .hero__text .lead { margin-top: var(--s3); }
+  .hero__text .btns { margin-top: var(--s4); }
+  .hero__text .btns .btn.hero-call { display: inline-flex; width: 100%; }
+  .hero__addr { display: inline-flex; }
+  .hero__place { margin-top: var(--s4); flex-direction: column; gap: 6px; }
+}
