@@ -873,8 +873,8 @@ html[data-theme="dark"] {
   /* emelkedés: minél „közelebb” van egy felület, annál világosabb (alap < kártya < mező) */
   --raised: #37322C;
   --field-bg: #3B362F;
-  --accent: #D6C6A8;
-  --accent-strong: #E8DCC4;
+  --accent: #D4B47C;
+  --accent-strong: #E6CC9C;
   --on-accent: #24211D;
   --shadow: rgba(0, 0, 0, .35);
   --danger: #E4A08C;
