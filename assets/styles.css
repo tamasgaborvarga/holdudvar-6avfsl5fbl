@@ -730,3 +730,14 @@ a, button, summary, select, label { touch-action: manipulation; }
 .page-cta { margin-top: var(--s5); }
 .faq__head .page-cta { margin-top: var(--s4); }
 @media (max-width: 600px) { .page-top { padding-top: var(--s5); } .more-link .btn, .page-cta .btn { width: 100%; } }
+
+/* nyitókép-kollázs VÁGÁS NÉLKÜL (user, 2026-12-03) — bal: kert 4:3, jobb: grill 4:3 + nappali 3:2.
+   Magasság-egyezés: W1 = 1.8889*W2 + 16  =>  W2 = (T - 28px) / 2.8889 (gap 12px) */
+.hero__media.hc { display: grid; grid-template-columns: 1fr calc((100% - 28px) / 2.8889); gap: 12px; align-self: center; }
+.hero__media.hc .ph { height: auto !important; aspect-ratio: auto !important; margin: 0; }
+.hero__media.hc .ph img { width: 100%; height: auto; display: block; object-fit: initial; }
+.hero__media.hc .hc__col { display: flex; flex-direction: column; gap: 12px; }
+@media (max-width: 600px) {
+  .hero__media.hc { grid-template-columns: 1fr; gap: 0; }
+  .hero__media.hc .hc__col { display: none; }
+}
