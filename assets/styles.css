@@ -755,3 +755,8 @@ a, button, summary, select, label { touch-action: manipulation; }
   .hero__addr { display: inline-flex; }
   .hero__place { margin-top: var(--s4); flex-direction: column; gap: 6px; }
 }
+
+/* ---------- apartman-tények ikonnal: az ikon a sor első szövegsorához igazodik ---------- */
+.split__body .facts dt.dt-ic { align-items: flex-start; padding-top: 2px; }
+.split__body .facts dt.dt-ic .ic { margin-top: 2px; }
+.split__body .facts dt.dt-ic + dd { align-self: start; }
