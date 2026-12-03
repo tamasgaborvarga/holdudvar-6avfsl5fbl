@@ -863,27 +863,31 @@ a, button, summary, select, label { touch-action: manipulation; }
    így minden komponens követi (a zöld sáv és a lábléc saját tokenjei maradnak)
    ===================================================================== */
 html[data-theme="dark"] {
-  --bg: #1E2927;
-  --surface: #273532;
-  --ink: #ECEAE4;
-  --ink-2: #D0D5D0;
-  --muted: #A1ACA8;
-  --line: #34433F;
-  --line-2: #4A5A56;
-  --field: #6F7F7A;
-  --accent: #8FC7BC;
-  --accent-strong: #B7DED6;
-  --on-accent: #142019;
-  --shadow: rgba(0, 0, 0, .4);
-  --danger: #E59684;
-  --chip-line: #3F5A55;
+  /* meleg esti tónus (gyertyafény, sötét fa, len) — nem hideg „tech” szürke */
+  --bg: #24211D;
+  --surface: #2D2924;
+  --ink: #EFE8DC;
+  --ink-2: #DCD3C4;
+  --muted: #ADA493;
+  --line: #3B3630;
+  --line-2: #534C43;
+  --field: #7A7266;
+  --accent: #B3C6B1;
+  --accent-strong: #CFDCCB;
+  --on-accent: #24211D;
+  --shadow: rgba(0, 0, 0, .35);
+  --danger: #E4A08C;
+  --chip-line: #5A5A4C;
   color-scheme: dark;
 }
-html[data-theme="dark"] .section--green { --bg: #123B37; --surface: #19463F; }
-html[data-theme="dark"] .site-footer { background: #123B37; }
+html[data-theme="dark"] .section--green { --bg: #1D3631; --surface: #243F39; }
+html[data-theme="dark"] .site-footer { background: #1D3631; }
 html[data-theme="dark"] .ph img { filter: brightness(.97); }
 html[data-theme="dark"] ::selection { background: var(--accent); color: var(--on-accent); }
-html[data-theme="dark"] { -webkit-tap-highlight-color: rgba(143, 199, 188, .14); }
+html[data-theme="dark"] { -webkit-tap-highlight-color: rgba(239, 232, 220, .12); }
+/* fő gomb sötét módban: len-krém, sötét szöveggel — meleg, nem neon */
+html[data-theme="dark"] .btn--primary { background: #EDE4D3; color: #24211D; }
+html[data-theme="dark"] .btn--primary:hover, html[data-theme="dark"] .btn--primary:active { background: #FAF3E6; }
 
 /* téma-kapcsoló */
 .theme-btn {
