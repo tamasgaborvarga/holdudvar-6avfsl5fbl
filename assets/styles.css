@@ -137,7 +137,7 @@ a { color: inherit; }
 .nav { display: flex; align-items: center; gap: var(--s4); }
 .nav ul { display: flex; gap: var(--s3); list-style: none; margin: 0; padding: 0; }
 .nav a {
-  font-family: var(--display); font-weight: 600; font-size: 15px; letter-spacing: -0.01em;
+  font-family: var(--sans); font-weight: 400; font-size: 15px; letter-spacing: 0;
   color: var(--ink); text-decoration: none; white-space: nowrap;
   transition: color .2s ease;
 }
@@ -154,7 +154,7 @@ a { color: inherit; }
 .lang-btn:hover { border-color: var(--accent); color: var(--accent); }
 /* a nyelvváltó link (a, nem button): a .nav a / .nav ul a szabályok ne írják felül */
 .lang-btn { display: inline-flex; align-items: center; justify-content: center; text-decoration: none; }
-.nav a.lang-btn, .nav ul a.lang-btn { display: inline-flex; align-items: center; justify-content: center; padding: 0 10px; font: 600 var(--fs-13)/1 var(--display); letter-spacing: .02em; color: var(--ink); }
+.nav a.lang-btn, .nav ul a.lang-btn { display: inline-flex; align-items: center; justify-content: center; padding: 0 10px; font: 400 var(--fs-13)/1 var(--sans); letter-spacing: .02em; color: var(--ink); }
 .nav a.lang-btn:hover { color: var(--accent); }
 
 /* ---------- gombok, linkek, chipek ---------- */
