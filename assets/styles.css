@@ -862,3 +862,27 @@ a, button, summary, select, label { touch-action: manipulation; }
   .hero__trust { gap: 0 var(--s2); }
   .hero__lbl { padding-left: 0; }
 }
+
+/* =====================================================================
+   NYITÓKÉP MOBILON v3 — értékelés a cím alatt, 2 gomb, ikonos tények
+   ===================================================================== */
+.hero__rating { display: none; }
+@media (max-width: 600px) {
+  .hero__rating { display: block; margin-top: var(--s3); }
+  .hero__rating a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin: -10px 0; color: var(--ink); text-decoration: none; font-size: var(--fs-14); }
+  .hero__stars { display: inline-flex; gap: 2px; }
+  .hero__stars svg { width: 15px; height: 15px; fill: var(--accent); stroke: none; }
+  .hero__score { font-weight: 600; }
+  .hero__rc { color: var(--muted); text-decoration: underline; text-decoration-color: var(--line-2); text-underline-offset: 4px; }
+
+  /* két gomb: a fő gomb és a hívás, egymás alatt, teljes szélességben */
+  .hero__text .btns { margin-top: var(--s4); grid-template-columns: 1fr; }
+  .hero__text .btns .btn--secondary:not(.hero-call) { display: none; }
+
+  /* tények: ikon fölül, rövid szöveg alatta, három egyenlő oszlop */
+  .hero__trust { gap: 0 var(--s2); padding-top: var(--s3); }
+  .hero__trust li { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; font-size: var(--fs-14); color: var(--ink-2); white-space: nowrap; }
+  .hero__trust .ic { width: 22px; height: 22px; }
+  .hero__place { display: none; }
+}
+@media (max-width: 600px) { .hero__trust li { white-space: normal; line-height: 1.35; } }
