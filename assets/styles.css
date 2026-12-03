@@ -1029,3 +1029,18 @@ html[data-theme="dark"] .site-footer .f-social a:hover .ic { fill: #DABB68; }
   .hero__rating { margin-top: var(--s2); }
   .hero__text .btns { padding-top: var(--s3); }
 }
+
+/* mobil: a teljes homlokzat alatt egymás mellett a két kis fotó (vágás nélkül, egyforma magasra) */
+@media (max-width: 600px) {
+  .hero__media.hc .hc__col { display: flex; flex-direction: row; gap: 8px; margin-top: 8px; }
+  .hero__media.hc .hc__col .hc__s { border-radius: var(--r); overflow: hidden; }
+  .hero__media.hc .hc__col .hc__s img { width: 100%; height: auto; display: block; }
+}
+@media (max-width: 600px) {
+  /* képekkel a hős már nem „üres”: nincs képernyőkitöltő térköz, a tartalom szorosan követi a képeket */
+  .hero { min-height: 0; }
+  .hero__text::before, .hero__text::after { content: none; }
+  .hero h1 { font-size: clamp(36px, 10.6vw, 46px); }
+  .hero__text .lead { margin-top: var(--s2); font-size: 17px; }
+  .hero__text .btns { padding-top: var(--s4); }
+}
