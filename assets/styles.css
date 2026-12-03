@@ -1052,3 +1052,14 @@ html[data-theme="dark"] .site-footer .f-social a:hover .ic { fill: #DABB68; }
   .hero__text .lead { margin-top: var(--s2); font-size: 17px; }
   .hero__text .btns { padding-top: var(--s4); }
 }
+
+/* kalkulátor: számozott lépések (időpont → apartman és vendégek → érdeklődés) */
+.calc__step { display: flex; align-items: center; gap: 10px; margin: 0; font: 600 var(--fs-16)/1.3 var(--sans); color: var(--ink); }
+.calc__apts legend.calc__step { margin-bottom: 4px; font-size: var(--fs-16); font-weight: 600; }
+.calc__contact h4.calc__step { font-family: var(--sans); font-size: var(--fs-16); letter-spacing: 0; }
+.calc__step .opt { font-weight: 400; font-size: var(--fs-14); }
+.calc__n { flex: none; display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; border: 1px solid var(--accent); color: var(--accent); font: 600 13px/1 var(--sans); }
+.calc__hint { margin: 0 0 6px; font-size: var(--fs-14); color: var(--muted); max-width: 60ch; }
+.calc__form > .calc__step { margin-bottom: -8px; }
+/* nyelvválasztó: a nem aktív nyelv is AA kontrasztú legyen a szegmens hátterén */
+.nav ul .lang-seg a.lang-row__opt { color: var(--ink-2); }

@@ -49,6 +49,7 @@
    "url": "https://holdudvarvendeghaz.hu/en/",
    "image": [
     "https://holdudvarvendeghaz.hu/assets/img/og-image.jpg",
+    "https://holdudvarvendeghaz.hu/assets/img/homlokzat-1600.webp",
     "https://holdudvarvendeghaz.hu/assets/img/kert-1600.webp"
    ],
    "telephone": [
@@ -174,9 +175,9 @@
     <nav class="nav" aria-label="Main navigation">
       <ul id="nav-list">
         <li><a href="#apartmanok">Apartments</a></li>
-        <li><a href="#arak">Prices</a></li>
         <li><a href="#a-haz">The house</a></li>
         <li><a href="galeria.html">Gallery</a></li>
+        <li><a href="#arak">Prices</a></li>
         <li><a href="gyik.html">FAQ</a></li>
         <li><a href="#kapcsolat">Contact</a></li>
         <li class="nav-tools">
@@ -226,7 +227,6 @@
               >
         </figure>
         <div class="hc__col"><figure class="ph hc__s"><img src="../assets/img/terasz-grill-800.webp" srcset="../assets/img/terasz-grill-480.webp 480w, ../assets/img/terasz-grill-800.webp 800w, ../assets/img/terasz-grill-1600.webp 1448w" sizes="(max-width: 960px) 50vw, 20vw" width="1448" height="1086" alt="The covered grill terrace edged with flowers"></figure><figure class="ph hc__s"><img src="../assets/img/holdfeny-nappali-800.webp" srcset="../assets/img/holdfeny-nappali-480.webp 480w, ../assets/img/holdfeny-nappali-800.webp 800w, ../assets/img/holdfeny-nappali-1600.webp 1600w" sizes="(max-width: 960px) 50vw, 20vw" width="1600" height="1067" alt="The bright living room of the Holdfény apartment"></figure></div>
-        <!-- HIÁNYZIK: ÚJ kezdőfotó kell (user 2026-12-02: mindenképp másik fotó); a kert.jpg csak 1109 px. Cél: kültéri, fekvő 4:3, min. 2400 px. -->
       </div>
     </div>
   </section>
@@ -311,174 +311,6 @@
     </div>
   </section>
 
-  <!-- ============ ÁRAK ============ -->
-  <section class="section" id="arak" aria-labelledby="price-title">
-    <div class="wrap grid prices">
-      <div class="prices__head section__head reveal">
-        <h2 id="price-title">Prices</h2>
-        <p>
-          
-          The price depends on the season and the number of guests. We send the exact amount in an offer.
-        </p>
-      </div>
-      <div class="prices__table reveal">
-        <!-- ELLENŐRIZENDŐ: a számok a CRM arak.json 2027-es JAVASLATÁBÓL jönnek (jovahagyva: false), ott 2 fős apartmanárként; itt a 2 fős ár fele áll fejenként, minden további főre is (pótágy-felár nincs, user döntése 2026-12-02). 1 fős ár nincs a forrásban. Hétvégi felár nincs (user döntése, 2026-12-02), a hétköznapi sáv áll — élesítés előtt a családnak jóvá kell hagynia. Március nincs benne (a ház márc. 1-től nyitva). -->
-        <table class="ptable" role="table">
-          <caption class="ptable__cap">HUF / person / night</caption>
-          <thead role="rowgroup">
-            <tr role="row">
-              <th scope="col" role="columnheader"><span class="sr-only">Season</span></th>
-              <th scope="col" role="columnheader">Telihold</th>
-              <th scope="col" role="columnheader">Félhold</th>
-              <th scope="col" role="columnheader">Holdfény</th>
-            </tr>
-          </thead>
-          <tbody role="rowgroup">
-            <tr role="row">
-              <th scope="row" role="rowheader"><span class="mo-l">April, October</span><span class="mo-s" aria-hidden="true">Apr, Oct</span></th>
-              <td role="cell">10,000</td>
-              <td role="cell">10,000</td>
-              <td role="cell">11,000</td>
-            </tr>
-            <tr role="row">
-              <th scope="row" role="rowheader"><span class="mo-l">May</span><span class="mo-s" aria-hidden="true">May</span></th>
-              <td role="cell">11,000</td>
-              <td role="cell">11,000</td>
-              <td role="cell">12,000</td>
-            </tr>
-            <tr role="row">
-              <th scope="row" role="rowheader"><span class="mo-l">June, September</span><span class="mo-s" aria-hidden="true">Jun, Sep</span></th>
-              <td role="cell">12,000</td>
-              <td role="cell">12,000</td>
-              <td role="cell">13,000</td>
-            </tr>
-            <tr role="row">
-              <th scope="row" role="rowheader"><span class="mo-l">July–August</span><span class="mo-s" aria-hidden="true">Jul–Aug</span></th>
-              <td role="cell">13,500</td>
-              <td role="cell">13,500</td>
-              <td role="cell">14,500</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-      <div class="pinfo reveal">
-          <div><h3>About the price</h3><p>Prices are per person, per night, for at least 2 guests. Children under 2 stay free, children aged 2–6 pay half price. The minimum stay is 2 nights.</p></div>
-          <div><h3>Booking and cancellation</h3><p>A 20% deposit, due within 5 days of the proforma invoice, secures the booking; the rest is paid on site. If you cancel more than 8 days before arrival, we refund the deposit within 2 days; within 8 days the deposit is retained.</p></div>
-          <div><h3>On site</h3><p>The tourist tax is <span class="nowrap">HUF 500 / person / night</span> for guests over 18. Pets are welcome by prior arrangement for <span class="nowrap">HUF 3,000 / night.</span> You can pay in cash, by bank transfer or with an OTP SZÉP card.</p></div>
-      </div>
-
-      <!-- ÁRKALKULÁTOR: az adatok a CRM arak.json-ból (jovahagyva: false) — ELLENŐRIZENDŐ -->
-      <form class="calc reveal" id="kalkulator" aria-labelledby="calc-title" novalidate>
-        <h3 id="calc-title">Work out the price</h3>
-        <div class="calc__form" id="calc">
-          <div class="field">
-            <label for="c-arrive">Arrival</label>
-            <input id="c-arrive" type="date">
-          </div>
-          <div class="field">
-            <label for="c-depart">Departure</label>
-            <input id="c-depart" type="date">
-          </div>
-          <fieldset class="calc__apts field--full">
-            <legend>Apartments and guests <span class="opt">(choose one or more)</span></legend>
-            <div class="calc__apt">
-              <label class="check" for="c-on-telihold"><input type="checkbox" id="c-on-telihold" data-apt-on="Telihold" data-max="4" checked><span>Telihold <span class="calc__cap">up to 4</span></span></label>
-              <div class="calc__gs">
-                <div class="calc__g">
-                  <label for="c-ad-telihold">Adults</label>
-                  <select id="c-ad-telihold" data-apt="Telihold" data-k="ad"></select>
-                </div>
-                <div class="calc__g">
-                  <label for="c-ch-telihold">Age 2–6</label>
-                  <select id="c-ch-telihold" data-apt="Telihold" data-k="ch"></select>
-                </div>
-                <div class="calc__g">
-                  <label for="c-in-telihold">Age 0–2</label>
-                  <select id="c-in-telihold" data-apt="Telihold" data-k="in"></select>
-                </div>
-              </div>
-            </div>
-            <div class="calc__apt">
-              <label class="check" for="c-on-felhold"><input type="checkbox" id="c-on-felhold" data-apt-on="Félhold" data-max="4"><span>Félhold <span class="calc__cap">up to 4</span></span></label>
-              <div class="calc__gs">
-                <div class="calc__g">
-                  <label for="c-ad-felhold">Adults</label>
-                  <select id="c-ad-felhold" data-apt="Félhold" data-k="ad"></select>
-                </div>
-                <div class="calc__g">
-                  <label for="c-ch-felhold">Age 2–6</label>
-                  <select id="c-ch-felhold" data-apt="Félhold" data-k="ch"></select>
-                </div>
-                <div class="calc__g">
-                  <label for="c-in-felhold">Age 0–2</label>
-                  <select id="c-in-felhold" data-apt="Félhold" data-k="in"></select>
-                </div>
-              </div>
-            </div>
-            <div class="calc__apt">
-              <label class="check" for="c-on-holdfeny"><input type="checkbox" id="c-on-holdfeny" data-apt-on="Holdfény" data-max="6"><span>Holdfény <span class="calc__cap">up to 6</span></span></label>
-              <div class="calc__gs">
-                <div class="calc__g">
-                  <label for="c-ad-holdfeny">Adults</label>
-                  <select id="c-ad-holdfeny" data-apt="Holdfény" data-k="ad"></select>
-                </div>
-                <div class="calc__g">
-                  <label for="c-ch-holdfeny">Age 2–6</label>
-                  <select id="c-ch-holdfeny" data-apt="Holdfény" data-k="ch"></select>
-                </div>
-                <div class="calc__g">
-                  <label for="c-in-holdfeny">Age 0–2</label>
-                  <select id="c-in-holdfeny" data-apt="Holdfény" data-k="in"></select>
-                </div>
-              </div>
-            </div>
-          </fieldset>
-        </div>
-        <div class="calc__out" aria-live="polite">
-          <p class="calc__total" id="c-total"></p>
-          <p class="calc__detail" id="c-detail"></p>
-          <ul class="calc__lines" id="c-lines"></ul>
-          <p class="calc__msg" id="c-msg"></p>
-        </div>
-        <div class="calc__contact">
-          <h4>Send an enquiry</h4>
-          <div class="field">
-            <label for="f-name">Name</label>
-            <input id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="f-name-err">
-            <p class="err" id="f-name-err" aria-live="polite"></p>
-          </div>
-          <div class="field">
-            <label for="f-email">E-mail</label>
-            <input id="f-email" name="email" type="email" autocomplete="email" required aria-describedby="f-email-err">
-            <p class="err" id="f-email-err" aria-live="polite"></p>
-          </div>
-          <div class="field field--full">
-            <label for="f-message">Message</label>
-            <textarea id="f-message" name="message" rows="5"></textarea>
-          </div>
-          <div class="field field--full">
-            <label class="check" for="f-consent">
-              <input id="f-consent" name="consent" type="checkbox" required aria-describedby="f-consent-err">
-              <span>I agree that Holdudvar Vendégház may process my data to answer this enquiry. Details: <a class="inline-link" href="adatkezeles.html">Privacy notice</a>.</span>
-            </label>
-            <p class="err" id="f-consent-err" aria-live="polite"></p>
-          </div>
-        </div>
-        <div class="calc__foot">
-          <p class="calc__note">An estimate. Tourist tax (HUF 500/person/night, over 18) is paid on site; pets HUF 3,000/night. An enquiry is not a confirmed booking: we reply about availability and send an offer.</p>
-          <button class="btn btn--primary" type="submit">Send enquiry</button>
-        </div>
-        <p class="form__status calc__status" id="f-status" role="status" aria-live="polite"></p>
-        <div class="calc__fallback" id="f-fallback" hidden>
-          <button type="button" class="btn btn--secondary" id="f-copy">Copy the message</button>
-          <a class="btn btn--secondary" id="f-gmail" href="https://mail.google.com/" target="_blank" rel="noopener">Open in Gmail</a>
-        </div>
-        <!-- HIÁNYZIK: űrlap-backend (pl. Web3Forms-kulcs) — most mailto-ra esik vissza, mint a v2-ben -->
-        <script type="application/json" id="price-data">{"szezon": {"4": "szel", "5": "majus", "6": "koz", "7": "csucs", "8": "csucs", "9": "koz", "10": "szel"}, "hetvege": [], "ifa": 500, "apt": {"Telihold": {"max": 4, "potagy": 0, "min": 2, "alap": {"csucs": {"hetvege": 32000, "hetkoznap": 27000}, "koz": {"hetvege": 28000, "hetkoznap": 24000}, "majus": {"hetvege": 26000, "hetkoznap": 22000}, "szel": {"hetvege": 24000, "hetkoznap": 20000}}}, "Félhold": {"max": 4, "potagy": 0, "min": 2, "alap": {"csucs": {"hetvege": 32000, "hetkoznap": 27000}, "koz": {"hetvege": 28000, "hetkoznap": 24000}, "majus": {"hetvege": 26000, "hetkoznap": 22000}, "szel": {"hetvege": 24000, "hetkoznap": 20000}}}, "Holdfény": {"max": 6, "potagy": 0, "min": 2, "alap": {"csucs": {"hetvege": 34000, "hetkoznap": 29000}, "koz": {"hetvege": 30000, "hetkoznap": 26000}, "majus": {"hetvege": 28000, "hetkoznap": 24000}, "szel": {"hetvege": 26000, "hetkoznap": 22000}}}}}</script>
-      </form>
-    </div>
-  </section>
-
   <!-- ============ A HÁZRÓL (váltakozó sáv 1) ============ -->
   <section class="section section--surface about" id="a-haz" aria-labelledby="about-title">
     <div class="wrap grid">
@@ -556,19 +388,189 @@
       </div>
       <div class="gal-group reveal">
         <ul class="gal gal--6">
-          <li class="g-big"><a class="ph" href="../assets/img/terasz-etkezo-1600.webp" data-lb="terasz-etkezo" aria-label="Enlarge: A long dining table on the covered terrace"><img src="../assets/img/terasz-etkezo-800.webp" srcset="../assets/img/terasz-etkezo-480.webp 480w, ../assets/img/terasz-etkezo-800.webp 800w, ../assets/img/terasz-etkezo-1600.webp 1448w" sizes="(max-width: 960px) 100vw, 50vw" width="1448" height="1086" loading="lazy" alt="A long dining table on the covered terrace"></a></li>
-          <li class="g-sm"><a class="ph" href="../assets/img/telihold-terasz-1600.webp" data-lb="telihold-terasz" aria-label="Enlarge: The covered terrace of the Telihold cottage with garden furniture"><img src="../assets/img/telihold-terasz-800.webp" srcset="../assets/img/telihold-terasz-480.webp 480w, ../assets/img/telihold-terasz-800.webp 800w, ../assets/img/telihold-terasz-1600.webp 1600w" sizes="(max-width: 960px) 50vw, 25vw" width="1600" height="1067" loading="lazy" alt="The covered terrace of the Telihold cottage with garden furniture"></a></li>
-          <li class="g-sm"><a class="ph" href="../assets/img/holdfeny-nappali2-1600.webp" data-lb="holdfeny-nappali2" aria-label="Enlarge: The Holdfény living room with a dark sofa"><img src="../assets/img/holdfeny-nappali2-800.webp" srcset="../assets/img/holdfeny-nappali2-480.webp 480w, ../assets/img/holdfeny-nappali2-800.webp 800w, ../assets/img/holdfeny-nappali2-1600.webp 1600w" sizes="(max-width: 960px) 50vw, 25vw" width="1600" height="1067" loading="lazy" alt="The Holdfény living room with a dark sofa"></a></li>
+          <li class="g-big"><a class="ph" href="../assets/img/kert-1600.webp" data-lb="kert" aria-label="Enlarge: The garden and the main house's porch in evening light"><img src="../assets/img/kert-800.webp" srcset="../assets/img/kert-480.webp 480w, ../assets/img/kert-800.webp 800w, ../assets/img/kert-1600.webp 1109w" sizes="(max-width: 960px) 100vw, 50vw" width="1109" height="833" loading="lazy" alt="The garden and the main house's porch in evening light"></a></li>
           <li class="g-sm"><a class="ph" href="../assets/img/kert-napozo-1600.webp" data-lb="kert-napozo" aria-label="Enlarge: Sun loungers and a garden swing on the lawn"><img src="../assets/img/kert-napozo-800.webp" srcset="../assets/img/kert-napozo-480.webp 480w, ../assets/img/kert-napozo-800.webp 800w, ../assets/img/kert-napozo-1600.webp 1448w" sizes="(max-width: 960px) 50vw, 25vw" width="1448" height="1086" loading="lazy" alt="Sun loungers and a garden swing on the lawn"></a></li>
-          <li class="g-sm"><a class="ph" href="../assets/img/felhold-nappali-1600.webp" data-lb="felhold-nappali" aria-label="Enlarge: The Félhold living room with a corner sofa"><img src="../assets/img/felhold-nappali-800.webp" srcset="../assets/img/felhold-nappali-480.webp 480w, ../assets/img/felhold-nappali-800.webp 800w, ../assets/img/felhold-nappali-1600.webp 1600w" sizes="(max-width: 960px) 50vw, 25vw" width="1600" height="1067" loading="lazy" alt="The Félhold living room with a corner sofa"></a></li>
-          <li class="g-sm"><a class="ph" href="../assets/img/terasz-grill-1600.webp" data-lb="terasz-grill" aria-label="Enlarge: The covered terrace with flower boxes"><img src="../assets/img/terasz-grill-800.webp" srcset="../assets/img/terasz-grill-480.webp 480w, ../assets/img/terasz-grill-800.webp 800w, ../assets/img/terasz-grill-1600.webp 1448w" sizes="(max-width: 960px) 50vw, 25vw" width="1448" height="1086" loading="lazy" alt="The covered terrace with flower boxes"></a></li>
+          <li class="g-sm"><a class="ph" href="../assets/img/holdfeny-nappali2-1600.webp" data-lb="holdfeny-nappali2" aria-label="Enlarge: The Holdfény living room with a dark sofa"><img src="../assets/img/holdfeny-nappali2-800.webp" srcset="../assets/img/holdfeny-nappali2-480.webp 480w, ../assets/img/holdfeny-nappali2-800.webp 800w, ../assets/img/holdfeny-nappali2-1600.webp 1600w" sizes="(max-width: 960px) 50vw, 25vw" width="1600" height="1067" loading="lazy" alt="The Holdfény living room with a dark sofa"></a></li>
+          <li class="g-sm"><a class="ph" href="../assets/img/telihold-konyha-1600.webp" data-lb="telihold-konyha" aria-label="Enlarge: A laid table in the Telihold dining area"><img src="../assets/img/telihold-konyha-800.webp" srcset="../assets/img/telihold-konyha-480.webp 480w, ../assets/img/telihold-konyha-800.webp 800w, ../assets/img/telihold-konyha-1600.webp 1600w" sizes="(max-width: 960px) 50vw, 25vw" width="1600" height="1067" loading="lazy" alt="A laid table in the Telihold dining area"></a></li>
+          <li class="g-sm"><a class="ph" href="../assets/img/terasz-pergola-1600.webp" data-lb="terasz-pergola" aria-label="Enlarge: A glass table and chairs on the covered terrace"><img src="../assets/img/terasz-pergola-800.webp" srcset="../assets/img/terasz-pergola-480.webp 480w, ../assets/img/terasz-pergola-800.webp 800w, ../assets/img/terasz-pergola-1600.webp 1195w" sizes="(max-width: 960px) 50vw, 25vw" width="1195" height="896" loading="lazy" alt="A glass table and chairs on the covered terrace"></a></li>
+          <li class="g-sm"><a class="ph" href="../assets/img/telihold-furdo-1600.webp" data-lb="telihold-furdo" aria-label="Enlarge: The Telihold shower bathroom"><img src="../assets/img/telihold-furdo-800.webp" srcset="../assets/img/telihold-furdo-480.webp 480w, ../assets/img/telihold-furdo-800.webp 800w, ../assets/img/telihold-furdo-1600.webp 1600w" sizes="(max-width: 960px) 50vw, 25vw" width="1600" height="1067" loading="lazy" alt="The Telihold shower bathroom"></a></li>
         </ul>
       </div>
-      <p class="more-link reveal"><a class="btn btn--secondary" href="galeria.html">All photos (21)</a></p>
+      <p class="more-link reveal"><a class="btn btn--secondary" href="galeria.html">All photos (22)</a></p>
     </div>
   </section>
   <!-- GALERIA:END -->
   <!-- GALERIA:END -->
+
+  <!-- ============ ÁRAK ============ -->
+  <section class="section" id="arak" aria-labelledby="price-title">
+    <div class="wrap grid prices">
+      <div class="prices__head section__head reveal">
+        <h2 id="price-title">Prices</h2>
+        <p>
+          
+          The price depends on the season and the number of guests. We send the exact amount in an offer.
+        </p>
+      </div>
+      <div class="prices__table reveal">
+        <!-- ELLENŐRIZENDŐ: a számok a CRM arak.json 2027-es JAVASLATÁBÓL jönnek (jovahagyva: false), ott 2 fős apartmanárként; itt a 2 fős ár fele áll fejenként, minden további főre is (pótágy-felár nincs, user döntése 2026-12-02). 1 fős ár nincs a forrásban. Hétvégi felár nincs (user döntése, 2026-12-02), a hétköznapi sáv áll — élesítés előtt a családnak jóvá kell hagynia. Március nincs benne (a ház márc. 1-től nyitva). -->
+        <table class="ptable" role="table">
+          <caption class="ptable__cap">HUF / person / night</caption>
+          <thead role="rowgroup">
+            <tr role="row">
+              <th scope="col" role="columnheader"><span class="sr-only">Season</span></th>
+              <th scope="col" role="columnheader">Telihold</th>
+              <th scope="col" role="columnheader">Félhold</th>
+              <th scope="col" role="columnheader">Holdfény</th>
+            </tr>
+          </thead>
+          <tbody role="rowgroup">
+            <tr role="row">
+              <th scope="row" role="rowheader"><span class="mo-l">April, October</span><span class="mo-s" aria-hidden="true">Apr, Oct</span></th>
+              <td role="cell">10,000</td>
+              <td role="cell">10,000</td>
+              <td role="cell">11,000</td>
+            </tr>
+            <tr role="row">
+              <th scope="row" role="rowheader"><span class="mo-l">May</span><span class="mo-s" aria-hidden="true">May</span></th>
+              <td role="cell">11,000</td>
+              <td role="cell">11,000</td>
+              <td role="cell">12,000</td>
+            </tr>
+            <tr role="row">
+              <th scope="row" role="rowheader"><span class="mo-l">June, September</span><span class="mo-s" aria-hidden="true">Jun, Sep</span></th>
+              <td role="cell">12,000</td>
+              <td role="cell">12,000</td>
+              <td role="cell">13,000</td>
+            </tr>
+            <tr role="row">
+              <th scope="row" role="rowheader"><span class="mo-l">July–August</span><span class="mo-s" aria-hidden="true">Jul–Aug</span></th>
+              <td role="cell">13,500</td>
+              <td role="cell">13,500</td>
+              <td role="cell">14,500</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="pinfo reveal">
+          <div><h3>About the price</h3><p>Prices are per person, per night, for at least 2 guests. Children under 2 stay free, children aged 2–6 pay half price. The minimum stay is 2 nights.</p></div>
+          <div><h3>Booking and cancellation</h3><p>A 20% deposit, due within 5 days of the proforma invoice, secures the booking; the rest is paid on site. If you cancel more than 8 days before arrival, we refund the deposit within 2 days; within 8 days the deposit is retained.</p></div>
+          <div><h3>On site</h3><p>The tourist tax is <span class="nowrap">HUF 500 / person / night</span> for guests over 18. Pets are welcome by prior arrangement for <span class="nowrap">HUF 3,000 / night.</span> You can pay in cash, by bank transfer or with an OTP SZÉP card.</p></div>
+      </div>
+
+      <!-- ÁRKALKULÁTOR: az adatok a CRM arak.json-ból (jovahagyva: false) — ELLENŐRIZENDŐ -->
+      <form class="calc reveal" id="kalkulator" aria-labelledby="calc-title" novalidate>
+        <h3 id="calc-title">Estimate the price of your stay</h3>
+        <div class="calc__form" id="calc">
+          <p class="calc__step field--full"><span class="calc__n" aria-hidden="true">1</span>When are you coming?</p>
+          <div class="field">
+            <label for="c-arrive">Arrival</label>
+            <input id="c-arrive" type="date">
+          </div>
+          <div class="field">
+            <label for="c-depart">Departure</label>
+            <input id="c-depart" type="date">
+          </div>
+          <fieldset class="calc__apts field--full">
+            <legend class="calc__step"><span class="calc__n" aria-hidden="true">2</span>Apartments and guests <span class="opt">(choose one or more)</span></legend>
+            <p class="calc__hint">Children under 2 stay free; children aged 2–6 pay half price.</p>
+            <div class="calc__apt">
+              <label class="check" for="c-on-telihold"><input type="checkbox" id="c-on-telihold" data-apt-on="Telihold" data-max="4" checked><span>Telihold <span class="calc__cap">up to 4</span></span></label>
+              <div class="calc__gs">
+                <div class="calc__g">
+                  <label for="c-ad-telihold">Adults</label>
+                  <select id="c-ad-telihold" data-apt="Telihold" data-k="ad"></select>
+                </div>
+                <div class="calc__g">
+                  <label for="c-ch-telihold">Age 2–6</label>
+                  <select id="c-ch-telihold" data-apt="Telihold" data-k="ch"></select>
+                </div>
+                <div class="calc__g">
+                  <label for="c-in-telihold">Age 0–2</label>
+                  <select id="c-in-telihold" data-apt="Telihold" data-k="in"></select>
+                </div>
+              </div>
+            </div>
+            <div class="calc__apt">
+              <label class="check" for="c-on-felhold"><input type="checkbox" id="c-on-felhold" data-apt-on="Félhold" data-max="4"><span>Félhold <span class="calc__cap">up to 4</span></span></label>
+              <div class="calc__gs">
+                <div class="calc__g">
+                  <label for="c-ad-felhold">Adults</label>
+                  <select id="c-ad-felhold" data-apt="Félhold" data-k="ad"></select>
+                </div>
+                <div class="calc__g">
+                  <label for="c-ch-felhold">Age 2–6</label>
+                  <select id="c-ch-felhold" data-apt="Félhold" data-k="ch"></select>
+                </div>
+                <div class="calc__g">
+                  <label for="c-in-felhold">Age 0–2</label>
+                  <select id="c-in-felhold" data-apt="Félhold" data-k="in"></select>
+                </div>
+              </div>
+            </div>
+            <div class="calc__apt">
+              <label class="check" for="c-on-holdfeny"><input type="checkbox" id="c-on-holdfeny" data-apt-on="Holdfény" data-max="6"><span>Holdfény <span class="calc__cap">up to 6</span></span></label>
+              <div class="calc__gs">
+                <div class="calc__g">
+                  <label for="c-ad-holdfeny">Adults</label>
+                  <select id="c-ad-holdfeny" data-apt="Holdfény" data-k="ad"></select>
+                </div>
+                <div class="calc__g">
+                  <label for="c-ch-holdfeny">Age 2–6</label>
+                  <select id="c-ch-holdfeny" data-apt="Holdfény" data-k="ch"></select>
+                </div>
+                <div class="calc__g">
+                  <label for="c-in-holdfeny">Age 0–2</label>
+                  <select id="c-in-holdfeny" data-apt="Holdfény" data-k="in"></select>
+                </div>
+              </div>
+            </div>
+          </fieldset>
+        </div>
+        <div class="calc__out" aria-live="polite">
+          <p class="calc__total" id="c-total"></p>
+          <p class="calc__detail" id="c-detail"></p>
+          <ul class="calc__lines" id="c-lines"></ul>
+          <p class="calc__msg" id="c-msg"></p>
+        </div>
+        <div class="calc__contact">
+          <h4 class="calc__step"><span class="calc__n" aria-hidden="true">3</span>Send an enquiry</h4>
+          <div class="field">
+            <label for="f-name">Name</label>
+            <input id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="f-name-err">
+            <p class="err" id="f-name-err" aria-live="polite"></p>
+          </div>
+          <div class="field">
+            <label for="f-email">E-mail</label>
+            <input id="f-email" name="email" type="email" autocomplete="email" required aria-describedby="f-email-err">
+            <p class="err" id="f-email-err" aria-live="polite"></p>
+          </div>
+          <div class="field field--full">
+            <label for="f-message">Message</label>
+            <textarea id="f-message" name="message" rows="5"></textarea>
+          </div>
+          <div class="field field--full">
+            <label class="check" for="f-consent">
+              <input id="f-consent" name="consent" type="checkbox" required aria-describedby="f-consent-err">
+              <span>I agree that Holdudvar Vendégház may process my data to answer this enquiry. Details: <a class="inline-link" href="adatkezeles.html">Privacy notice</a>.</span>
+            </label>
+            <p class="err" id="f-consent-err" aria-live="polite"></p>
+          </div>
+        </div>
+        <div class="calc__foot">
+          <p class="calc__note">An estimate. Tourist tax (HUF 500/person/night, over 18) is paid on site; pets HUF 3,000/night. An enquiry is not a confirmed booking: we reply about availability and send an offer.</p>
+          <button class="btn btn--primary" type="submit">Send enquiry</button>
+        </div>
+        <p class="form__status calc__status" id="f-status" role="status" aria-live="polite"></p>
+        <div class="calc__fallback" id="f-fallback" hidden>
+          <button type="button" class="btn btn--secondary" id="f-copy">Copy the message</button>
+          <a class="btn btn--secondary" id="f-gmail" href="https://mail.google.com/" target="_blank" rel="noopener">Open in Gmail</a>
+        </div>
+        <!-- HIÁNYZIK: űrlap-backend (pl. Web3Forms-kulcs) — most mailto-ra esik vissza, mint a v2-ben -->
+        <script type="application/json" id="price-data">{"szezon": {"4": "szel", "5": "majus", "6": "koz", "7": "csucs", "8": "csucs", "9": "koz", "10": "szel"}, "hetvege": [], "ifa": 500, "apt": {"Telihold": {"max": 4, "potagy": 0, "min": 2, "alap": {"csucs": {"hetvege": 32000, "hetkoznap": 27000}, "koz": {"hetvege": 28000, "hetkoznap": 24000}, "majus": {"hetvege": 26000, "hetkoznap": 22000}, "szel": {"hetvege": 24000, "hetkoznap": 20000}}}, "Félhold": {"max": 4, "potagy": 0, "min": 2, "alap": {"csucs": {"hetvege": 32000, "hetkoznap": 27000}, "koz": {"hetvege": 28000, "hetkoznap": 24000}, "majus": {"hetvege": 26000, "hetkoznap": 22000}, "szel": {"hetvege": 24000, "hetkoznap": 20000}}}, "Holdfény": {"max": 6, "potagy": 0, "min": 2, "alap": {"csucs": {"hetvege": 34000, "hetkoznap": 29000}, "koz": {"hetvege": 30000, "hetkoznap": 26000}, "majus": {"hetvege": 28000, "hetkoznap": 24000}, "szel": {"hetvege": 26000, "hetkoznap": 22000}}}}}</script>
+      </form>
+    </div>
+  </section>
 
   <!-- ============ VÉLEMÉNYEK ============ -->
   <!-- Forrás: Google Cégprofil, vélemények (lekérve 2026-12-02; 38 vélemény, mind 5 csillag). Szó szerinti idézetek, a hosszú vélemény rövidítve […], emojik nélkül. A „2026. szeptember” a „13 hete” jelölésből számolva. -->

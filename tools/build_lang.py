@@ -172,7 +172,7 @@ def jsonld(lang):
                 "description": ("Three self-contained apartments for 2–6 guests in a renovated century-old house with a tended garden in Tiszafüred, near Lake Tisza."
                                 if en else "Három önálló apartman 2–6 főre egy felújított, százéves házban, gondozott kerttel Tiszafüreden, a Tisza-tó közelében."),
                 "url": home,
-                "image": [BASE + "assets/img/og-image.jpg", BASE + "assets/img/kert-1600.webp"],
+                "image": [BASE + "assets/img/og-image.jpg", BASE + "assets/img/homlokzat-1600.webp", BASE + "assets/img/kert-1600.webp"],
                 "telephone": ["+36202589544", "+36203942551"],
                 "email": "holdudvartiszato@gmail.com",
                 "address": {"@type": "PostalAddress", "streetAddress": "Igari út 21.", "postalCode": "5350",
