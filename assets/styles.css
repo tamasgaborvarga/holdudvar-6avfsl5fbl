@@ -142,7 +142,7 @@ a { color: inherit; }
   transition: color .2s ease;
 }
 .nav a:hover { color: var(--accent); }
-.nav a[aria-current="true"] { color: var(--accent); }
+.nav a[aria-current="true"], .nav a[aria-current="page"] { color: var(--accent); }
 .tools { display: flex; align-items: center; gap: var(--s1); }
 .lang-btn {
   appearance: none; background: none; cursor: pointer;
@@ -217,7 +217,7 @@ a.ph:focus-visible { outline-offset: 4px; border-radius: var(--r); }
 
 /* galéria */
 .gal-group + .gal-group { margin-top: var(--s6); }
-.gal-group h3 { font-size: var(--fs-24); margin-bottom: var(--s3); }
+.gal-group h3, .gal-group h2 { font-size: var(--fs-24); letter-spacing: -0.02em; line-height: 1.08; margin-bottom: var(--s3); }
 .gal-count { font-family: var(--sans); font-size: var(--fs-14); font-weight: 400; color: var(--muted); letter-spacing: 0; margin-left: 6px; vertical-align: middle; }
 .gal { list-style: none; margin: 0; padding: 0; display: grid; grid-auto-flow: dense; gap: 12px; }
 .gal--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -423,10 +423,10 @@ figure.review { margin: 0; }
 .faq__head p { margin-top: var(--s3); color: var(--muted); }
 .faq__list { grid-column: 6 / span 7; grid-row: 1; }
 .faq__group + .faq__group { margin-top: var(--s6); }
-.faq__group h3 { font-size: var(--fs-24); margin-bottom: var(--s2); display: flex; align-items: center; gap: 12px; }
-.faq__group h3 .ic { width: 24px; height: 24px; }
+.faq__group h3, .faq__group h2 { font-size: var(--fs-24); letter-spacing: -0.02em; line-height: 1.08; margin-bottom: var(--s2); display: flex; align-items: center; gap: 12px; }
+.faq__group h3 .ic, .faq__group h2 .ic { width: 24px; height: 24px; }
 .faq details { border-bottom: 1px solid var(--line-2); }
-.faq__group h3 + details { border-top: 1px solid var(--line-2); }
+.faq__group h3 + details, .faq__group h2 + details { border-top: 1px solid var(--line-2); }
 .faq summary {
   list-style: none; cursor: pointer;
   display: grid; grid-template-columns: 1fr 20px; gap: var(--s2); align-items: start;
@@ -586,7 +586,7 @@ figure.review { margin: 0; }
   .site-header.is-open { border-bottom-color: var(--line); }
   .nav ul li { border-top: 1px solid var(--line); }
   .nav ul a { display: block; padding: 16px 0; font-family: var(--display); font-weight: 600; font-size: 22px; letter-spacing: -0.015em; line-height: 1.2; color: var(--ink); }
-  .nav ul a[aria-current="true"] { color: var(--accent); }
+  .nav ul a[aria-current="true"], .nav ul a[aria-current="page"] { color: var(--accent); }
   .logo { font-size: 19px; }
   .tools .lang-btn, .nav .tools a.lang-btn { display: none; }
   .nav ul li.nav-tools { display: flex; align-items: center; gap: 12px; padding-top: var(--s3); border-top: 0; }
@@ -721,3 +721,12 @@ a, button, summary, select, label { touch-action: manipulation; }
   .js .reveal { opacity: 1; transform: none; }
   .ph:hover img { transform: none; }
 }
+
+/* ---------- aloldalak (galeria.html, gyik.html) + „összes” gombok ---------- */
+.page-top { padding-top: var(--s6); }
+.section__head h1, .faq__head h1 { font-size: var(--fs-56); letter-spacing: -0.03em; line-height: 1.05; }
+.more-link { margin-top: var(--s5); }
+.faq__list .more-link { margin-top: var(--s4); }
+.page-cta { margin-top: var(--s5); }
+.faq__head .page-cta { margin-top: var(--s4); }
+@media (max-width: 600px) { .page-top { padding-top: var(--s5); } .more-link .btn, .page-cta .btn { width: 100%; } }

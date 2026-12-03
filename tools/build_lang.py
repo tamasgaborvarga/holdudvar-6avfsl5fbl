@@ -7,7 +7,7 @@ a nyelvváltó link a másik nyelvi URL-re. Ezen felül sitemap.xml és robots.t
 Az éles cím és az indexelhetőség a tools/site.json-ban van:
   "base": a végleges domain (canonical, hreflang, sitemap, JSON-LD erre mutat)
   "indexable": false = előnézet (noindex + robots.txt: Disallow), true = éles
-Futtatás (a sorrend számít):  py tools/build_gallery.py && py tools/build_legal.py && py tools/build_lang.py
+Futtatás (a sorrend számít):  py tools/build_gallery.py && py tools/build_pages.py && py tools/build_legal.py && py tools/build_lang.py
 """
 import json
 import re
@@ -25,6 +25,20 @@ PAGES = {
                   "en": "Holdudvar Guesthouse – accommodation in Tiszafüred, Lake Tisza"},
         "desc": {"hu": "Három önálló apartman 2–6 főre Tiszafüreden, a Tisza-tó közelében. Gondozott kert, fedett terasz, ingyenes parkolás. Árak, árkalkulátor, közvetlen érdeklődés.",
                  "en": "Three self-contained apartments for 2–6 guests in Tiszafüred, near Lake Tisza. Tended garden, covered terrace, free parking. Prices, calculator, direct enquiries."},
+        "sitemap": True,
+    },
+    "galeria": {
+        "title": {"hu": "Galéria – Holdudvar Vendégház, Tiszafüred",
+                  "en": "Gallery – Holdudvar Guesthouse, Tiszafüred"},
+        "desc": {"hu": "Fotók a Holdudvar Vendégház három apartmanjáról (Telihold, Félhold, Holdfény), a gondozott kertről és a fedett teraszról Tiszafüreden.",
+                 "en": "Photos of the three apartments of Holdudvar Guesthouse (Telihold, Félhold, Holdfény), the tended garden and the covered terrace in Tiszafüred."},
+        "sitemap": True,
+    },
+    "gyik": {
+        "title": {"hu": "Gyakori kérdések – Holdudvar Vendégház, Tiszafüred",
+                  "en": "FAQ – Holdudvar Guesthouse, Tiszafüred"},
+        "desc": {"hu": "Érkezés és távozás, fizetés és lemondás, felszereltség, házirend és programok a környéken: válaszok a Holdudvar Vendégház vendégeinek.",
+                 "en": "Arrival and departure, payment and cancellation, amenities, house rules and things to do nearby: answers for guests of Holdudvar Guesthouse."},
         "sitemap": True,
     },
     "impresszum": {
@@ -177,6 +191,22 @@ def jsonld(lang):
     return '<script type="application/ld+json">\n' + json.dumps(data, ensure_ascii=False, indent=1) + "\n</script>"
 
 
+def faq_jsonld(html):
+    """FAQPage a már egynyelvű GYIK-oldal kérdéseiből (a látható szöveggel egyezően)."""
+    def text(frag):
+        frag = re.sub(r"<[^>]+>", " ", frag)
+        return re.sub(r"\s+", " ", frag).strip()
+    qa = []
+    for d in re.findall(r"<details>(.*?)</details>", html, flags=re.S):
+        q = re.search(r"<summary>(.*?)</summary>", d, flags=re.S)
+        a = re.search(r'<div class="faq__a">(.*)', d, flags=re.S)
+        if q and a:
+            qa.append({"@type": "Question", "name": text(q.group(1)),
+                       "acceptedAnswer": {"@type": "Answer", "text": text(a.group(1))}})
+    data = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": qa}
+    return '<script type="application/ld+json">\n' + json.dumps(data, ensure_ascii=False, indent=1) + "\n</script>"
+
+
 def head_meta(page, lang):
     P = PAGES[page]
     robots = "index, follow" if (INDEXABLE and P["sitemap"]) else ("noindex, follow" if INDEXABLE else "noindex, nofollow")
@@ -222,6 +252,8 @@ def build(page, lang):
     h = apply_en_attrs(h) if lang == "en" else h
     h = strip_en_attrs(h)
     h = relink(h, lang)
+    if page == "gyik":
+        h = h.replace("</head>", faq_jsonld(h) + "\n</head>", 1)
     out = ROOT / (("en/" if lang == "en" else "") + f"{page}.html")
     out.parent.mkdir(exist_ok=True)
     out.write_text(h, encoding="utf-8")

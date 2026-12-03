@@ -40,7 +40,10 @@
 
   /* ---- nagyító ---- */
   var lb = document.getElementById('lightbox');
-  var items = Array.prototype.slice.call(document.querySelectorAll('#galeria [data-lb]'));
+  // a lapon lévő összes nagyítható kép, oldalsorrendben, ismétlés nélkül (kezdőlap: apartmanok + válogatás; galeria.html: mind)
+  var seen = {}, items = Array.prototype.slice.call(document.querySelectorAll('[data-lb]')).filter(function (a) {
+    var k = a.getAttribute('data-lb'); if (seen[k]) return false; seen[k] = 1; return true;
+  });
   var cur = 0;
   // asztalon a nyilak a kép két oldalán függőlegesen középen, a bezárás a jobb oldali oszlopban a kép tetejéhez igazítva — mind 20 px-re a képtől
   var lbWide = window.matchMedia('(min-width: 601px)');

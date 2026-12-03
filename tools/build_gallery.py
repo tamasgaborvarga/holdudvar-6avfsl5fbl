@@ -1,6 +1,7 @@
-"""Apartmanonkénti 3 kép + Galéria szekció + nagyító (dialog) beillesztése az index.html-be.
+"""Apartmanonkénti 3 kép + galéria-válogatás + nagyító (dialog) az index forrásába,
+a teljes galéria pedig a tools/src/_galeria-tartalom.html-be (ebből lesz a galeria.html: tools/build_pages.py).
 
-Idempotens: a <!-- GALERIA:START/END --> és <!-- APT-MEDIA:<név> --> jelölők közti részt cseréli.
+Idempotens: a <!-- GALERIA:START/END --> és <!-- NAGYITO:START/END --> jelölők közti részt cseréli.
 Futtatás:  py tools/build_gallery.py
 """
 import unicodedata
@@ -44,6 +45,9 @@ GROUPS = [
     ("Kert és terasz", "Garden and terrace", ["terasz-etkezo", "udvar", "kert-napozo", "terasz-pergola", "terasz-grill", "terasz-este"]),
 ]
 
+# a kezdőlapi válogatás (6 kép: 1 nagy + 5 kicsi), a többi a galeria.html-en
+TEASER = ["terasz-etkezo", "telihold-terasz", "holdfeny-nappali2", "kert-napozo", "felhold-nappali", "terasz-grill"]
+
 APT = {"Telihold": ["telihold-terasz", "telihold-nappali", "telihold-halo"],
        "Félhold": ["felhold-nappali", "felhold-etkezo", "felhold-halo"],
        "Holdfény": ["holdfeny-nappali", "holdfeny-konyha", "holdfeny-halo1"]}
@@ -78,12 +82,12 @@ def apt_media(apt):
 
 
 def gallery():
+    """A galeria.html tartalma: cím, kategória-navigáció, a 4 csoport bento-rácsban."""
     N = sum(len(g[2]) for g in GROUPS)
-    out = ['<!-- GALERIA:START -->',
-           '  <section class="section" id="galeria" aria-labelledby="gal-title">',
+    out = ['  <section class="section page-top" id="galeria" aria-labelledby="gal-title">',
            '    <div class="wrap">',
            '      <div class="section__head reveal">',
-           '        <h2 id="gal-title"><span lang="hu">Galéria</span><span lang="en">Gallery</span></h2>',
+           '        <h1 id="gal-title"><span lang="hu">Galéria</span><span lang="en">Gallery</span></h1>',
            f'        <p><span lang="hu">{N} fotó az apartmanokról, a kertről és a teraszról.</span><span lang="en">{N} photos of the apartments, the garden and the terrace.</span></p>',
            '      </div>']
     # kategória-navigáció: ugrás a csoportokra (a meglévő csoportnevekkel)
@@ -96,8 +100,8 @@ def gallery():
     out += nav
     for gi, (hu, en, names) in enumerate(GROUPS):
         out.append(f'      <div class="gal-group{" gal-group--flip" if gi % 2 else ""} reveal" id="{slug(hu)}">')
-        out.append(f'        <h3><span lang="hu">{hu}</span><span lang="en">{en}</span> <span class="gal-count">{len(names)}</span></h3>' if hu != en
-                   else f'        <h3>{hu} <span class="gal-count">{len(names)}</span></h3>')
+        out.append(f'        <h2><span lang="hu">{hu}</span><span lang="en">{en}</span> <span class="gal-count">{len(names)}</span></h2>' if hu != en
+                   else f'        <h2>{hu} <span class="gal-count">{len(names)}</span></h2>')
         out.append(f'        <ul class="gal gal--{len(names)}">')
         for i, n in enumerate(names):
             # bento, a fotók 3:2-es arányában (alig vág): 5 kép = nagy + 4 kicsi (4 oszlop),
@@ -107,7 +111,31 @@ def gallery():
             out.append(f'          <li class="g-{size}">' + link(n, img(n, sizes), "ph") + '</li>')
         out.append('        </ul>')
         out.append('      </div>')
-    out += ['    </div>', '  </section>', '  <!-- GALERIA:END -->']
+    out += ['      <p class="page-cta reveal"><a class="btn btn--primary" href="index.html#kalkulator"><span lang="hu">Foglalási érdeklődés</span><span lang="en">Booking enquiry</span></a></p>',
+            '    </div>', '  </section>']
+    return "\n".join(out)
+
+
+def teaser():
+    """Kezdőlapi galéria-válogatás: 6 kép (1 nagy + 5 kicsi) + gomb a teljes galériához."""
+    N = sum(len(g[2]) for g in GROUPS)
+    out = ['<!-- GALERIA:START -->',
+           '  <section class="section" id="galeria" aria-labelledby="gal-title">',
+           '    <div class="wrap">',
+           '      <div class="section__head reveal">',
+           '        <h2 id="gal-title"><span lang="hu">Galéria</span><span lang="en">Gallery</span></h2>',
+           '        <p><span lang="hu">Egy kis ízelítő a házból és a kertből.</span><span lang="en">A first look at the house and the garden.</span></p>',
+           '      </div>',
+           '      <div class="gal-group reveal">',
+           f'        <ul class="gal gal--{len(TEASER)}">']
+    for i, n in enumerate(TEASER):
+        size = "big" if i == 0 else "sm"
+        sizes = "(max-width: 960px) 100vw, 50vw" if size != "sm" else "(max-width: 960px) 50vw, 25vw"
+        out.append(f'          <li class="g-{size}">' + link(n, img(n, sizes), "ph") + '</li>')
+    out += ['        </ul>',
+            '      </div>',
+            f'      <p class="more-link reveal"><a class="btn btn--secondary" href="galeria.html"><span lang="hu">Az összes fotó ({N})</span><span lang="en">All photos ({N})</span></a></p>',
+            '    </div>', '  </section>', '  <!-- GALERIA:END -->']
     return "\n".join(out)
 
 
@@ -133,20 +161,15 @@ def main():
         b = s.index('<div class="split__body">', a)
         b = s.rindex('</div>', a, b)
         s = s[:a] + "\n            " + apt_media(apt) + "\n          " + s[b:]
-    # galéria
-    if "<!-- GALERIA:START -->" in s:
-        s = re.sub(r"<!-- GALERIA:START -->.*?<!-- GALERIA:END -->", lambda m: gallery(), s, flags=re.S)
-    else:
-        mark = "  <!-- ============ KÖRNYÉK + HÁZIREND ============ -->"
-        s = s.replace(mark, "  " + gallery() + "\n\n" + mark, 1)
+    # galéria: válogatás a kezdőlapra, a teljes anyag külön forrásba (galeria.html: tools/build_pages.py)
+    s = re.sub(r"<!-- GALERIA:START -->.*?<!-- GALERIA:END -->", lambda m: teaser(), s, flags=re.S)
+    (ROOT / "tools" / "src" / "_galeria-tartalom.html").write_text(
+        "<!-- generálja: tools/build_gallery.py, kézzel ne szerkeszd -->\n" + gallery() + "\n", encoding="utf-8")
     # nagyító
     if "<!-- NAGYITO:START -->" in s:
         s = re.sub(r"<!-- NAGYITO:START -->.*?<!-- NAGYITO:END -->", lambda m: LIGHTBOX, s, flags=re.S)
     else:
         s = s.replace('<script src="assets/site.js" defer></script>', LIGHTBOX + '\n\n<script src="assets/site.js" defer></script>', 1)
-    # menüpont
-    if 'href="#galeria"' not in s:
-        s = s.replace('<li><a href="#gyik">', '<li><a href="#galeria"><span lang="hu">Galéria</span><span lang="en">Gallery</span></a></li>\n        <li><a href="#gyik">', 1)
     p.write_text(s, encoding="utf-8")
     print("ok, data-lb:", s.count("data-lb="))
 

@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = path.resolve(process.argv[2] || 'shots');
-const PAGES = process.argv.slice(3).length ? process.argv.slice(3) : ['index.html', 'impresszum.html', 'adatkezeles.html', 'en/index.html', 'en/impresszum.html', 'en/adatkezeles.html'];
+const PAGES = process.argv.slice(3).length ? process.argv.slice(3) : ['index.html', 'galeria.html', 'gyik.html', 'impresszum.html', 'adatkezeles.html', 'en/index.html', 'en/galeria.html', 'en/gyik.html', 'en/impresszum.html', 'en/adatkezeles.html'];
 const CHROME = 'C:/Program Files/Google/Chrome/Application/chrome.exe';
 fs.mkdirSync(OUT, { recursive: true });
 
