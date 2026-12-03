@@ -13,6 +13,7 @@
     root.setAttribute('data-theme', t);
     var m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute('content', THEME_BG[t]);
     document.querySelectorAll('[data-theme-toggle][aria-pressed]').forEach(function (b) { b.setAttribute('aria-pressed', t === 'dark' ? 'true' : 'false'); });
+    document.querySelectorAll('[data-theme-toggle][role="switch"]').forEach(function (b) { b.setAttribute('aria-checked', t === 'dark' ? 'true' : 'false'); });
   }
   applyTheme(root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light');
   document.querySelectorAll('[data-theme-toggle]').forEach(function (b) {

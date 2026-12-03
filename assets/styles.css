@@ -897,14 +897,10 @@ html[data-theme="dark"] { -webkit-tap-highlight-color: rgba(143, 199, 188, .14);
 .theme-btn .ic { width: 18px; height: 18px; stroke: currentColor; }
 .theme-btn .ic--sun, html[data-theme="dark"] .theme-btn .ic--moon { display: none; }
 html[data-theme="dark"] .theme-btn .ic--sun { display: block; }
-.theme-btn--bar { position: relative; width: 36px; height: 36px; padding: 0; }
+.theme-btn--bar { position: relative; width: 36px; height: 36px; padding: 0; border-color: transparent; color: var(--muted); }
 .theme-btn--bar::after { content: ""; position: absolute; inset: -4px; }
-.theme-btn--menu { display: none; }
 @media (max-width: 780px) {
   .theme-btn--bar { display: none; }
-  .nav ul li.nav-tools { flex-wrap: wrap; }
-  .theme-btn--menu { display: inline-flex; order: 2; flex: 1 1 100%; height: 48px; font: 500 16px/1 var(--sans); }
-  .nav ul a.nav-call { order: 1; }
 }
 
 /* ártábla mobilon: rövidített hónapnevek, így a szezon és a három ár egy sorba fér
@@ -915,5 +911,25 @@ html[data-theme="dark"] .theme-btn .ic--sun { display: block; }
   .ptable .mo-s { display: inline; white-space: nowrap; }
   .ptable tbody th { white-space: nowrap; }
 }
-.theme-btn .t-to-light, html[data-theme="dark"] .theme-btn .t-to-dark { display: none; }
-html[data-theme="dark"] .theme-btn .t-to-light { display: inline; }
+
+/* ártábla: mindenhol a rövid hónapnév (a teljes név a felolvasóknak) */
+.ptable .mo-l { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.ptable .mo-s { display: inline; white-space: nowrap; }
+
+/* menü: sötét mód kapcsolósor — csendes, a menü alján */
+.theme-row { display: none; }
+@media (max-width: 780px) {
+  .nav ul li.nav-tools { flex-wrap: wrap; row-gap: var(--s2); }
+  .theme-row {
+    order: 3; flex: 1 1 100%; display: flex; align-items: center; justify-content: space-between;
+    min-height: 48px; margin-top: var(--s1); padding: 0; border: 0; border-top: 1px solid var(--line); background: none;
+    font: 400 15px/1 var(--sans); color: var(--muted); cursor: pointer; text-align: left;
+    padding-top: var(--s2);
+  }
+  .switch { position: relative; width: 40px; height: 24px; border-radius: 999px; background: var(--line-2); transition: background-color .2s ease; flex: none; }
+  .switch::after { content: ""; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%; background: var(--bg); box-shadow: 0 1px 2px rgba(0,0,0,.2); transition: transform .2s var(--ease); }
+  .theme-row[aria-checked="true"] .switch { background: var(--accent); }
+  .theme-row[aria-checked="true"] .switch::after { transform: translateX(16px); background: var(--on-accent); }
+  .theme-row:focus-visible { outline: none; }
+  .theme-row:focus-visible .switch { outline: 2px solid var(--accent); outline-offset: 3px; }
+}
