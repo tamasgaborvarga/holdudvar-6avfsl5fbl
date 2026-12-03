@@ -788,8 +788,6 @@ a, button, summary, select, label { touch-action: manipulation; }
 
 /* fejléc: a nyelvváltó mobilon is a sávban van, nem a menü mélyén */
 @media (max-width: 780px) {
-  .tools .lang-btn, .nav .tools a.lang-btn { display: inline-flex; position: relative; height: 36px; min-width: 44px; }
-  .tools .lang-btn::after { content: ""; position: absolute; inset: -4px 0; }
   .nav-tools .lang-btn, .nav ul .nav-tools a.lang-btn { display: none; }
   .nav ul a.nav-call { flex: 1 1 100%; }
   .nav ul { padding-bottom: calc(var(--s3) + env(safe-area-inset-bottom)); }
@@ -936,4 +934,25 @@ html[data-theme="dark"] .theme-btn .ic--sun { display: block; }
   .theme-row[aria-checked="true"] .switch::after { transform: translateX(16px); background: var(--on-accent); }
   .theme-row:focus-visible { outline: none; }
   .theme-row:focus-visible .switch { outline: 2px solid var(--accent); outline-offset: 3px; }
+}
+
+/* menü: nyelv sor — a sötét mód sor párja, jobbra HU | EN */
+.lang-row { display: none; }
+@media (max-width: 780px) {
+  .tools .lang-btn, .nav .tools a.lang-btn { display: none; }
+  .theme-row { margin-top: var(--s1); }
+  .lang-row {
+    order: 4; flex: 1 1 100%; display: flex; align-items: center; justify-content: space-between;
+    min-height: 48px; border-top: 1px solid var(--line); padding-top: var(--s2);
+    font: 400 15px/1 var(--sans); color: var(--muted);
+  }
+  .lang-seg { display: inline-flex; padding: 2px; border-radius: 999px; background: var(--line); }
+  .nav ul .lang-seg .lang-row__opt, .lang-seg .lang-row__opt {
+    display: inline-flex; align-items: center; justify-content: center; min-width: 40px; height: 28px; padding: 0 10px;
+    border-radius: 999px; font: 500 13px/1 var(--sans); letter-spacing: .03em; color: var(--muted); text-decoration: none;
+  }
+  .lang-seg .lang-row__opt[aria-current="true"] { background: var(--bg); color: var(--ink); box-shadow: 0 1px 2px rgba(0,0,0,.12); }
+  .lang-seg a.lang-row__opt { position: relative; }
+  .lang-seg a.lang-row__opt::after { content: ""; position: absolute; inset: -10px -4px; }
+  .lang-seg a.lang-row__opt:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 }

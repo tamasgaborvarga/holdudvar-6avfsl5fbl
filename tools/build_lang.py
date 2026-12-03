@@ -129,6 +129,21 @@ def lang_link(page, lang):
     return f'<a class="lang-btn" href="{href}" hreflang="{other}" aria-label="{label[0]}">{label[1]}</a>'
 
 
+def lang_row(page, lang):
+    """Mobil menü: „Nyelv” sor, jobbra HU | EN kapcsoló (az aktuális kiemelve)."""
+    other = OTHER[lang]
+    href = ("en/" if other == "en" else "../") + ("" if page == "index" else f"{page}.html")
+    names = {"hu": ("HU", "Magyar"), "en": ("EN", "English")}
+    opts = []
+    for code in ("hu", "en"):
+        if code == lang:
+            opts.append(f'<span class="lang-row__opt" aria-current="true">{names[code][0]}</span>')
+        else:
+            opts.append(f'<a class="lang-row__opt" href="{href}" hreflang="{code}" lang="{code}" aria-label="{names[code][1]}">{names[code][0]}</a>')
+    lbl = '<span lang="hu">Nyelv</span><span lang="en">Language</span>'
+    return f'<div class="lang-row"><span class="lang-row__lbl">{lbl}</span><span class="lang-seg">{"".join(opts)}</span></div>'
+
+
 def jsonld(lang):
     en = lang == "en"
     home = url("index", lang)
@@ -248,6 +263,7 @@ def build(page, lang):
     h = re.sub(r"try\{var l=localStorage\.getItem\('holdudvar_lang'\);[^\n]*\}catch\(e\)\{\}", "", h)
     h = re.sub(r'<script type="application/ld\+json">.*?</script>', lambda m: jsonld(lang) if page == "index" else "", h, count=1, flags=re.S)
     h = re.sub(r'<button type="button" class="lang-btn" data-lang-toggle[^>]*>.*?</button>', lambda m: lang_link(page, lang), h, flags=re.S)
+    h = h.replace('<div class="lang-row" data-lang-row></div>', lang_row(page, lang))
     h = split_lang(h, lang)
     h = apply_en_attrs(h) if lang == "en" else h
     h = strip_en_attrs(h)
