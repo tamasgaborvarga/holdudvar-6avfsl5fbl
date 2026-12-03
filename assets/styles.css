@@ -999,3 +999,7 @@ html[data-theme="dark"] .lang-seg .lang-row__opt[aria-current="true"] { backgrou
   .hero__text::before { content: ""; flex: 1 1 0; }
   .hero__text::after { content: ""; flex: .5 1 0; }
 }
+
+/* sötét mód lábléc: a kitöltött márka-ikonok ne kapjanak körvonalat (elmosódott, vastag hatás) */
+html[data-theme="dark"] .site-footer .f-social .ic { stroke: none; fill: #DCD3C4; transition: fill .2s ease; }
+html[data-theme="dark"] .site-footer .f-social a:hover .ic { fill: #DABB68; }
