@@ -873,8 +873,8 @@ html[data-theme="dark"] {
   /* emelkedés: minél „közelebb” van egy felület, annál világosabb (alap < kártya < mező) */
   --raised: #37322C;
   --field-bg: #3B362F;
-  --accent: #D4B47C;
-  --accent-strong: #E6CC9C;
+  --accent: #DABB68;
+  --accent-strong: #E8D08E;
   --on-accent: #24211D;
   --shadow: rgba(0, 0, 0, .35);
   --danger: #E4A08C;
@@ -885,12 +885,12 @@ html[data-theme="dark"] .section--green { --bg: #1D3631; --surface: #243F39; }
 /* sötét mód lábléc: a meleg paletta része — az alapnál egy fokkal mélyebb, vékony elválasztóval */
 html[data-theme="dark"] .site-footer {
   --bg: #1B1916; --ink: #EFE8DC; --ink-2: #DCD3C4; --muted: #ADA493;
-  --line: #34302A; --line-2: #4A443B; --accent: #D4B47C;
+  --line: #34302A; --line-2: #4A443B; --accent: #DABB68;
   background: #1B1916; color: var(--ink-2); border-top: 1px solid #34302A;
 }
-html[data-theme="dark"] .site-footer .ic { stroke: #D4B47C; }
-html[data-theme="dark"] .site-footer :focus-visible { outline-color: #D4B47C; }
-html[data-theme="dark"] .site-footer ::selection { background: #D4B47C; color: #1B1916; }
+html[data-theme="dark"] .site-footer .ic { stroke: #DABB68; }
+html[data-theme="dark"] .site-footer :focus-visible { outline-color: #DABB68; }
+html[data-theme="dark"] .site-footer ::selection { background: #DABB68; color: #1B1916; }
 html[data-theme="dark"] .site-footer .f-social a:hover { background: rgba(239, 232, 220, .08); }
 html[data-theme="dark"] .ph img { filter: brightness(.97); }
 html[data-theme="dark"] ::selection { background: var(--accent); color: var(--on-accent); }
