@@ -209,7 +209,7 @@ a { color: inherit; }
 /* ---------- képek ---------- */
 .ph {
   margin: 0; border-radius: var(--ph-r, var(--r-gallery)); overflow: hidden; background: var(--surface);
-  box-shadow: 0 0 0 1px var(--line), 0 24px 48px -28px var(--shadow);
+  box-shadow: 0 24px 48px -28px var(--shadow);
 }
 .ph img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s var(--ease); }
 .ph:hover img { transform: scale(1.02); }
