@@ -46,7 +46,7 @@ GROUPS = [
 ]
 
 # a kezdőlapi válogatás (6 kép: 1 nagy + 5 kicsi), a többi a galeria.html-en
-TEASER = ["kert", "kert-napozo", "holdfeny-nappali2", "telihold-konyha", "terasz-pergola", "telihold-furdo"]
+TEASER = ["kert", "kert-napozo", "holdfeny-nappali2", "telihold-konyha", "terasz-pergola", "holdfeny-halo2"]
 
 APT = {"Telihold": ["telihold-terasz", "telihold-nappali", "telihold-halo"],
        "Félhold": ["felhold-nappali", "felhold-etkezo", "felhold-halo"],
