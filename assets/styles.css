@@ -1117,3 +1117,7 @@ html[data-theme="dark"] .site-footer .f-social a:hover .ic { fill: #DABB68; }
 
 /* Halvány sávok: puha tónusátmenet a széleken (nincs kemény él) */
 .section--surface { background: linear-gradient(to bottom, var(--bg) 0, var(--surface) clamp(72px, 9vw, 140px), var(--surface) calc(100% - clamp(72px, 9vw, 140px)), var(--bg) 100%); }
+/* Vélemények: tele sáv, mert közvetlenül a GYIK előtt nincs hely az átmenetnek */
+#velemenyek.section--surface { background: var(--surface); }
+/* GYIK: az oldal alapháttere (a Vélemények tele sáv után tiszta váltás) */
+#gyik.section--surface { background: transparent; }
