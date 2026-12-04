@@ -1107,3 +1107,6 @@ html[data-theme="dark"] .site-footer .f-social a:hover .ic { fill: #DABB68; }
 .hero__media .ph, .about__media .ph, .shared .ph { --ph-r: var(--r-hero); }
 .apt-media .ph { --ph-r: var(--r-card); }
 .gal .ph { --ph-r: var(--r-gallery); }
+
+/* Mobil: a „(több is választható)” felesleges, a jelölőnégyzetek egyértelműek */
+@media (max-width: 600px) { .calc__step .opt { display: none; } }
