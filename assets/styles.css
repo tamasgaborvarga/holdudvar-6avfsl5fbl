@@ -1087,3 +1087,11 @@ html[data-theme="dark"] .site-footer .f-social a:hover .ic { fill: #DABB68; }
   .hero { min-height: calc(100svh - var(--header-h)); display: flex; align-items: center; padding-bottom: var(--s6); }
   .hero .wrap { width: 100%; }
 }
+
+/* Mobil: szellős, de nem lötyögős — szakaszok közti és fejléc alatti távolság tömörebb */
+@media (max-width: 600px) {
+  .section { padding: 56px 0; }
+  .section__head { margin-bottom: var(--s4); }
+  .section__head p { margin-top: var(--s2); }
+  .apts { row-gap: 56px; }
+}
