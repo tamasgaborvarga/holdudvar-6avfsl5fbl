@@ -1063,3 +1063,27 @@ html[data-theme="dark"] .site-footer .f-social a:hover .ic { fill: #DABB68; }
 .calc__form > .calc__step { margin-bottom: -8px; }
 /* nyelvválasztó: a nem aktív nyelv is AA kontrasztú legyen a szegmens hátterén */
 .nav ul .lang-seg a.lang-row__opt { color: var(--ink-2); }
+
+/* ---------- UI/UX-audit 2026-12-04: egyensúly nagy képernyőn ---------- */
+.prices__side { display: contents; }
+@media (min-width: 1100px) {
+  /* Árak: a bal oszlop ragad, amíg a (hosszabb) kalkulátort olvassa a vendég — nincs üres sáv alatta */
+  .prices { grid-template-rows: auto; }
+  .prices__side { display: block; grid-column: 1 / span 5; grid-row: 1; position: sticky; top: calc(var(--header-h) + var(--s4)); align-self: start; }
+  .prices__side .prices__head, .prices__side .prices__table, .prices__side .pinfo { grid-column: auto; grid-row: auto; }
+  .prices__side .prices__table { margin-top: var(--s4); }
+  .prices__side .pinfo { margin-top: var(--s4); }
+  .calc { grid-row: 1; }
+  /* A ház: a két fotó a szövegoszlop magasságához igazodik, nem lebeg felül */
+  .about .grid { align-items: stretch; }
+  .about__media { align-items: stretch; align-content: center; }
+  .about__media .ph:first-child { aspect-ratio: 4 / 5; align-self: center; }
+  .about__media .ph:last-child { aspect-ratio: 3 / 4; margin-bottom: 0; align-self: end; }
+}
+/* Vélemények: a széles kártyákban is kényelmes sorhossz */
+.review:not(.review--feature) blockquote p { max-width: 62ch; }
+/* Nagyon széles kijelzőn a nyitókép kitölti a képernyőt, nem marad üres sáv alatta */
+@media (min-width: 1700px) and (min-height: 900px) {
+  .hero { min-height: calc(100svh - var(--header-h)); display: flex; align-items: center; padding-bottom: var(--s6); }
+  .hero .wrap { width: 100%; }
+}
