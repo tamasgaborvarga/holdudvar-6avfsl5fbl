@@ -7,7 +7,7 @@
   function store(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
   function lang() { return root.getAttribute('data-lang') === 'en' ? 'en' : 'hu'; }
 
-  /* ---- világos / sötét mód: a választás megmarad; amíg nincs választás, a rendszerbeállítást követi ---- */
+  /* ---- világos / sötét mód: a választás megmarad; alapértelmezés MINDIG világos (a rendszerbeállítást nem követi) ---- */
   var THEME_BG = { light: '#F4F1EA', dark: '#24211D' };
   function applyTheme(t) {
     root.setAttribute('data-theme', t);
@@ -19,7 +19,7 @@
   document.querySelectorAll('[data-theme-toggle]').forEach(function (b) {
     b.addEventListener('click', function () {
       var t = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-      store('holdudvar_theme', t); applyTheme(t);
+      store('holdudvar_theme_v2', t); applyTheme(t);
       if (typeof syncHeader === 'function') syncHeader();
     });
   });
