@@ -1110,3 +1110,7 @@ html[data-theme="dark"] .site-footer .f-social a:hover .ic { fill: #DABB68; }
 
 /* Mobil: a „(több is választható)” felesleges, a jelölőnégyzetek egyértelműek */
 @media (max-width: 600px) { .calc__step .opt { display: none; } }
+
+/* Árak: hónaponként egy sor, nagybetűs rövidítéssel (ÁPR MÁJ JÚN …) */
+.ptable .mo-s { text-transform: none; font-size: var(--fs-13); font-weight: 600; letter-spacing: .08em; color: var(--ink-2); }
+.ptable tbody th, .ptable tbody td { padding-top: 10px; padding-bottom: 10px; }
