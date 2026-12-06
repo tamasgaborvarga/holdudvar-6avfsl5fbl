@@ -291,7 +291,7 @@
         </p>
       </div>
       <div class="prices__table reveal">
-        <!-- ELLENŐRIZENDŐ: a számok a CRM arak.json 2027-es JAVASLATÁBÓL jönnek (jovahagyva: false), ott 2 fős apartmanárként; itt a 2 fős ár fele áll fejenként, minden további főre is (pótágy-felár nincs, user döntése 2026-12-02). 1 fős ár nincs a forrásban. Hétvégi felár nincs (user döntése, 2026-12-02), a hétköznapi sáv áll — élesítés előtt a családnak jóvá kell hagynia. Március nincs benne (a ház márc. 1-től nyitva). -->
+        <!-- ELLENŐRIZENDŐ: a számok a CRM arak.json 2027-es JAVASLATÁBÓL jönnek (jovahagyva: false), ott 2 fős apartmanárként; itt a 2 fős ár fele áll fejenként, minden további főre is (pótágy-felár nincs, user döntése 2026-12-02). 1 fős ár nincs a forrásban. Hétvégi felár nincs (user döntése, 2026-12-02), a hétköznapi sáv áll — élesítés előtt a családnak jóvá kell hagynia. Március (9/9/10 e Ft) a user kérésére az áprilisnál kb. 10%-kal olcsóbb (2026-12-06), család még nem hagyta jóvá. -->
         <table class="ptable" role="table">
           <caption class="ptable__cap"><span lang="hu">Ft / fő / éj</span><span lang="en">HUF / person / night</span></caption>
           <thead role="rowgroup">
@@ -303,6 +303,12 @@
             </tr>
           </thead>
           <tbody role="rowgroup">
+            <tr role="row">
+              <th scope="row" role="rowheader"><span lang="hu"><span class="mo-l">Március</span><span class="mo-s" aria-hidden="true">MÁR</span></span><span lang="en"><span class="mo-l">March</span><span class="mo-s" aria-hidden="true">MAR</span></span></th>
+              <td role="cell"><span lang="hu">9 000</span><span lang="en">9,000</span></td>
+              <td role="cell"><span lang="hu">9 000</span><span lang="en">9,000</span></td>
+              <td role="cell"><span lang="hu">10 000</span><span lang="en">10,000</span></td>
+            </tr>
             <tr role="row">
               <th scope="row" role="rowheader"><span lang="hu"><span class="mo-l">Április</span><span class="mo-s" aria-hidden="true">ÁPR</span></span><span lang="en"><span class="mo-l">April</span><span class="mo-s" aria-hidden="true">APR</span></span></th>
               <td role="cell"><span lang="hu">10 000</span><span lang="en">10,000</span></td>
@@ -463,7 +469,7 @@
           <a class="btn btn--secondary" id="f-gmail" href="https://mail.google.com/" target="_blank" rel="noopener"><span lang="hu">Megnyitás Gmailben</span><span lang="en">Open in Gmail</span></a>
         </div>
         <!-- HIÁNYZIK: űrlap-backend (pl. Web3Forms-kulcs) — most mailto-ra esik vissza, mint a v2-ben -->
-        <script type="application/json" id="price-data">{"szezon": {"4": "szel", "5": "majus", "6": "koz", "7": "csucs", "8": "csucs", "9": "koz", "10": "szel"}, "hetvege": [], "ifa": 500, "apt": {"Telihold": {"max": 4, "potagy": 0, "min": 2, "alap": {"csucs": {"hetvege": 32000, "hetkoznap": 27000}, "koz": {"hetvege": 28000, "hetkoznap": 24000}, "majus": {"hetvege": 26000, "hetkoznap": 22000}, "szel": {"hetvege": 24000, "hetkoznap": 20000}}}, "Félhold": {"max": 4, "potagy": 0, "min": 2, "alap": {"csucs": {"hetvege": 32000, "hetkoznap": 27000}, "koz": {"hetvege": 28000, "hetkoznap": 24000}, "majus": {"hetvege": 26000, "hetkoznap": 22000}, "szel": {"hetvege": 24000, "hetkoznap": 20000}}}, "Holdfény": {"max": 6, "potagy": 0, "min": 2, "alap": {"csucs": {"hetvege": 34000, "hetkoznap": 29000}, "koz": {"hetvege": 30000, "hetkoznap": 26000}, "majus": {"hetvege": 28000, "hetkoznap": 24000}, "szel": {"hetvege": 26000, "hetkoznap": 22000}}}}}</script>
+        <script type="application/json" id="price-data">{"szezon": {"3": "marc", "4": "szel", "5": "majus", "6": "koz", "7": "csucs", "8": "csucs", "9": "koz", "10": "szel"}, "hetvege": [], "ifa": 500, "apt": {"Telihold": {"max": 4, "potagy": 0, "min": 2, "alap": {"csucs": {"hetvege": 32000, "hetkoznap": 27000}, "koz": {"hetvege": 28000, "hetkoznap": 24000}, "majus": {"hetvege": 26000, "hetkoznap": 22000}, "marc": {"hetvege": 22000, "hetkoznap": 18000}, "szel": {"hetvege": 24000, "hetkoznap": 20000}}}, "Félhold": {"max": 4, "potagy": 0, "min": 2, "alap": {"csucs": {"hetvege": 32000, "hetkoznap": 27000}, "koz": {"hetvege": 28000, "hetkoznap": 24000}, "majus": {"hetvege": 26000, "hetkoznap": 22000}, "marc": {"hetvege": 22000, "hetkoznap": 18000}, "szel": {"hetvege": 24000, "hetkoznap": 20000}}}, "Holdfény": {"max": 6, "potagy": 0, "min": 2, "alap": {"csucs": {"hetvege": 34000, "hetkoznap": 29000}, "koz": {"hetvege": 30000, "hetkoznap": 26000}, "majus": {"hetvege": 28000, "hetkoznap": 24000}, "marc": {"hetvege": 24000, "hetkoznap": 20000}, "szel": {"hetvege": 26000, "hetkoznap": 22000}}}}}</script>
       </form>
     </div>
   </section>
