@@ -85,8 +85,8 @@ h1, h2, h3, h4 {
   hyphens: manual;
   text-wrap: balance;
 }
-h1 { font-size: var(--fs-80); font-weight: 700; letter-spacing: -0.03em; line-height: 1; }
-h2 { font-size: var(--fs-56); font-weight: 700; letter-spacing: -0.03em; line-height: 1.02; }
+h1 { font-size: var(--fs-80); font-weight: 700; letter-spacing: -0.03em; line-height: 1.06; }
+h2 { font-size: var(--fs-56); font-weight: 700; letter-spacing: -0.03em; line-height: 1.1; }
 h3 { font-size: var(--fs-32); }
 p { margin: 0; text-wrap: pretty; }
 a { color: inherit; }
@@ -738,7 +738,7 @@ a, button, summary, select, label { touch-action: manipulation; }
 
 /* ---------- aloldalak (galeria.html, gyik.html) + „összes” gombok ---------- */
 .page-top { padding-top: var(--s6); }
-.section__head h1, .faq__head h1 { font-size: var(--fs-56); letter-spacing: -0.03em; line-height: 1.02; }
+.section__head h1, .faq__head h1 { font-size: var(--fs-56); letter-spacing: -0.03em; line-height: 1.1; }
 .more-link { margin-top: var(--s5); }
 .faq__list .more-link { margin-top: var(--s4); }
 .page-cta { margin-top: var(--s5); }
