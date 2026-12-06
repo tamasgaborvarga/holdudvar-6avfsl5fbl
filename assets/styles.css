@@ -63,8 +63,8 @@ body {
   background: var(--bg);
   color: var(--ink-2);
   font-family: var(--sans);
-  font-size: var(--fs-18);
-  line-height: 1.6;
+  font-size: 17px;
+  line-height: 1.55;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
@@ -85,8 +85,8 @@ h1, h2, h3, h4 {
   hyphens: manual;
   text-wrap: balance;
 }
-h1 { font-size: var(--fs-80); font-weight: 700; letter-spacing: -0.02em; line-height: 1.02; }
-h2 { font-size: var(--fs-56); font-weight: 700; letter-spacing: -0.02em; line-height: 1.05; }
+h1 { font-size: var(--fs-80); font-weight: 700; letter-spacing: -0.03em; line-height: 1; }
+h2 { font-size: var(--fs-56); font-weight: 700; letter-spacing: -0.03em; line-height: 1.02; }
 h3 { font-size: var(--fs-32); }
 p { margin: 0; text-wrap: pretty; }
 a { color: inherit; }
@@ -107,6 +107,7 @@ a { color: inherit; }
 .grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); }
 
 .section { padding: var(--s8) 0; }
+.section:not(.section--surface):not(.section--green):not(.hero) { padding-top: var(--s7); }
 .section--surface { background: var(--surface); }
 /* fenyőzöld sáv: a tokenek helyben átírva, így minden komponens követi */
 .section--green {
@@ -121,9 +122,9 @@ a { color: inherit; }
 .section--green ::selection { background: var(--ink); color: #0A3834; }
 .site-footer ::selection, .site-header.is-dark ::selection { background: #F5F3EE; color: #0A3834; }
 .section__head { max-width: 760px; margin-bottom: var(--s6); }
-.section__head p { margin-top: var(--s3); color: var(--muted); max-width: 58ch; }
+.section__head p { margin-top: 20px; color: var(--muted); max-width: 58ch; }
 
-.lead { font-weight: 500; font-size: var(--fs-24); line-height: 1.45; color: var(--ink-2); max-width: 34ch; letter-spacing: 0; }
+.lead { font-weight: 500; font-size: clamp(18px, 1.55vw, 21px); line-height: 1.5; color: var(--ink-2); max-width: 40ch; letter-spacing: 0; }
 .prose p + p { margin-top: var(--s2); }
 .prose p { max-width: 62ch; }
 .muted { color: var(--muted); }
@@ -144,7 +145,7 @@ a { color: inherit; }
 .nav { display: flex; align-items: center; gap: var(--s4); }
 .nav ul { display: flex; gap: var(--s3); list-style: none; margin: 0; padding: 0; }
 .nav a {
-  font-family: var(--sans); font-weight: 600; font-size: 15px; letter-spacing: 0;
+  font-family: var(--sans); font-weight: 500; font-size: 15px; letter-spacing: 0;
   color: var(--ink); text-decoration: none; white-space: nowrap;
   transition: color .2s ease;
 }
@@ -286,7 +287,7 @@ a.ph:focus-visible { outline-offset: 4px; }
 .split__body { grid-column: 9 / span 4; }
 .split--flip .split__media { grid-column: 6 / span 7; grid-row: 1; }
 .split--flip .split__body { grid-column: 1 / span 4; grid-row: 1; }
-.split__body h3 { font-weight: 700; font-size: clamp(28px, 3.6vw, 48px); letter-spacing: -0.018em; line-height: 1.05; }
+.split__body h3 { font-weight: 700; font-size: clamp(26px, 2.6vw, 36px); letter-spacing: -0.025em; line-height: 1.1; }
 .split__body .tagline { margin-top: var(--s1); color: var(--muted); font-size: var(--fs-16); }
 .split__body .facts { margin-top: var(--s4); }
 .split__body .chips { margin-top: var(--s3); }
@@ -737,7 +738,7 @@ a, button, summary, select, label { touch-action: manipulation; }
 
 /* ---------- aloldalak (galeria.html, gyik.html) + „összes” gombok ---------- */
 .page-top { padding-top: var(--s6); }
-.section__head h1, .faq__head h1 { font-size: var(--fs-56); letter-spacing: -0.02em; line-height: 1.05; }
+.section__head h1, .faq__head h1 { font-size: var(--fs-56); letter-spacing: -0.03em; line-height: 1.02; }
 .more-link { margin-top: var(--s5); }
 .faq__list .more-link { margin-top: var(--s4); }
 .page-cta { margin-top: var(--s5); }
