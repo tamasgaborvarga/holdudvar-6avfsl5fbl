@@ -1184,3 +1184,12 @@ html[data-theme="dark"] .site-footer .f-social a:hover .ic { fill: #DABB68; }
   .prices__side .ptable thead th:not(:first-child), .prices__side .ptable tbody td { padding-left: 12px; }
   .prices__side .ptable__cap { font-size: 12px; padding-bottom: 2px; }
 }
+
+/* csiszolás: vélemények kártyái kitöltik a lapozható sort (nincs üres sáv a lapozó előtt) */
+.reviews__list.is-paged { grid-template-rows: minmax(0, 1fr); }
+.reviews__pager { margin-top: var(--s2); }
+/* csiszolás: Árak mobilon/tableten szorosabb térköz a fej, a tábla és a jegyzet között */
+@media (max-width: 1099px) {
+  .prices { row-gap: var(--s3); }
+  .prices .calc { margin-top: var(--s4); }
+}
