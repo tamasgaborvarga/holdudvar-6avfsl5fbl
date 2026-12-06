@@ -1251,3 +1251,4 @@ html[data-theme="dark"] .site-footer .f-social a:hover .ic { fill: #DABB68; }
 @media (max-width: 360px) { :root { --gut: 16px; } }
 @media (max-width: 600px) { .hero h1, .hero.section--green .hero__text h1 { font-size: clamp(33px, 9.6vw, 38px); line-height: 1.1; } }
 @media (max-width: 600px) { .hero__text .lead { font-size: 16px; } }
+.apt-cta { margin-top: var(--s3); }
