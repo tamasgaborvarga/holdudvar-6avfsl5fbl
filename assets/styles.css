@@ -1190,6 +1190,17 @@ html[data-theme="dark"] .site-footer .f-social a:hover .ic { fill: #DABB68; }
 .reviews__pager { margin-top: var(--s2); }
 /* csiszolás: Árak mobilon/tableten szorosabb térköz a fej, a tábla és a jegyzet között */
 @media (max-width: 1099px) {
-  .prices { row-gap: var(--s3); }
-  .prices .calc { margin-top: var(--s4); }
+  .wrap.grid.prices { row-gap: var(--s3); }
+  .wrap.grid.prices .calc { margin-top: var(--s4); }
 }
+@media (max-width: 1099px) { .wrap.grid.prices .prices__head.section__head { margin-bottom: 0; } }
+
+/* fejléc: 781–900 px között (angol feliratokkal is) elférjen a menü */
+@media (min-width: 781px) and (max-width: 900px) {
+  .nav ul { gap: 16px; }
+  .nav { gap: 12px; }
+}
+
+/* ár alatti jegyzet: minden mondat új sorban kezdődik */
+.pinfo .s, .prices__head .s { display: block; }
+@media (min-width: 781px) and (max-width: 900px) { .nav ul { gap: 12px; } .nav { gap: 8px; } }
