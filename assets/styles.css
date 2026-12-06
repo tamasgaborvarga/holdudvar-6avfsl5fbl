@@ -388,6 +388,8 @@ figure.review { margin: 0; }
 .calc__status { grid-column: 1 / -1; }
 .calc__foot { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s2) var(--s4); padding-top: var(--s3); border-top: 1px solid var(--line-2); }
 .calc__note { font-size: var(--fs-14); color: var(--muted); max-width: 62ch; }
+.calc__foot-text { display: flex; flex-direction: column; gap: 6px; max-width: 62ch; }
+.calc__confirm { margin: 0; font-size: var(--fs-16); font-weight: 500; line-height: 1.45; color: var(--ink); }
 @media (max-width: 960px) {
   .calc__form, .calc__out, .calc__contact { grid-column: 1 / -1; }
   .calc__out { min-height: 0; }
@@ -508,6 +510,7 @@ figure.review { margin: 0; }
 .contact__info .facts dd a { text-decoration: none; color: var(--ink); white-space: nowrap; }
 .contact__info .facts dd a:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1px; }
 .contact__info .tlink { margin-top: var(--s4); }
+.contact__info .tlink + .tlink { margin-top: var(--s2); }
 
 /* ---------- lábléc ---------- */
 .site-footer {

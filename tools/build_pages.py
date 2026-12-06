@@ -61,8 +61,8 @@ def main():
     total = qs.count("<details")
 
     # kezdőlap: a kiemelt kérdések + link az összeshez
-    picked = re.findall(r"<details data-kiemelt>.*?</details>", qs, flags=re.S)
-    picked = [p.replace("<details data-kiemelt>", "<details>") for p in picked]
+    picked = re.findall(r"<details data-kiemelt[^>]*>.*?</details>", qs, flags=re.S)
+    picked = [p.replace("<details data-kiemelt", "<details", 1) for p in picked]
     teaser = ("<!-- GYIK-KIEMELT:START -->\n        <div class=\"faq__group\">\n          "
               + "\n          ".join(picked)
               + "\n        </div>\n"
@@ -75,7 +75,7 @@ def main():
         "galeria": ("Galéria — Holdudvar Vendégház", "Gallery — Holdudvar Guesthouse", True,
                     (SRC / "_galeria-tartalom.html").read_text(encoding="utf-8").split("\n", 1)[1]),
         "gyik": ("Gyakori kérdések — Holdudvar Vendégház", "FAQ — Holdudvar Guesthouse", False,
-                 faq_page(re.sub(r"<(/?)h3>", lambda m: "<" + m.group(1) + "h2>", qs.replace("<details data-kiemelt>", "<details>")).rstrip())),
+                 faq_page(re.sub(r"<(/?)h3>", lambda m: "<" + m.group(1) + "h2>", qs.replace("<details data-kiemelt", "<details")).rstrip())),
     }
     for slug, (thu, ten, lb, body) in pages.items():
         head, header, footer = shell(index, slug, thu, ten, lb)
