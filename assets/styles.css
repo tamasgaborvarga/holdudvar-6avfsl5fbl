@@ -1233,3 +1233,21 @@ html[data-theme="dark"] .site-footer .f-social a:hover .ic { fill: #DABB68; }
 .reviews__meta .tlink { margin-top: 6px; }
 @media (max-width: 960px) { .reviews__head h2 { white-space: normal; } }
 .reviews__src { text-wrap: balance; max-width: 40ch; }
+
+/* ---------- mobil-finomítás (2026-12-06): külön mobil típusskála, nem a desktop kicsinyítése ---------- */
+@media (max-width: 600px) {
+  :root { --fs-80: clamp(33px, 9.6vw, 38px); --fs-56: clamp(28px, 8vw, 32px); }
+  body { font-size: 16px; line-height: 1.55; }
+  h1 { letter-spacing: -0.025em; line-height: 1.1; }
+  h2, .section__head h1, .faq__head h1 { letter-spacing: -0.025em; line-height: 1.14; }
+  .section__head p, .hero__text .lead { font-size: 16px; line-height: 1.55; }
+  .section__head { margin-bottom: var(--s5); }
+  .section__head p { margin-top: 12px; }
+  .split__body h3 { font-size: clamp(24px, 6.4vw, 26px); }
+  .review blockquote p, .reviews__list.is-paged .review.review--feature blockquote p { font-size: 16px; font-weight: 400; line-height: 1.6; }
+  .faq summary, .faq__q { font-size: 16px; font-weight: 600; }
+  .reviews__num { font-size: 32px; }
+}
+@media (max-width: 360px) { :root { --gut: 16px; } }
+@media (max-width: 600px) { .hero h1, .hero.section--green .hero__text h1 { font-size: clamp(33px, 9.6vw, 38px); line-height: 1.1; } }
+@media (max-width: 600px) { .hero__text .lead { font-size: 16px; } }
