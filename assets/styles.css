@@ -1221,3 +1221,15 @@ html[data-theme="dark"] .site-footer .f-social a:hover .ic { fill: #DABB68; }
     corner-shape: squircle;
   }
 }
+
+/* vélemények fej: egy soros cím, a jobb oldal rendezett oszlop (pontszám, forrás, link) */
+.reviews__head { align-items: end; }
+.reviews__head h2 { white-space: nowrap; }
+.reviews__meta { flex-direction: column; align-items: flex-start; justify-content: flex-end; gap: 6px; }
+.reviews__score { align-items: center; gap: 12px; }
+.reviews__num { font-size: var(--fs-32); }
+.reviews__stars { font-size: var(--fs-18); }
+.reviews__src { max-width: 36ch; line-height: 1.5; }
+.reviews__meta .tlink { margin-top: 6px; }
+@media (max-width: 960px) { .reviews__head h2 { white-space: normal; } }
+.reviews__src { text-wrap: balance; max-width: 40ch; }
