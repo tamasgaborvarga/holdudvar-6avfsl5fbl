@@ -11,6 +11,68 @@
 
         <div class="faq__group">
           <h3><svg class="ic" aria-hidden="true"><use href="#i-card"/></svg><span lang="hu">Fizetés és lemondás</span><span lang="en">Payment and cancellation</span></h3>
+          <details id="ar-tabla" data-kiemelt><summary><span><span lang="hu">Mennyibe kerül a szállás?</span><span lang="en">How much does it cost?</span></span><span class="faq__mark" aria-hidden="true"></span></summary>
+            <div class="faq__a">
+      <div class="faq__price">
+        <!-- ELLENŐRIZENDŐ: a számok a CRM arak.json 2027-es JAVASLATÁBÓL jönnek (jovahagyva: false), ott 2 fős apartmanárként; itt a 2 fős ár fele áll fejenként, minden további főre is (pótágy-felár nincs, user döntése 2026-12-02). 1 fős ár nincs a forrásban. Hétvégi felár nincs (user döntése, 2026-12-02), a hétköznapi sáv áll — élesítés előtt a családnak jóvá kell hagynia. Március nincs benne (a ház márc. 1-től nyitva). -->
+        <table class="ptable" role="table">
+          <caption class="ptable__cap"><span lang="hu">Ft / fő / éj</span><span lang="en">HUF / person / night</span></caption>
+          <thead role="rowgroup">
+            <tr role="row">
+              <th scope="col" role="columnheader"><span class="sr-only"><span lang="hu">Szezon</span><span lang="en">Season</span></span></th>
+              <th scope="col" role="columnheader">Telihold</th>
+              <th scope="col" role="columnheader">Félhold</th>
+              <th scope="col" role="columnheader">Holdfény</th>
+            </tr>
+          </thead>
+          <tbody role="rowgroup">
+            <tr role="row">
+              <th scope="row" role="rowheader"><span lang="hu"><span class="mo-l">Április</span><span class="mo-s" aria-hidden="true">ÁPR</span></span><span lang="en"><span class="mo-l">April</span><span class="mo-s" aria-hidden="true">APR</span></span></th>
+              <td role="cell"><span lang="hu">10 000</span><span lang="en">10,000</span></td>
+              <td role="cell"><span lang="hu">10 000</span><span lang="en">10,000</span></td>
+              <td role="cell"><span lang="hu">11 000</span><span lang="en">11,000</span></td>
+            </tr>
+            <tr role="row">
+              <th scope="row" role="rowheader"><span lang="hu"><span class="mo-l">Május</span><span class="mo-s" aria-hidden="true">MÁJ</span></span><span lang="en"><span class="mo-l">May</span><span class="mo-s" aria-hidden="true">MAY</span></span></th>
+              <td role="cell"><span lang="hu">11 000</span><span lang="en">11,000</span></td>
+              <td role="cell"><span lang="hu">11 000</span><span lang="en">11,000</span></td>
+              <td role="cell"><span lang="hu">12 000</span><span lang="en">12,000</span></td>
+            </tr>
+            <tr role="row">
+              <th scope="row" role="rowheader"><span lang="hu"><span class="mo-l">Június</span><span class="mo-s" aria-hidden="true">JÚN</span></span><span lang="en"><span class="mo-l">June</span><span class="mo-s" aria-hidden="true">JUN</span></span></th>
+              <td role="cell"><span lang="hu">12 000</span><span lang="en">12,000</span></td>
+              <td role="cell"><span lang="hu">12 000</span><span lang="en">12,000</span></td>
+              <td role="cell"><span lang="hu">13 000</span><span lang="en">13,000</span></td>
+            </tr>
+            <tr role="row">
+              <th scope="row" role="rowheader"><span lang="hu"><span class="mo-l">Július</span><span class="mo-s" aria-hidden="true">JÚL</span></span><span lang="en"><span class="mo-l">July</span><span class="mo-s" aria-hidden="true">JUL</span></span></th>
+              <td role="cell"><span lang="hu">13 500</span><span lang="en">13,500</span></td>
+              <td role="cell"><span lang="hu">13 500</span><span lang="en">13,500</span></td>
+              <td role="cell"><span lang="hu">14 500</span><span lang="en">14,500</span></td>
+            </tr>
+            <tr role="row">
+              <th scope="row" role="rowheader"><span lang="hu"><span class="mo-l">Augusztus</span><span class="mo-s" aria-hidden="true">AUG</span></span><span lang="en"><span class="mo-l">August</span><span class="mo-s" aria-hidden="true">AUG</span></span></th>
+              <td role="cell"><span lang="hu">13 500</span><span lang="en">13,500</span></td>
+              <td role="cell"><span lang="hu">13 500</span><span lang="en">13,500</span></td>
+              <td role="cell"><span lang="hu">14 500</span><span lang="en">14,500</span></td>
+            </tr>
+            <tr role="row">
+              <th scope="row" role="rowheader"><span lang="hu"><span class="mo-l">Szeptember</span><span class="mo-s" aria-hidden="true">SZEP</span></span><span lang="en"><span class="mo-l">September</span><span class="mo-s" aria-hidden="true">SEP</span></span></th>
+              <td role="cell"><span lang="hu">12 000</span><span lang="en">12,000</span></td>
+              <td role="cell"><span lang="hu">12 000</span><span lang="en">12,000</span></td>
+              <td role="cell"><span lang="hu">13 000</span><span lang="en">13,000</span></td>
+            </tr>
+            <tr role="row">
+              <th scope="row" role="rowheader"><span lang="hu"><span class="mo-l">Október</span><span class="mo-s" aria-hidden="true">OKT</span></span><span lang="en"><span class="mo-l">October</span><span class="mo-s" aria-hidden="true">OCT</span></span></th>
+              <td role="cell"><span lang="hu">10 000</span><span lang="en">10,000</span></td>
+              <td role="cell"><span lang="hu">10 000</span><span lang="en">10,000</span></td>
+              <td role="cell"><span lang="hu">11 000</span><span lang="en">11,000</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+              <p><span lang="hu">Az ár fejenként és éjszakánként értendő, legalább 2 fő esetén. A pontos összeget a kalkulátor számolja ki.</span><span lang="en">Prices are per person, per night, for at least 2 guests. The calculator works out the exact amount.</span></p>
+            </div></details>
           <details data-kiemelt><summary><span><span lang="hu">Mit tartalmaz a szállásdíj?</span><span lang="en">What does the price include?</span></span><span class="faq__mark" aria-hidden="true"></span></summary>
             <div class="faq__a"><p><span lang="hu">A szállást, a közművek (víz, villany, gáz) használatát, a takarítást, a tiszta ágyneműt, a törölközőket, valamint a parkolást és a wifit.</span><span lang="en">Accommodation, utilities (water, electricity, gas), cleaning, fresh linen, towels, parking and Wi-Fi.</span></p></div></details>
           <details><summary><span><span lang="hu">Hogyan lehet fizetni?</span><span lang="en">How can I pay?</span></span><span class="faq__mark" aria-hidden="true"></span></summary>

@@ -567,4 +567,10 @@
     new MutationObserver(label).observe(root, { attributes: true, attributeFilter: ['data-lang'] });
     setup();
   })();
+  /* ---- #kérdés-azonosító a címben: a hozzá tartozó kérdés kinyílik ---- */
+  var openHash = function () {
+    var id = decodeURIComponent(location.hash.slice(1)), el = id && document.getElementById(id);
+    if (el && el.tagName === 'DETAILS') { el.open = true; setTimeout(function () { el.scrollIntoView({ block: 'start' }); }, 50); }
+  };
+  openHash(); window.addEventListener('hashchange', openHash);
 })();

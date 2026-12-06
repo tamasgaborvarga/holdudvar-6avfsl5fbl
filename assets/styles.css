@@ -1151,3 +1151,6 @@ html[data-theme="dark"] .site-footer .f-social a:hover .ic { fill: #DABB68; }
   .reviews__list.is-paged.is-fading { opacity: 0; }
 }
 @media (max-width: 600px) { .reviews__pager { display: none; } }
+
+/* ártábla a GYIK-ban */
+.faq__price { max-width: 520px; margin-bottom: var(--s2); }

@@ -286,70 +286,12 @@
       <div class="prices__head section__head reveal">
         <h2 id="price-title"><span lang="hu">Árak</span><span lang="en">Prices</span></h2>
         <p>
-          <span lang="hu">Az ár a szezontól és a létszámtól függ. A pontos összeget ajánlatban küldjük el.</span>
-          <span lang="en">The price depends on the season and the number of guests. We send the exact amount in an offer.</span>
+          <span lang="hu">Az ár fejenként és éjszakánként <span class="nowrap">10 000 és 14 500 Ft</span> között van, a szezontól és az apartmantól függően. A kalkulátor a megadott időpontra kiszámolja a pontos összeget.</span>
+          <span lang="en">Prices range from <span class="nowrap">HUF 10,000 to 14,500</span> per person per night, depending on the season and the apartment. The calculator works out the exact amount for your dates.</span>
         </p>
       </div>
-      <div class="prices__table reveal">
-        <!-- ELLENŐRIZENDŐ: a számok a CRM arak.json 2027-es JAVASLATÁBÓL jönnek (jovahagyva: false), ott 2 fős apartmanárként; itt a 2 fős ár fele áll fejenként, minden további főre is (pótágy-felár nincs, user döntése 2026-12-02). 1 fős ár nincs a forrásban. Hétvégi felár nincs (user döntése, 2026-12-02), a hétköznapi sáv áll — élesítés előtt a családnak jóvá kell hagynia. Március nincs benne (a ház márc. 1-től nyitva). -->
-        <table class="ptable" role="table">
-          <caption class="ptable__cap"><span lang="hu">Ft / fő / éj</span><span lang="en">HUF / person / night</span></caption>
-          <thead role="rowgroup">
-            <tr role="row">
-              <th scope="col" role="columnheader"><span class="sr-only"><span lang="hu">Szezon</span><span lang="en">Season</span></span></th>
-              <th scope="col" role="columnheader">Telihold</th>
-              <th scope="col" role="columnheader">Félhold</th>
-              <th scope="col" role="columnheader">Holdfény</th>
-            </tr>
-          </thead>
-          <tbody role="rowgroup">
-            <tr role="row">
-              <th scope="row" role="rowheader"><span lang="hu"><span class="mo-l">Április</span><span class="mo-s" aria-hidden="true">ÁPR</span></span><span lang="en"><span class="mo-l">April</span><span class="mo-s" aria-hidden="true">APR</span></span></th>
-              <td role="cell"><span lang="hu">10 000</span><span lang="en">10,000</span></td>
-              <td role="cell"><span lang="hu">10 000</span><span lang="en">10,000</span></td>
-              <td role="cell"><span lang="hu">11 000</span><span lang="en">11,000</span></td>
-            </tr>
-            <tr role="row">
-              <th scope="row" role="rowheader"><span lang="hu"><span class="mo-l">Május</span><span class="mo-s" aria-hidden="true">MÁJ</span></span><span lang="en"><span class="mo-l">May</span><span class="mo-s" aria-hidden="true">MAY</span></span></th>
-              <td role="cell"><span lang="hu">11 000</span><span lang="en">11,000</span></td>
-              <td role="cell"><span lang="hu">11 000</span><span lang="en">11,000</span></td>
-              <td role="cell"><span lang="hu">12 000</span><span lang="en">12,000</span></td>
-            </tr>
-            <tr role="row">
-              <th scope="row" role="rowheader"><span lang="hu"><span class="mo-l">Június</span><span class="mo-s" aria-hidden="true">JÚN</span></span><span lang="en"><span class="mo-l">June</span><span class="mo-s" aria-hidden="true">JUN</span></span></th>
-              <td role="cell"><span lang="hu">12 000</span><span lang="en">12,000</span></td>
-              <td role="cell"><span lang="hu">12 000</span><span lang="en">12,000</span></td>
-              <td role="cell"><span lang="hu">13 000</span><span lang="en">13,000</span></td>
-            </tr>
-            <tr role="row">
-              <th scope="row" role="rowheader"><span lang="hu"><span class="mo-l">Július</span><span class="mo-s" aria-hidden="true">JÚL</span></span><span lang="en"><span class="mo-l">July</span><span class="mo-s" aria-hidden="true">JUL</span></span></th>
-              <td role="cell"><span lang="hu">13 500</span><span lang="en">13,500</span></td>
-              <td role="cell"><span lang="hu">13 500</span><span lang="en">13,500</span></td>
-              <td role="cell"><span lang="hu">14 500</span><span lang="en">14,500</span></td>
-            </tr>
-            <tr role="row">
-              <th scope="row" role="rowheader"><span lang="hu"><span class="mo-l">Augusztus</span><span class="mo-s" aria-hidden="true">AUG</span></span><span lang="en"><span class="mo-l">August</span><span class="mo-s" aria-hidden="true">AUG</span></span></th>
-              <td role="cell"><span lang="hu">13 500</span><span lang="en">13,500</span></td>
-              <td role="cell"><span lang="hu">13 500</span><span lang="en">13,500</span></td>
-              <td role="cell"><span lang="hu">14 500</span><span lang="en">14,500</span></td>
-            </tr>
-            <tr role="row">
-              <th scope="row" role="rowheader"><span lang="hu"><span class="mo-l">Szeptember</span><span class="mo-s" aria-hidden="true">SZEP</span></span><span lang="en"><span class="mo-l">September</span><span class="mo-s" aria-hidden="true">SEP</span></span></th>
-              <td role="cell"><span lang="hu">12 000</span><span lang="en">12,000</span></td>
-              <td role="cell"><span lang="hu">12 000</span><span lang="en">12,000</span></td>
-              <td role="cell"><span lang="hu">13 000</span><span lang="en">13,000</span></td>
-            </tr>
-            <tr role="row">
-              <th scope="row" role="rowheader"><span lang="hu"><span class="mo-l">Október</span><span class="mo-s" aria-hidden="true">OKT</span></span><span lang="en"><span class="mo-l">October</span><span class="mo-s" aria-hidden="true">OCT</span></span></th>
-              <td role="cell"><span lang="hu">10 000</span><span lang="en">10,000</span></td>
-              <td role="cell"><span lang="hu">10 000</span><span lang="en">10,000</span></td>
-              <td role="cell"><span lang="hu">11 000</span><span lang="en">11,000</span></td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
       <div class="pinfo reveal">
-          <p><span lang="hu">Az ár fejenként és éjszakánként értendő, legalább 2 fő esetén. 2 éves korig a gyermekek ingyen, 2 és 6 év között fél áron szállnak meg. A legrövidebb foglalható időszak 2 éjszaka. Az idegenforgalmi adó és a kisállat díja nincs az árban. Az előlegről, a lemondásról és a fizetésről a <a class="inline-link" href="gyik.html">gyakori kérdések</a> között olvashat.</span><span lang="en">Prices are per person, per night, for at least 2 guests. Children under 2 stay free, children aged 2–6 pay half price. The minimum stay is 2 nights. The tourist tax and the pet fee are not included. For the deposit, cancellation and payment, see the <a class="inline-link" href="gyik.html">FAQ</a>.</span></p>
+          <p><span lang="hu">Az ár fejenként és éjszakánként értendő, legalább 2 fő esetén. 2 éves korig a gyermekek ingyen, 2 és 6 év között fél áron szállnak meg. A legrövidebb foglalható időszak 2 éjszaka. Az idegenforgalmi adó és a kisállat díja nincs az árban. A szezononkénti árak táblázata, az előleg, a lemondás és a fizetés a <a class="inline-link" href="gyik.html#ar-tabla">gyakori kérdések</a> között olvasható.</span><span lang="en">Prices are per person, per night, for at least 2 guests. Children under 2 stay free, children aged 2–6 pay half price. The minimum stay is 2 nights. The tourist tax and the pet fee are not included. The price table by season, the deposit, cancellation and payment are explained in the <a class="inline-link" href="gyik.html#ar-tabla">FAQ</a>.</span></p>
       </div>
 
       </div>
@@ -570,7 +512,7 @@
               </dl>
             </div></details>
         </div>
-        <p class="more-link"><a class="btn btn--secondary" href="gyik.html"><span lang="hu">Az összes kérdés (19)</span><span lang="en">All questions (19)</span></a></p>
+        <p class="more-link"><a class="btn btn--secondary" href="gyik.html"><span lang="hu">Az összes kérdés (20)</span><span lang="en">All questions (20)</span></a></p>
 <!-- GYIK-KIEMELT:END -->
       </div>
     </div>

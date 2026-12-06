@@ -212,12 +212,12 @@ def faq_jsonld(html):
         frag = re.sub(r"<[^>]+>", " ", frag)
         return re.sub(r"\s+", " ", frag).strip()
     qa = []
-    for d in re.findall(r"<details>(.*?)</details>", html, flags=re.S):
+    for d in re.findall(r"<details(?: [^>]*)?>(.*?)</details>", html, flags=re.S):
         q = re.search(r"<summary>(.*?)</summary>", d, flags=re.S)
         a = re.search(r'<div class="faq__a">(.*)', d, flags=re.S)
         if q and a:
             qa.append({"@type": "Question", "name": text(q.group(1)),
-                       "acceptedAnswer": {"@type": "Answer", "text": text(a.group(1))}})
+                       "acceptedAnswer": {"@type": "Answer", "text": text(re.sub(r"<table.*?</table>", "", a.group(1), flags=re.S))}})
     data = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": qa}
     return '<script type="application/ld+json">\n' + json.dumps(data, ensure_ascii=False, indent=1) + "\n</script>"
 
