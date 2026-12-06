@@ -39,8 +39,8 @@
   /* sarokrádiusz-rendszer (egyetlen forrás) */
   --r-hero: 20px;    /* nyitókép és nagy kiemelt fotók */
   --r-card: 16px;    /* apartman-fotók */
-  --r-gallery: 14px; /* galéria, nagyító, egyéb fotók */
-  --r-panel: 14px;   /* kalkulátor, vélemények, térkép, tartalmi panelek */
+  --r-gallery: 12px; /* galéria, nagyító, egyéb fotók, kisebb kártyák */
+  --r-panel: 16px;   /* kalkulátor, térkép, nagyobb tartalmi panelek */
   --r-btn: 8px;      /* gombok */
   --r-input: 8px;    /* űrlapmezők */
   --r-sm: 6px;       /* címkék, jelvények, másodlagos elemek */
@@ -304,7 +304,7 @@ a.ph:focus-visible { outline-offset: 4px; }
 .reviews__src { font-size: var(--fs-14); color: var(--muted); max-width: 24ch; }
 .reviews__list { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gap); }
 figure.review { margin: 0; }
-.review { background: var(--raised, var(--bg)); border-radius: var(--r-panel); padding: var(--s4); display: flex; flex-direction: column; justify-content: center; gap: var(--s2); }
+.review { background: var(--raised, var(--bg)); border-radius: var(--r-gallery); padding: var(--s4); display: flex; flex-direction: column; justify-content: center; gap: var(--s2); }
 /* változó méretű kártyák (bento): egy kiemelt nagy, egy zöld, a többi eltérő szélességű */
 .review:nth-child(1) { grid-column: 1 / span 5; grid-row: 1 / span 2; }
 .review:nth-child(6) { grid-column: 6 / span 3; grid-row: 1; }
@@ -1204,3 +1204,16 @@ html[data-theme="dark"] .site-footer .f-social a:hover .ic { fill: #DABB68; }
 /* ár alatti jegyzet: minden mondat új sorban kezdődik */
 .pinfo .s, .prices__head .s { display: block; }
 @media (min-width: 781px) and (max-width: 900px) { .nav ul { gap: 12px; } .nav { gap: 8px; } }
+
+/* ---------- Squircle (folytonos görbületű) sarkok ----------
+   Méretrend: 12 px általános (galéria, kártyák), 16 px nagyobb elemek (apartmanfotók, kalkulátor, térkép), 20 px kiemelt képek (nyitókép).
+   Gombok, mezők, címkék kis rádiuszt kapnak. A corner-shape nélküli böngészők a hagyományos border-radiust kapják. */
+@supports (corner-shape: squircle) {
+  .ph, .lb__img, .review, .calc, .map, .form__status,
+  .hero__media.hc .hc__b, .hero__media.hc .hc__col .hc__s,
+  .btn, .lang-btn, .lb__btn, .field input, .field select, .field textarea, .calc__apt select,
+  .chips li, .gal-nav a, .menu-btn, .theme-btn, .lang-seg, .lang-seg .lang-row__opt, .calc__n,
+  .site-footer .f-social a {
+    corner-shape: squircle;
+  }
+}
