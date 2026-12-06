@@ -1121,3 +1121,7 @@ html[data-theme="dark"] .site-footer .f-social a:hover .ic { fill: #DABB68; }
 #velemenyek.section--surface { background: var(--surface); }
 /* GYIK: az oldal alapháttere (a Vélemények tele sáv után tiszta váltás) */
 #gyik.section--surface { background: transparent; }
+
+/* kalkulátor: ami nincs az összegben (IFA, kisállat) */
+.calc__extra { margin-top: var(--s1); font-size: var(--fs-14); color: var(--muted); max-width: 52ch; }
+.calc__extra:empty { display: none; }
