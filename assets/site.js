@@ -223,6 +223,7 @@
       var g = G[c.getAttribute('data-apt-on')];
       opts(g.ad, 1, g.max); opts(g.ch, 0, g.max - 1); opts(g['in'], 0, g.max);
       g.ad.value = '2';
+      opts(g['in'], 0, 2);
     });
     var fillG = function (n, changed) {
       var g = G[n], ad = +g.ad.value, ch = +g.ch.value;
@@ -230,6 +231,9 @@
         if (changed === g.ch) g.ad.value = String(Math.max(1, g.max - ch));
         else g.ch.value = String(g.max - ad);
       }
+      // 0–2 éves legfeljebb annyi lehet, ahány felnőtt van (a szülővel alszik)
+      var inf = +g['in'].value, ad2 = +g.ad.value;
+      opts(g['in'], 0, ad2); g['in'].value = String(Math.min(inf, ad2));
     };
     var oTot = document.getElementById('c-total'), oDet = document.getElementById('c-detail'),
         oLines = document.getElementById('c-lines'), oMsg = document.getElementById('c-msg');
