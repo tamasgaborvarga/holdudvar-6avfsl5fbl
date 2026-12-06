@@ -519,4 +519,52 @@
       if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(txt).then(done, legacy); else legacy();
     });
   }
+  /* ---- vélemények: lapozható (asztalon/tableten), mobilon marad a lapozható sáv ---- */
+  (function () {
+    var list = document.querySelector('.reviews__list');
+    if (!list) return;
+    var cards = Array.prototype.slice.call(list.querySelectorAll('.review'));
+    var mq = window.matchMedia('(min-width: 601px)');
+    var T = { hu: { prev: 'Előző vélemények', next: 'Következő vélemények', of: ' / ' }, en: { prev: 'Previous reviews', next: 'Next reviews', of: ' / ' } };
+    var pager = document.createElement('div'); pager.className = 'reviews__pager';
+    pager.innerHTML = '<p class="reviews__count" aria-live="polite"></p><div class="reviews__btns"><button type="button" class="rv-btn" data-d="-1"><span aria-hidden="true">←</span></button><button type="button" class="rv-btn" data-d="1"><span aria-hidden="true">→</span></button></div>';
+    list.parentNode.appendChild(pager);
+    var cnt = pager.querySelector('.reviews__count'), bPrev = pager.querySelector('[data-d="-1"]'), bNext = pager.querySelector('[data-d="1"]');
+    var size = 3, page = 0, pages = 3, busy = false;
+    var perPage = function () { return window.matchMedia('(min-width: 961px)').matches ? 3 : 2; };
+    var label = function () {
+      var t = T[lang()];
+      bPrev.setAttribute('aria-label', t.prev); bNext.setAttribute('aria-label', t.next);
+      cnt.textContent = (page + 1) + t.of + pages;
+      bPrev.disabled = page === 0; bNext.disabled = page === pages - 1;
+    };
+    var show = function () {
+      cards.forEach(function (c, i) { c.hidden = !(i >= page * size && i < (page + 1) * size); });
+      label();
+    };
+    var fit = function () {
+      list.style.minHeight = '';
+      var max = 0, keep = page;
+      for (var p = 0; p < pages; p++) { page = p; show(); max = Math.max(max, list.offsetHeight); }
+      page = keep; show(); list.style.minHeight = max + 'px';
+    };
+    var on = function () {
+      size = perPage(); pages = Math.ceil(cards.length / size); page = Math.min(page, pages - 1);
+      list.classList.add('is-paged'); pager.hidden = false; fit();
+    };
+    var off = function () {
+      list.classList.remove('is-paged'); pager.hidden = true; list.style.minHeight = '';
+      cards.forEach(function (c) { c.hidden = false; });
+    };
+    var setup = function () { if (mq.matches) on(); else off(); };
+    var go = function (d) {
+      var n = page + d; if (busy || n < 0 || n >= pages) return;
+      busy = true; list.classList.add('is-fading');
+      setTimeout(function () { page = n; show(); list.classList.remove('is-fading'); busy = false; }, 260);
+    };
+    pager.addEventListener('click', function (e) { var b = e.target.closest('[data-d]'); if (b) go(+b.getAttribute('data-d')); });
+    var rt; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(setup, 150); });
+    new MutationObserver(label).observe(root, { attributes: true, attributeFilter: ['data-lang'] });
+    setup();
+  })();
 })();
