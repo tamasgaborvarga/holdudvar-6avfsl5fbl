@@ -1125,3 +1125,6 @@ html[data-theme="dark"] .site-footer .f-social a:hover .ic { fill: #DABB68; }
 /* kalkulátor: ami nincs az összegben (IFA, kisállat) */
 .calc__extra { margin-top: var(--s1); font-size: var(--fs-14); color: var(--muted); max-width: 52ch; }
 .calc__extra:empty { display: none; }
+
+/* árak alatti rövid jegyzet */
+.pinfo > p { padding: var(--s3) 0; border-top: 1px solid var(--line); max-width: 64ch; }
