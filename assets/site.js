@@ -561,7 +561,7 @@
     list.parentNode.appendChild(pager);
     var cnt = pager.querySelector('.reviews__count'), bPrev = pager.querySelector('[data-d="-1"]'), bNext = pager.querySelector('[data-d="1"]');
     var size = 3, page = 0, pages = 3, busy = false;
-    var perPage = function () { return window.matchMedia('(min-width: 961px)').matches ? 3 : 2; };
+    var perPage = function () { return window.matchMedia('(min-width: 961px)').matches ? 6 : 2; };
     var label = function () {
       var t = T[lang()];
       bPrev.setAttribute('aria-label', t.prev); bNext.setAttribute('aria-label', t.next);
