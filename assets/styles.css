@@ -1294,3 +1294,21 @@ html[data-theme="dark"] .site-footer .f-social a:hover .ic { fill: #DABB68; }
 .review__who { min-width: 0; }
 .reviews__src .inline-link { color: var(--ink); text-decoration-color: currentColor; }
 .reviews__meta .reviews__src .inline-link { display: inline; padding: 0; }
+
+/* vélemény-kártya: idézet felül, név- és forrássáv alul */
+.review { --rp: var(--s4); overflow: hidden; gap: 0; justify-content: space-between; }
+@media (max-width: 600px) { .review { --rp: var(--s3); } }
+.reviews .reviews__list.reviews__list .review.review { padding: 0; justify-content: space-between; }
+.review blockquote { flex: 1; padding: var(--rp) var(--rp) var(--s3); }
+.review .review__by {
+  display: flex; align-items: center; gap: 12px;
+  padding: 14px var(--rp); background: color-mix(in srgb, var(--accent) 8%, var(--raised, var(--bg))); border-top: 1px solid color-mix(in srgb, var(--accent) 14%, transparent);
+}
+.review__who { display: flex; flex-direction: column; gap: 2px; line-height: 1.25; }
+.review__name { font-weight: 600; color: var(--ink); }
+.review__date { font-size: var(--fs-13); color: var(--muted); }
+.review__by .review__stars { margin-left: auto; flex: 0 0 auto; font-size: 13px; letter-spacing: 1px; white-space: nowrap; }
+.review__av { background: var(--raised, var(--bg)); color: var(--accent); }
+@media (min-width: 601px) {
+  .reviews__list.is-paged .review.review blockquote p { font-size: 17px; line-height: 1.6; }
+}
