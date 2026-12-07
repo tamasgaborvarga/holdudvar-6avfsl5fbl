@@ -432,7 +432,7 @@ figure.review { margin: 0; }
 /* ---------- GYIK ---------- */
 .faq { row-gap: var(--s5); }
 .faq { align-items: start; }
-.faq__head { grid-column: 3 / span 8; grid-row: 1; }
+.faq__head { grid-column: 1 / span 8; grid-row: 1; }
 .faq__head p { margin-top: var(--s3); color: var(--muted); }
 .faq__list { grid-column: 3 / span 8; grid-row: 2; }
 .faq__group + .faq__group { margin-top: var(--s6); }

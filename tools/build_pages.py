@@ -44,7 +44,6 @@ def faq_page(groups):
           <span lang="hu">Nem találja a választ? Írjon vagy hívjon, szívesen segítünk.</span>
           <span lang="en">Didn't find your answer? Write or call us, we're happy to help.</span>
         </p>
-        <p class="page-cta"><a class="btn btn--primary" href="index.html#kalkulator"><span lang="hu">Foglalási érdeklődés</span><span lang="en">Booking enquiry</span></a></p>
       </div>
       <div class="faq__list reveal">
 {groups}

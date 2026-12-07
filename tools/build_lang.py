@@ -114,6 +114,8 @@ def strip_en_attrs(html):
 
 def relink(html, lang):
     # belső linkek: index.html → ./ ; angol oldalon az assets/favicon útvonalak egy szinttel feljebb
+    # SVG-ikonok: a sprite minden oldalon beágyazva van, külső hivatkozás nem működik
+    html = re.sub(r'<use href="index\.html(#[^"]*)"', lambda m: f'<use href="{m.group(1)}"', html)
     html = re.sub(r'href="index\.html(#[^"]*)?"', lambda m: f'href="./{m.group(1) or ""}"', html)
     if lang == "en":
         def up(v):
