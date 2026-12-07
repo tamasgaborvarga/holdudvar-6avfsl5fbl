@@ -1317,3 +1317,12 @@ html[data-theme="dark"] .site-footer .f-social a:hover .ic { fill: #DABB68; }
 .review .review__by { box-sizing: border-box; height: 68px; padding-top: 0; padding-bottom: 0; }
 .review__who { min-width: 0; flex: 1 1 auto; }
 .review__name, .review__date { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* vélemény-kártya: sáv helyett csak vékony elválasztó vonal, a kártya hátterén */
+.review .review__by {
+  background: transparent; border-top: 0; height: auto; min-height: 0;
+  margin: 0 var(--rp); padding: 16px 0 var(--rp); position: relative;
+}
+.review .review__by::before { content: ""; position: absolute; left: 0; right: 0; top: 0; border-top: 1px solid var(--line-2); }
+.review blockquote { padding-bottom: var(--s3); }
+.review__av { background: var(--surface); color: var(--accent); }
