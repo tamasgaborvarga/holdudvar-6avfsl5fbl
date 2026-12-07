@@ -193,11 +193,41 @@
     reveals.forEach(function (el) { el.classList.add('is-in'); });
   } else {
     var io = new IntersectionObserver(function (entries) {
+      var n = 0;
       entries.forEach(function (e) {
-        if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
+        if (e.isIntersecting) {
+          e.target.style.setProperty('--rd', Math.min(n++, 4) * 0.09 + 's');
+          e.target.classList.add('is-in'); io.unobserve(e.target);
+        }
       });
     }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
     reveals.forEach(function (el) { io.observe(el); });
+  }
+
+  /* ---- GYIK: sima nyitás / zárás (JS nélkül a böngésző alap működése marad) ---- */
+  if (!reduce && Element.prototype.animate) {
+    var EASE = 'cubic-bezier(0.22, 1, 0.36, 1)';
+    document.querySelectorAll('.faq details').forEach(function (d) {
+      var sum = d.querySelector('summary'), body = d.querySelector('.faq__a');
+      if (!sum || !body) return;
+      sum.addEventListener('click', function (e) {
+        e.preventDefault();
+        if (d._busy) return;
+        d._busy = true;
+        var opening = !d.open;
+        if (opening) d.open = true;
+        var cs = getComputedStyle(body), full = body.offsetHeight, pb = cs.paddingBottom;
+        body.style.overflow = 'hidden'; body.style.boxSizing = 'border-box';
+        var frames = [{ height: '0px', paddingBottom: '0px', opacity: 0 }, { height: full + 'px', paddingBottom: pb, opacity: 1 }];
+        if (!opening) frames.reverse();
+        var a = body.animate(frames, { duration: 450, easing: EASE });
+        a.onfinish = a.oncancel = function () {
+          body.style.overflow = ''; body.style.boxSizing = '';
+          if (!opening) d.open = false;
+          d._busy = false;
+        };
+      });
+    });
   }
 
   /* ---- árkalkulátor (egy vagy több apartman) ---- */
