@@ -432,9 +432,9 @@ figure.review { margin: 0; }
 /* ---------- GYIK ---------- */
 .faq { row-gap: var(--s5); }
 .faq { align-items: start; }
-.faq__head { grid-column: 1 / span 4; grid-row: 1; position: sticky; top: calc(var(--header-h) + var(--s4)); }
+.faq__head { grid-column: 1 / span 8; grid-row: 1; }
 .faq__head p { margin-top: var(--s3); color: var(--muted); }
-.faq__list { grid-column: 6 / span 7; grid-row: 1; }
+.faq__list { grid-column: 1 / span 8; grid-row: 2; }
 .faq__group + .faq__group { margin-top: var(--s6); }
 .faq__group h3, .faq__group h2 { font-size: var(--fs-24); letter-spacing: -0.014em; line-height: 1.08; margin-bottom: var(--s2); display: flex; align-items: center; gap: 12px; }
 .faq__group h3 .ic, .faq__group h2 .ic { width: 24px; height: 24px; }
