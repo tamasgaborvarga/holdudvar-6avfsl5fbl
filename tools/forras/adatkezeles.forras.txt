@@ -112,7 +112,7 @@
           <li><strong>E-mail szolgáltató:</strong> a beérkező megkereséseket a holdudvartiszato@gmail.com e-mail-fiókban (Google) kezeljük.</li>
         </ul>
         <p style="margin-top:14px">Az adatokat harmadik fél részére marketing célból nem adjuk át, és azokkal automatizált döntéshozatalt, profilalkotást nem végzünk.</p>
-        <p style="margin-top:14px">A honlap „Vendégeink mondták” részében a vendégek Google-on nyilvánosan közzétett véleményei szerepelnek, a vélemény szerzőjének a Google-on megjelenő nevével. A szerző kérésére a nevet vagy a véleményt eltávolítjuk; kérését a fenti elérhetőségeken jelezheti.</p>
+        <p style="margin-top:14px">A honlap „Vendégeink mondták” részében a vendégek a Google-on és a Szállás.hu-n nyilvánosan közzétett véleményei szerepelnek, a vélemény szerzőjének az adott oldalon megjelenő nevével. A szerző kérésére a nevet vagy a véleményt eltávolítjuk; kérését a fenti elérhetőségeken jelezheti.</p>
       </div>
 
       <div class="reveal" style="margin-top:40px">

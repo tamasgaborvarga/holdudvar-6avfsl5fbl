@@ -1312,3 +1312,8 @@ html[data-theme="dark"] .site-footer .f-social a:hover .ic { fill: #DABB68; }
 @media (min-width: 601px) {
   .reviews__list.is-paged .review.review blockquote p { font-size: 17px; line-height: 1.6; }
 }
+
+/* vélemény-sáv: minden kártyán azonos magasság és belső elrendezés */
+.review .review__by { box-sizing: border-box; height: 68px; padding-top: 0; padding-bottom: 0; }
+.review__who { min-width: 0; flex: 1 1 auto; }
+.review__name, .review__date { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
