@@ -84,7 +84,7 @@
           Adószám: <strong>[KITÖLTENDŐ]</strong><br>
           Nyilvántartási szám: <strong>[KITÖLTENDŐ – pl. egyéni vállalkozói nyilvántartási szám]</strong><br>
           NTAK regisztrációs szám: MA20015846<br>
-          Telefon: <a href="tel:+36202589544">+36 20 258 9544</a>, <a href="tel:+36203942551">+36 20 394 2551</a><br>
+          Telefon: <a href="tel:+36202589544">+36 20 258 9544</a><br>
           E-mail: <a href="mailto:holdudvartiszato@gmail.com">holdudvartiszato@gmail.com</a>
         </p>
       </div>
@@ -176,7 +176,6 @@
         <h2 class="footer__h"><span data-lang-hu>Kapcsolat</span><span data-lang-en>Contact</span></h2>
         <ul>
           <li><a href="tel:+36202589544">+36 20 258 9544</a></li>
-          <li><a href="tel:+36203942551">+36 20 394 2551</a></li>
           <li><a href="mailto:holdudvartiszato@gmail.com">holdudvartiszato@gmail.com</a></li>
           <li>5350 Tiszafüred, Igari út 21.</li>
           <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Tiszaf%C3%BCred%20Igari%20%C3%BAt%2021" target="_blank" rel="noopener noreferrer"><span data-lang-hu>Útvonalterv</span><span data-lang-en>Directions</span> ↗</a></li>
