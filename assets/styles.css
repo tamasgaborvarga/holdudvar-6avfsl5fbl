@@ -1392,3 +1392,12 @@ html[data-theme="dark"] .amen li { background: var(--raised, var(--surface)); }
   .hero__stars svg { width: 17px; height: 17px; }
   .hero__score { font-size: 18px; }
 }
+
+/* nyitókép-pill csillagai: meleg arany, lekerekített hegyek */
+.hero__stars { gap: 3px; }
+.hero__stars svg { width: 20px; height: 20px; fill: #C48A1A; stroke: #C48A1A; stroke-width: 1.4; stroke-linejoin: round; }
+html[data-theme="dark"] .hero__stars svg { fill: #DABB68; stroke: #DABB68; }
+@media (max-width: 600px) {
+  .hero__stars { gap: 2px; }
+  .hero__stars svg { width: 18px; height: 18px; }
+}
