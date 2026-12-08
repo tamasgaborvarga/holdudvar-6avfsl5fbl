@@ -1348,3 +1348,4 @@ a, button, summary, select, label { touch-action: manipulation; }
   .amen li:hover .ic { background: var(--accent); color: var(--on-accent); }
 }
 .amen li .ic { box-sizing: border-box; width: 52px; height: 52px; padding: 0; }
+.amen li .ic { stroke: currentColor; }
