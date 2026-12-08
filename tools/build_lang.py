@@ -23,8 +23,8 @@ PAGES = {
     "index": {
         "title": {"hu": "Holdudvar Vendégház – szállás Tiszafüreden, a Tisza-tónál",
                   "en": "Holdudvar Guesthouse – accommodation in Tiszafüred, Lake Tisza"},
-        "desc": {"hu": "Három önálló apartman 2–6 főre Tiszafüreden, a Tisza-tó közelében. Gondozott kert, fedett terasz, ingyenes parkolás. Árak, árkalkulátor, közvetlen érdeklődés.",
-                 "en": "Three self-contained apartments for 2–6 guests in Tiszafüred, near Lake Tisza. Tended garden, covered terrace, free parking. Prices, calculator, direct enquiries."},
+        "desc": {"hu": "Három önálló apartman 2–6 főre Tiszafüreden, a Tisza-tó közelében. Gondozott kert, fedett terasz, ingyenes parkolás. Árak, árkalkulátor, közvetlen ajánlatkérés.",
+                 "en": "Three self-contained apartments for 2–6 guests in Tiszafüred, near Lake Tisza. Tended garden, covered terrace, free parking. Prices, calculator, direct quote requests."},
         "sitemap": True,
     },
     "galeria": {

@@ -258,7 +258,7 @@
       hu: { night: ' éjszaka', guest: ' fő', ad: 'felnőtt', ch: 'gyermek (2–6 év)', inf: 'gyermek (0–2 év)', apts: ' apartman', pp: 'fejenként átlagosan ', ppn: '/éj',
         none: 'Válasszon legalább egy apartmant.',
         pick: 'Válassza ki az érkezés és a távozás napját.', order: 'A távozás az érkezés utáni nap vagy később legyen.', past: 'Az érkezés nem lehet múltbeli nap.',
-        extra: 'Nincs benne: idegenforgalmi adó (500 Ft / fő / éj, 18 év felett) és kisállat esetén 3000 Ft / éj. Ezeket a helyszínen kérjük.',
+        extra: 'Nincs benne: idegenforgalmi adó (500 Ft / fő / éj, 18 év felett) és kisállat esetén 3\u00a0000 Ft / éj. Ezeket a helyszínen kérjük.',
         min: 'Legalább 2 éjszakára fogadunk vendégeket.', one: 'Egy vendég esetén az árat ajánlatban küldjük el.',
         march: 'Márciusi éjszakákra az árat ajánlatban küldjük el.', closed: 'Március 1. és október 31. között vagyunk nyitva.' },
       en: { night: ' nights', guest: ' guests', ad: 'adults', ch: 'children (2–6)', inf: 'children (0–2)', apts: ' apartments', pp: 'on average ', ppn: ' per person per night',
@@ -441,7 +441,7 @@
       email: 'Please enter a valid e-mail address.',
       dates: 'Please choose your arrival and departure dates.',
       apt: 'Please choose at least one apartment.',
-      consent: 'Please accept the data processing to send your enquiry.',
+      consent: 'Please accept the data processing to send your request.',
       sum: 'Please correct the marked fields.',
       sent: 'We opened your e-mail app with the message prefilled, please send it. If it did not open, copy the text or open it in Gmail:',
     }
