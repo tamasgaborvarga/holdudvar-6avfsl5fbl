@@ -1389,3 +1389,10 @@ html[data-theme="dark"] .hero__stars svg { fill: #DABB68; stroke: #DABB68; }
 /* vélemények: ugyanaz az arany csillag, mint a nyitóképen */
 .reviews__stars, .review__stars { color: #C48A1A; }
 html[data-theme="dark"] .reviews__stars, html[data-theme="dark"] .review__stars { color: #DABB68; }
+
+/* Google „G” az értékeléseknél */
+.g-logo { width: 20px; height: 20px; flex: none; display: inline-block; vertical-align: -4px; margin-right: 6px; }
+.hero__rating .g-logo { margin-right: 0; }
+.reviews__score { display: flex; align-items: center; flex-wrap: wrap; }
+.reviews__score .g-logo { width: 24px; height: 24px; margin-right: 10px; vertical-align: 0; }
+@media (max-width: 600px) { .hero__rating .g-logo { width: 18px; height: 18px; } }
