@@ -814,7 +814,7 @@ a, button, summary, select, label { touch-action: manipulation; }
   .calc__apt.is-off { padding: 4px 0; }
   .calc__apt.is-off .calc__gs { display: none; }
   .calc__apt.is-off .check { padding-bottom: 8px; padding-top: 8px; }
-  .calc .check .inline-link { padding: 8px 0; }
+  .calc .check .inline-link { padding: 13px 0; }
 
   /* vélemények: vízszintes sáv lapozással a hat hosszú kártya egymás alatti sora helyett */
   .reviews__list {
