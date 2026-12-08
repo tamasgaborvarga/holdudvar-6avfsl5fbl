@@ -1330,3 +1330,20 @@ a, button, summary, select, label { touch-action: manipulation; }
 .review__orig[open] .review__orig-show { display: none; }
 .review__orig[open] .review__orig-hide { display: inline; }
 .review__orig p { margin: 0 0 8px; font-size: var(--fs-14); line-height: 1.55; color: var(--ink-2); }
+
+/* felszereltség: keret nélkül, ikon lágy zöld körben, felirat alatta */
+.amen { gap: 14px 8px; }
+.amen li {
+  border: 0; background: none; border-radius: 0; padding: 0;
+  gap: 10px; color: var(--ink); font-weight: 500;
+}
+.amen li .ic {
+  box-sizing: content-box; width: 24px; height: 24px; padding: 14px;
+  border-radius: 50%; background: var(--surface); color: var(--accent);
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .amen li { transition: none; }
+  .amen li:hover { transform: none; }
+  .amen li .ic { transition: background-color .3s var(--ease), color .3s var(--ease); }
+  .amen li:hover .ic { background: var(--accent); color: var(--on-accent); }
+}
