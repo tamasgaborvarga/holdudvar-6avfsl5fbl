@@ -1376,3 +1376,19 @@ html[data-theme="dark"] .amen li { background: var(--raised, var(--surface)); }
 .amen--5 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
 .amen--5 li { grid-column: span 2; }
 .amen--5 li:nth-child(n+4) { grid-column: span 3; }
+
+/* ---------- nyitókép: értékelés keretes pillben ---------- */
+.hero__rating a, .hero__rating a:hover {
+  margin: 0; padding: 6px 18px 6px 16px; min-height: 44px; flex-wrap: wrap; row-gap: 2px;
+  border: 1px solid var(--chip-line, #93B3AD); border-radius: 22px;
+  background: color-mix(in srgb, var(--surface) 55%, transparent);
+  transition: border-color .25s var(--ease), background-color .25s var(--ease);
+}
+.hero__rating a:hover { border-color: var(--accent); }
+.hero__stars svg { width: 18px; height: 18px; }
+.hero__score { font-size: 20px; font-weight: 700; letter-spacing: -0.01em; line-height: 1; }
+.hero__rc { text-decoration: none; font-size: var(--fs-14); }
+@media (max-width: 600px) {
+  .hero__stars svg { width: 17px; height: 17px; }
+  .hero__score { font-size: 18px; }
+}
