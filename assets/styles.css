@@ -1326,3 +1326,13 @@ html[data-theme="dark"] .site-footer .f-social a:hover .ic { fill: #DABB68; }
 .review .review__by::before { content: ""; position: absolute; left: 0; right: 0; top: 0; border-top: 1px solid var(--line-2); }
 .review blockquote { padding-bottom: var(--s3); }
 .review__av { background: var(--surface); color: var(--accent); }
+
+/* ---------- mobil-csiszolás (2026-12-08): érintési felületek, olvashatóság ---------- */
+@media (max-width: 780px) {
+  .chips li { font-size: var(--fs-14); }
+  .nav a.lang-btn, .nav ul a.lang-btn, .lang-btn { font-size: var(--fs-14); }
+  .check { min-height: 44px; align-items: center; }
+  .check input[type="checkbox"] { margin: 0; }
+  p .inline-link, li .inline-link, .check .inline-link { padding: 12px 0; }
+  .site-footer a { display: inline-flex; align-items: center; min-height: 44px; padding: 0; }
+}
