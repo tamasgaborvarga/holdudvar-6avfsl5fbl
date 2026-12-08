@@ -1401,3 +1401,7 @@ html[data-theme="dark"] .hero__stars svg { fill: #DABB68; stroke: #DABB68; }
   .hero__stars { gap: 2px; }
   .hero__stars svg { width: 18px; height: 18px; }
 }
+
+/* vélemények: ugyanaz az arany csillag, mint a nyitóképen */
+.reviews__stars, .review__stars { color: #C48A1A; }
+html[data-theme="dark"] .reviews__stars, html[data-theme="dark"] .review__stars { color: #DABB68; }
