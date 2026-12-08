@@ -111,7 +111,7 @@ def gallery():
             out.append(f'          <li class="g-{size}">' + link(n, img(n, sizes), "ph") + '</li>')
         out.append('        </ul>')
         out.append('      </div>')
-    out += ['      <p class="page-cta reveal"><a class="btn btn--primary" href="index.html#kalkulator"><span lang="hu">Foglalási érdeklődés</span><span lang="en">Booking enquiry</span></a></p>',
+    out += ['      <p class="page-cta reveal"><a class="btn btn--primary" href="index.html#kalkulator"><span lang="hu">Ajánlatkérés</span><span lang="en">Request a quote</span></a></p>',
             '    </div>', '  </section>']
     return "\n".join(out)
 

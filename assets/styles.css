@@ -49,7 +49,6 @@
   color-scheme: light;
 }
 
-
 /* ---------- kétnyelvűség: a nem aktív nyelvű elem rejtve ---------- */
 /* csak a forrásban (tools/src) van mindkét nyelv; az eredeti nyelvű idézetek (blockquote lang) mindig látszanak */
 html:not([data-lang="en"]) body span[lang="en"],
@@ -607,8 +606,7 @@ figure.review { margin: 0; }
   .nav-call .ic { stroke: currentColor; }
   .nav-tools .lang-btn, .nav ul .nav-tools a.lang-btn { height: 40px; min-width: 52px; font-size: var(--fs-14); }
 }
-@media (max-width: 960px) {
-}
+
 @media (max-width: 600px) {
   .gal, .gal--5, .gal--6 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
   .gal .g-big, .gal-group--flip .gal .g-big { grid-column: 1 / -1; grid-row: auto; }
@@ -876,67 +874,16 @@ a, button, summary, select, label { touch-action: manipulation; }
   .hero { padding-top: var(--s4); }
 }
 
-
 /* =====================================================================
    SÖTÉT MÓD — ugyanaz a petrol karakter éjszakai tónusban; a tokenek cseréje,
    így minden komponens követi (a zöld sáv és a lábléc saját tokenjei maradnak)
    ===================================================================== */
-html[data-theme="dark"] {
-  /* meleg esti tónus (gyertyafény, sötét fa, len) — nem hideg „tech” szürke */
-  --bg: #24211D;
-  --surface: #302C27;
-  --ink: #EFE8DC;
-  --ink-2: #DCD3C4;
-  --muted: #ADA493;
-  --line: #3B3630;
-  --line-2: #534C43;
-  --field: #8F8679;
-  /* emelkedés: minél „közelebb” van egy felület, annál világosabb (alap < kártya < mező) */
-  --raised: #3B362F;
-  --field-bg: #3E3832;
-  --accent: #DABB68;
-  --accent-strong: #E8D08E;
-  --on-accent: #24211D;
-  --shadow: rgba(0, 0, 0, .35);
-  --danger: #E4A08C;
-  --chip-line: #5E564A;
-  color-scheme: dark;
-}
-html[data-theme="dark"] .section--green { --bg: #1D3631; --surface: #243F39; }
+
 /* sötét mód lábléc: a meleg paletta része — az alapnál egy fokkal mélyebb, vékony elválasztóval */
-html[data-theme="dark"] .site-footer {
-  --bg: #1B1916; --ink: #EFE8DC; --ink-2: #DCD3C4; --muted: #ADA493;
-  --line: #34302A; --line-2: #4A443B; --accent: #DABB68;
-  background: #1B1916; color: var(--ink-2); border-top: 1px solid #34302A;
-}
-html[data-theme="dark"] .site-footer .ic { stroke: #DABB68; }
-html[data-theme="dark"] .site-footer :focus-visible { outline-color: #DABB68; }
-html[data-theme="dark"] .site-footer ::selection { background: #DABB68; color: #1B1916; }
-html[data-theme="dark"] .site-footer .f-social a:hover { background: rgba(239, 232, 220, .08); }
-html[data-theme="dark"] .ph img { filter: brightness(.97); }
-html[data-theme="dark"] ::selection { background: var(--accent); color: var(--on-accent); }
-html[data-theme="dark"] { -webkit-tap-highlight-color: rgba(239, 232, 220, .12); }
+
 /* fő gomb sötét módban: len-krém, sötét szöveggel — meleg, nem neon */
-html[data-theme="dark"] .btn--primary { background: #EDE4D3; color: #24211D; }
-html[data-theme="dark"] .btn--primary:hover, html[data-theme="dark"] .btn--primary:active { background: #FAF3E6; }
 
 /* téma-kapcsoló */
-.theme-btn {
-  appearance: none; background: none; cursor: pointer; color: var(--ink);
-  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
-  border: 1px solid var(--line-2); border-radius: var(--r-btn);
-  transition: border-color .2s ease, color .2s ease;
-}
-.theme-btn:hover { border-color: var(--accent); color: var(--accent); }
-.theme-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-.theme-btn .ic { width: 18px; height: 18px; stroke: currentColor; }
-.theme-btn .ic--sun, html[data-theme="dark"] .theme-btn .ic--moon { display: none; }
-html[data-theme="dark"] .theme-btn .ic--sun { display: block; }
-.theme-btn--bar { position: relative; width: 36px; height: 36px; padding: 0; border-color: transparent; color: var(--muted); }
-.theme-btn--bar::after { content: ""; position: absolute; inset: -4px; }
-@media (max-width: 780px) {
-  .theme-btn--bar { display: none; }
-}
 
 /* ártábla mobilon: rövidített hónapnevek, így a szezon és a három ár egy sorba fér
    (a teljes név a felolvasóknak megmarad) */
@@ -952,28 +899,23 @@ html[data-theme="dark"] .theme-btn .ic--sun { display: block; }
 .ptable .mo-s { display: inline; white-space: nowrap; }
 
 /* menü: sötét mód kapcsolósor — csendes, a menü alján */
-.theme-row { display: none; }
+
 @media (max-width: 780px) {
   .nav ul li.nav-tools { flex-wrap: wrap; row-gap: var(--s2); }
-  .theme-row {
-    order: 3; flex: 1 1 100%; display: flex; align-items: center; justify-content: space-between;
-    min-height: 48px; margin-top: var(--s1); padding: 0; border: 0; border-top: 1px solid var(--line); background: none;
-    font: 400 15px/1 var(--sans); color: var(--muted); cursor: pointer; text-align: left;
-    padding-top: var(--s2);
-  }
-  .switch { position: relative; width: 40px; height: 24px; border-radius: 999px; background: var(--line-2); transition: background-color .2s ease; flex: none; }
-  .switch::after { content: ""; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%; background: var(--bg); box-shadow: 0 1px 2px rgba(0,0,0,.2); transition: transform .2s var(--ease); }
-  .theme-row[aria-checked="true"] .switch { background: var(--accent); }
-  .theme-row[aria-checked="true"] .switch::after { transform: translateX(16px); background: var(--on-accent); }
-  .theme-row:focus-visible { outline: none; }
-  .theme-row:focus-visible .switch { outline: 2px solid var(--accent); outline-offset: 3px; }
+  
+  
+  
+  
+  
+  
+  
 }
 
 /* menü: nyelv sor — a sötét mód sor párja, jobbra HU | EN */
 .lang-row { display: none; }
 @media (max-width: 780px) {
   .tools .lang-btn, .nav .tools a.lang-btn { display: none; }
-  .theme-row { margin-top: var(--s1); }
+  
   .lang-row {
     order: 4; flex: 1 1 100%; display: flex; align-items: center; justify-content: space-between;
     min-height: 48px; border-top: 1px solid var(--line); padding-top: var(--s2);
@@ -992,25 +934,8 @@ html[data-theme="dark"] .theme-btn .ic--sun { display: block; }
 
 /* sötét mód — iparági emelkedési logika: a beágyazott elemek (mezők, jelölők, kapcsolók)
    VILÁGOSABBAK a tárolójuknál, sosem sötétebbek */
-html[data-theme="dark"] .check input[type="checkbox"] {
-  -webkit-appearance: none; appearance: none; flex: none;
-  width: 20px; height: 20px; border-radius: var(--r-sm); cursor: pointer;
-  background: var(--field-bg) center / 14px 14px no-repeat; border: 1.5px solid var(--field);
-  transition: background-color .15s ease, border-color .15s ease;
-}
-html[data-theme="dark"] .check input[type="checkbox"]:hover { border-color: var(--muted); }
-html[data-theme="dark"] .check input[type="checkbox"]:checked {
-  background-color: var(--accent); border-color: var(--accent);
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%2324211D' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.5 8.5l3 3 6-7'/%3E%3C/svg%3E");
-}
-html[data-theme="dark"] .check input[type="checkbox"]:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-html[data-theme="dark"] .check input[type="checkbox"]:disabled { opacity: .45; }
-html[data-theme="dark"] .field input::placeholder, html[data-theme="dark"] .field textarea::placeholder { color: #ADA493; }
+
 /* kapcsoló és szegmens: a gomb/kijelölt rész a világos elem, mint iOS/Material sötétben */
-html[data-theme="dark"] .switch { background: #7A7264; }
-html[data-theme="dark"] .switch::after, html[data-theme="dark"] .theme-row[aria-checked="true"] .switch::after { background: #F3EDE2; box-shadow: 0 1px 3px rgba(0,0,0,.4); }
-html[data-theme="dark"] .lang-seg { background: #322D28; box-shadow: inset 0 0 0 1px var(--line); }
-html[data-theme="dark"] .lang-seg .lang-row__opt[aria-current="true"] { background: #4A443B; color: var(--ink); box-shadow: 0 1px 2px rgba(0,0,0,.35); }
 
 /* mobil kezdőlap: a gombok a szöveghez tartoznak (nem a képernyő aljára tapadva);
    a csoport kissé a közép alatt ül — hüvelykujj-zónában, de egy egységként */
@@ -1022,9 +947,6 @@ html[data-theme="dark"] .lang-seg .lang-row__opt[aria-current="true"] { backgrou
 }
 
 /* sötét mód lábléc: a kitöltött márka-ikonok ne kapjanak körvonalat (elmosódott, vastag hatás) */
-html[data-theme="dark"] .site-footer .f-social .ic { stroke: none; fill: #DCD3C4; transition: fill .2s ease; }
-html[data-theme="dark"] .site-footer .f-social a:hover .ic { fill: #DABB68; }
-
 
 /* kezdőkép: az utcai homlokzat — SOHA nem vágjuk, mindig a teljes kép látszik (1672×941).
    Asztalin a jobb oszlop szélessége úgy van számolva, hogy a két kis kép együtt pont olyan magas legyen, mint a fő kép. */
@@ -1214,11 +1136,7 @@ html[data-theme="dark"] .site-footer .f-social a:hover .ic { fill: #DABB68; }
    Méretrend: 12 px általános (galéria, kártyák), 16 px nagyobb elemek (apartmanfotók, kalkulátor, térkép), 20 px kiemelt képek (nyitókép).
    Gombok, mezők, címkék kis rádiuszt kapnak. A corner-shape nélküli böngészők a hagyományos border-radiust kapják. */
 @supports (corner-shape: squircle) {
-  .ph, .lb__img, .review, .calc, .map, .form__status,
-  .hero__media.hc .hc__b, .hero__media.hc .hc__col .hc__s,
-  .btn, .lang-btn, .lb__btn, .field input, .field select, .field textarea, .calc__apt select,
-  .chips li, .gal-nav a, .menu-btn, .theme-btn, .lang-seg, .lang-seg .lang-row__opt, .calc__n,
-  .site-footer .f-social a {
+  .ph, .lb__img, .review, .calc, .map, .form__status, .hero__media.hc .hc__b, .hero__media.hc .hc__col .hc__s, .btn, .lang-btn, .lb__btn, .field input, .field select, .field textarea, .calc__apt select, .chips li, .gal-nav a, .menu-btn, .lang-seg, .lang-seg .lang-row__opt, .calc__n, .site-footer .f-social a {
     corner-shape: squircle;
   }
 }
@@ -1276,7 +1194,7 @@ html[data-theme="dark"] .site-footer .f-social a:hover .ic { fill: #DABB68; }
 
   /* gombok, menü, linkek: puha átmenet */
   .btn { transition: background-color .35s var(--ease), border-color .35s var(--ease), color .35s var(--ease); }
-  .nav a, .lang-btn, .theme-btn, .faq summary, .inline-link, .tlink { transition: color .35s var(--ease), border-color .35s var(--ease); }
+  .nav a, .lang-btn, .faq summary, .inline-link, .tlink { transition: color .35s var(--ease), border-color .35s var(--ease); }
   .faq__mark::before, .faq__mark::after { transition: transform .45s var(--ease); }
 }
 /* képek: nagyon enyhe nagyítás, csak egérrel */
@@ -1367,7 +1285,7 @@ html[data-theme="dark"] .site-footer .f-social a:hover .ic { fill: #DABB68; }
   .amen li { transition: border-color .3s var(--ease), transform .3s var(--ease); }
   .amen li:hover { border-color: var(--accent); transform: translateY(-2px); }
 }
-html[data-theme="dark"] .amen li { background: var(--raised, var(--surface)); }
+
 @media (max-width: 780px) {
   .reviews__meta .reviews__src .inline-link { padding: 12px 0; }
 }
@@ -1380,7 +1298,7 @@ html[data-theme="dark"] .amen li { background: var(--raised, var(--surface)); }
 /* nyitókép értékelés-sor: meleg arany, lekerekített csillagok */
 .hero__stars { gap: 3px; }
 .hero__stars svg { width: 18px; height: 18px; fill: #C48A1A; stroke: #C48A1A; stroke-width: 1.4; stroke-linejoin: round; }
-html[data-theme="dark"] .hero__stars svg { fill: #DABB68; stroke: #DABB68; }
+
 @media (max-width: 600px) {
   .hero__stars { gap: 2px; }
   .hero__stars svg { width: 16px; height: 16px; }
@@ -1388,7 +1306,6 @@ html[data-theme="dark"] .hero__stars svg { fill: #DABB68; stroke: #DABB68; }
 
 /* vélemények: ugyanaz az arany csillag, mint a nyitóképen */
 .reviews__stars, .review__stars { color: #C48A1A; }
-html[data-theme="dark"] .reviews__stars, html[data-theme="dark"] .review__stars { color: #DABB68; }
 
 /* Google „G” az értékeléseknél */
 .g-logo { width: 20px; height: 20px; flex: none; display: inline-block; vertical-align: -4px; margin-right: 6px; }
