@@ -1356,7 +1356,7 @@ html[data-theme="dark"] .site-footer .f-social a:hover .ic { fill: #DABB68; }
   padding: 16px 6px 14px; border: 1px solid var(--line-2); border-radius: var(--r-card, 14px);
   background: var(--surface); color: var(--ink-2); font-size: var(--fs-14); line-height: 1.25;
 }
-.amen .ic { width: 26px; height: 26px; stroke-width: 1.4; }
+.amen .ic { width: 26px; height: 26px; stroke-width: 1.5; }
 @media (min-width: 781px) {
   .apt-head h3 { font-size: clamp(36px, 3.4vw, 48px); }
   .amen { grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); }
