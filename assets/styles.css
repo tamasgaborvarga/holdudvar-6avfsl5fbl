@@ -1336,3 +1336,33 @@ html[data-theme="dark"] .site-footer .f-social a:hover .ic { fill: #DABB68; }
   p .inline-link, li .inline-link, .check .inline-link { padding: 12px 0; }
   .site-footer a { display: inline-flex; align-items: center; min-height: 44px; padding: 0; }
 }
+
+/* ---------- apartmankártya: név + létszám-pill, ikonos felszereltség ---------- */
+.apt-head { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
+.apt-head h3 { font-size: clamp(34px, 9.4vw, 44px); letter-spacing: -0.03em; }
+.apt-cap {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 14px;
+  border: 1px solid var(--chip-line, #93B3AD); border-radius: 999px;
+  color: var(--accent); font-size: var(--fs-14); font-weight: 600; white-space: nowrap;
+}
+.apt-cap .ic { width: 18px; height: 18px; }
+.split__body .apt-head + .tagline { margin-top: var(--s2); }
+.amen {
+  list-style: none; margin: var(--s4) 0 0; padding: 0;
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(76px, 1fr)); gap: 8px;
+}
+.amen li {
+  display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 8px; text-align: center;
+  padding: 16px 6px 14px; border: 1px solid var(--line-2); border-radius: var(--r-card, 14px);
+  background: var(--surface); color: var(--ink-2); font-size: var(--fs-14); line-height: 1.25;
+}
+.amen .ic { width: 26px; height: 26px; stroke-width: 1.4; }
+@media (min-width: 781px) {
+  .apt-head h3 { font-size: clamp(36px, 3.4vw, 48px); }
+  .amen { grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .amen li { transition: border-color .3s var(--ease), transform .3s var(--ease); }
+  .amen li:hover { border-color: var(--accent); transform: translateY(-2px); }
+}
+html[data-theme="dark"] .amen li { background: var(--raised, var(--surface)); }
