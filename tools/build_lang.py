@@ -266,6 +266,11 @@ def build(page, lang):
     h = re.sub(r'<script type="application/ld\+json">.*?</script>', lambda m: jsonld(lang) if page == "index" else "", h, count=1, flags=re.S)
     h = re.sub(r'<button type="button" class="lang-btn" data-lang-toggle[^>]*>.*?</button>', lambda m: lang_link(page, lang), h, flags=re.S)
     h = h.replace('<div class="lang-row" data-lang-row></div>', lang_row(page, lang))
+    # csak az angol oldalra szánt blokkok (data-only="en")
+    if lang == "hu":
+        h = re.sub(r'<details class="review__orig" data-only="en">.*?</details>\s*', "", h, flags=re.S)
+    else:
+        h = h.replace(' data-only="en"', "")
     h = split_lang(h, lang)
     h = apply_en_attrs(h) if lang == "en" else h
     h = strip_en_attrs(h)
