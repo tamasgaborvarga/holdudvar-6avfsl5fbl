@@ -1366,3 +1366,6 @@ html[data-theme="dark"] .site-footer .f-social a:hover .ic { fill: #DABB68; }
   .amen li:hover { border-color: var(--accent); transform: translateY(-2px); }
 }
 html[data-theme="dark"] .amen li { background: var(--raised, var(--surface)); }
+@media (max-width: 780px) {
+  .reviews__meta .reviews__src .inline-link { padding: 12px 0; }
+}
