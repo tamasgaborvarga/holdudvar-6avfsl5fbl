@@ -230,6 +230,12 @@ a.ph:focus-visible { outline-offset: 4px; }
 .gal--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .gal--5 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .gal--6 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.gal--7 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+/* 7 kép: nagy 2×2 + 4 kicsi mellette, az utolsó kettő egy-egy fél sort tölt ki */
+.gal--7 .g-big { grid-column: 1 / span 2; }
+.gal-group--flip .gal--7 .g-big { grid-column: 3 / span 2; }
+.gal--7 li:nth-child(n+6) { grid-column: span 2; }
+.gal--7 li:nth-child(n+6) .ph { aspect-ratio: 2 / 1; }
 .gal li { min-width: 0; }
 .gal .ph { display: block; aspect-ratio: 3 / 2; }
 .gal .g-big { grid-column: 1 / span 2; grid-row: 1 / span 2; position: relative; }
@@ -609,7 +615,9 @@ figure.review { margin: 0; }
 }
 
 @media (max-width: 600px) {
-  .gal, .gal--5, .gal--6 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .gal, .gal--5, .gal--6, .gal--7 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .gal--7 li:nth-child(n+6) { grid-column: auto; }
+  .gal--7 li:nth-child(n+6) .ph { aspect-ratio: 3 / 2; }
   .gal .g-big, .gal-group--flip .gal .g-big { grid-column: 1 / -1; grid-row: auto; }
   .gal .g-big .ph { position: static; aspect-ratio: 3 / 2; }
   .gal--6 li:last-child { grid-column: 1 / -1; }
