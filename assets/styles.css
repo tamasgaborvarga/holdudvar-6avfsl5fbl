@@ -1369,3 +1369,8 @@ html[data-theme="dark"] .amen li { background: var(--raised, var(--surface)); }
 @media (max-width: 780px) {
   .reviews__meta .reviews__src .inline-link { padding: 12px 0; }
 }
+
+/* 5 csempe: minden szélességen 3 + 2 (az alsó kettő kitölti a sort) */
+.amen--5 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.amen--5 li { grid-column: span 2; }
+.amen--5 li:nth-child(n+4) { grid-column: span 3; }
