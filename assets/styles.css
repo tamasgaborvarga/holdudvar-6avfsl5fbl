@@ -1349,3 +1349,8 @@ a, button, summary, select, label { touch-action: manipulation; }
 }
 .amen li .ic { box-sizing: border-box; width: 52px; height: 52px; padding: 0; }
 .amen li .ic { stroke: currentColor; }
+
+/* 5 elem: olimpiai gyűrű-elrendezés – 3 felül, 2 alul a résekhez igazítva */
+.amen--5 li:nth-child(n+4) { grid-column: span 2; }
+.amen--5 li:nth-child(4) { grid-column: 2 / span 2; }
+.amen--5 li:nth-child(5) { grid-column: 4 / span 2; }
