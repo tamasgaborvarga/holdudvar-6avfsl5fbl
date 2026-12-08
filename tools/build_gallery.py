@@ -42,7 +42,7 @@ GROUPS = [
     ("Telihold", "Telihold", ["telihold-terasz", "telihold-nappali", "telihold-nappali2", "telihold-konyha", "telihold-halo", "telihold-furdo"]),
     ("Félhold", "Félhold", ["felhold-nappali", "felhold-etkezo", "felhold-halo", "felhold-eloszoba"]),
     ("Holdfény", "Holdfény", ["holdfeny-nappali2", "holdfeny-nappali", "holdfeny-konyha", "holdfeny-halo1", "holdfeny-halo2"]),
-    ("Kert és terasz", "Garden and terrace", ["terasz-etkezo", "kert", "udvar", "kert-napozo", "terasz-pergola", "terasz-grill", "terasz-este"]),
+    ("Kert és terasz", "Garden and terrace", ["terasz-etkezo", "kert", "kert-napozo", "terasz-pergola", "terasz-grill", "terasz-este"]),
 ]
 
 # a kezdőlapi válogatás (6 kép: 1 nagy + 5 kicsi), a többi a galeria.html-en
