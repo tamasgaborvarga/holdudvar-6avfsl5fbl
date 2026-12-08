@@ -1204,8 +1204,10 @@ html[data-theme="dark"] .site-footer .f-social a:hover .ic { fill: #DABB68; }
   .nav { gap: 12px; }
 }
 
-/* ár alatti jegyzet: minden mondat új sorban kezdődik */
-.pinfo .s, .prices__head .s { display: block; }
+/* ár alatti jegyzet: folyó szöveg; az ár-fejléc mondatai új sorban kezdődnek */
+.prices__head .s { display: block; }
+.pinfo .s { display: inline; }
+.pinfo .s + .s::before { content: " "; white-space: pre; }
 @media (min-width: 781px) and (max-width: 900px) { .nav ul { gap: 12px; } .nav { gap: 8px; } }
 
 /* ---------- Squircle (folytonos görbületű) sarkok ----------
