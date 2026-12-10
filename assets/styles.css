@@ -1354,3 +1354,15 @@ a, button, summary, select, label { touch-action: manipulation; }
 .amen li .ic { box-sizing: border-box; width: 52px; height: 52px; padding: 0; }
 .amen li .ic { stroke: currentColor; }
 
+
+/* felszereltség: egyforma, sorba tördelő címkék (ikon + felirat), bármennyi elemmel */
+.amen { display: flex; flex-wrap: wrap; gap: 8px; margin: var(--s4) 0 0; }
+.amen li {
+  flex-direction: row; align-items: center; justify-content: flex-start; gap: 8px; text-align: left;
+  padding: 8px 14px 8px 12px; border: 1px solid var(--line-2); border-radius: 999px; background: none;
+  color: var(--ink); font-size: var(--fs-14); font-weight: 500; line-height: 1.2;
+}
+.amen li .ic { box-sizing: content-box; width: 18px; height: 18px; padding: 0; border-radius: 0; background: none; color: var(--accent); flex: none; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .amen li:hover .ic { background: none; color: var(--accent); }
+}
