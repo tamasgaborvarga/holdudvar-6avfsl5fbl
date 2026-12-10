@@ -177,15 +177,17 @@ def href_to(page, frm, to):
 
 
 def lang_switch(page, lang):
-    """Asztali nyelvváltó: HU | EN | DE, az aktuális kiemelve."""
-    parts = []
+    """Asztali nyelvváltó: legördülő menü (details), a fejlécben az aktuális nyelv kódja."""
+    items = []
     for code in LANGS:
         n = NAMES[code]
         if code == lang:
-            parts.append(f'<span class="lang-sw__opt" lang="{code}" aria-current="true">{n[0]}</span>')
+            items.append(f'<li><span class="lang-dd__opt" lang="{code}" aria-current="true"><b>{n[0]}</b>{n[1]}</span></li>')
         else:
-            parts.append(f'<a class="lang-sw__opt" href="{href_to(page, lang, code)}" hreflang="{code}" lang="{code}" aria-label="{n[1]}">{n[0]}</a>')
-    return f'<div class="lang-sw" role="group" aria-label="{GROUP_LABEL[lang]}">{"".join(parts)}</div>'
+            items.append(f'<li><a class="lang-dd__opt" href="{href_to(page, lang, code)}" hreflang="{code}" lang="{code}"><b>{n[0]}</b>{n[1]}</a></li>')
+    chev = '<svg class="lang-dd__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>'
+    return (f'<details class="lang-dd"><summary aria-label="{GROUP_LABEL[lang]}: {NAMES[lang][1]}">{NAMES[lang][0]}{chev}</summary>'
+            f'<ul class="lang-dd__list">{"".join(items)}</ul></details>')
 
 
 def lang_row(page, lang):

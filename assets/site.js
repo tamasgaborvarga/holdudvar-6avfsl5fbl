@@ -38,6 +38,13 @@
   });
   applyLang(lang());
 
+  /* ---- nyelvválasztó legördülő: kívülre kattintásra és Esc-re bezár ---- */
+  var langDd = document.querySelector('.lang-dd');
+  if (langDd) {
+    document.addEventListener('click', function (e) { if (langDd.open && !langDd.contains(e.target)) langDd.open = false; });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && langDd.open) { langDd.open = false; langDd.querySelector('summary').focus(); } });
+  }
+
   /* ---- nagyító ---- */
   var lb = document.getElementById('lightbox');
   // a lapon lévő összes nagyítható kép, oldalsorrendben, ismétlés nélkül (kezdőlap: apartmanok + válogatás; galeria.html: mind)
