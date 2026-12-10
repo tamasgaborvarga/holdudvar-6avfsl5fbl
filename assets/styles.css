@@ -1299,10 +1299,6 @@ a, button, summary, select, label { touch-action: manipulation; }
   .reviews__meta .reviews__src .inline-link { padding: 12px 0; }
 }
 
-/* 5 csempe: minden szélességen 3 + 2 (az alsó kettő kitölti a sort) */
-.amen--5 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
-.amen--5 li { grid-column: span 2; }
-.amen--5 li:nth-child(n+4) { grid-column: span 3; }
 
 /* nyitókép értékelés-sor: meleg arany, lekerekített csillagok */
 .hero__stars { gap: 3px; }
@@ -1358,7 +1354,3 @@ a, button, summary, select, label { touch-action: manipulation; }
 .amen li .ic { box-sizing: border-box; width: 52px; height: 52px; padding: 0; }
 .amen li .ic { stroke: currentColor; }
 
-/* 5 elem: olimpiai gyűrű-elrendezés – 3 felül, 2 alul a résekhez igazítva */
-.amen--5 li:nth-child(n+4) { grid-column: span 2; }
-.amen--5 li:nth-child(4) { grid-column: 2 / span 2; }
-.amen--5 li:nth-child(5) { grid-column: 4 / span 2; }
