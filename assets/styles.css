@@ -16,8 +16,8 @@
   --on-ink: #F5F3EE;
   --danger: #8A3A2E;
 
-  --display: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --sans: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --display: "Inter Tight", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
 
   --fs-13: 13px;
   --fs-14: 14px;
@@ -26,7 +26,7 @@
   --fs-24: clamp(21px, 1.9vw, 24px);
   --fs-32: clamp(26px, 2.6vw, 32px);
   --fs-56: clamp(36px, 4.4vw, 56px);
-  --fs-80: clamp(40px, 5vw, 72px); /* Manrope szélesebb, mint az Inter Tight: a nyitó cím így marad két sorban */
+  --fs-80: clamp(40px, 5vw, 72px); /* a nyitó cím két sorban marad */
 
   --max: 1280px;
   --gut: clamp(20px, 4vw, 56px);
