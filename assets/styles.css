@@ -1366,3 +1366,14 @@ a, button, summary, select, label { touch-action: manipulation; }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .amen li:hover .ic { background: none; color: var(--accent); }
 }
+
+/* nyelvválasztó (asztali): HU | EN | DE, az aktuális kiemelve; mobilon a menüben a .lang-row kapcsoló van */
+.lang-sw { display: inline-flex; align-items: center; gap: 2px; height: 34px; padding: 2px; border: 1px solid var(--line-2); border-radius: var(--r-btn); }
+.nav a.lang-sw__opt, .lang-sw__opt {
+  display: inline-flex; align-items: center; justify-content: center; min-width: 32px; height: 28px; padding: 0 8px;
+  border-radius: var(--r-sm); font: 600 var(--fs-13)/1 var(--sans); letter-spacing: .02em; color: var(--ink-2); text-decoration: none;
+}
+.nav a.lang-sw__opt:hover { color: var(--accent); }
+.lang-sw__opt[aria-current="true"] { background: var(--surface); color: var(--ink); }
+.nav a.lang-sw__opt:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+@media (max-width: 780px) { .tools .lang-sw { display: none; } }

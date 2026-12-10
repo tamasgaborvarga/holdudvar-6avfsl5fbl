@@ -5,7 +5,7 @@
   var EMAIL = 'holdudvartiszato@gmail.com';
 
   function store(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
-  function lang() { return root.getAttribute('data-lang') === 'en' ? 'en' : 'hu'; }
+  function lang() { var l = root.getAttribute('data-lang'); return l === 'en' || l === 'de' ? l : 'hu'; }
 
   /* ---- nyelv ---- */
   function applyLang(l) {
@@ -250,8 +250,8 @@
     var oTot = document.getElementById('c-total'), oDet = document.getElementById('c-detail'),
         oLines = document.getElementById('c-lines'), oMsg = document.getElementById('c-msg');
     var fmt = function (n) {
-      var t = String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, lang() === 'en' ? ',' : '\u00a0');
-      return lang() === 'en' ? 'HUF\u00a0' + t : t + '\u00a0Ft';
+      var L = lang(), t = String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, L === 'en' ? ',' : L === 'de' ? '.' : '\u00a0');
+      return L === 'en' ? 'HUF\u00a0' + t : L === 'de' ? t + '\u00a0HUF' : t + '\u00a0Ft';
     };
     var parse = function (v) { var p = v.split('-'); return new Date(+p[0], +p[1] - 1, +p[2]); };
     var CT = {
@@ -266,7 +266,13 @@
         pick: 'Choose your arrival and departure dates.', order: 'Departure must be at least one day after arrival.', past: 'Arrival cannot be in the past.',
         extra: 'Not included: tourist tax (HUF 500 per person per night, over 18) and, with a pet, HUF 3,000 per night. Both are paid on site.',
         min: 'The minimum stay is 2 nights.', one: 'For one guest in an apartment we send the price in an offer.',
-        march: 'For nights in March we send the price in an offer.', closed: 'We are open from 1 March to 31 October.' }
+        march: 'For nights in March we send the price in an offer.', closed: 'We are open from 1 March to 31 October.' },
+      de: { night: ' Nächte', guest: ' Gäste', ad: 'Erwachsene', ch: 'Kinder (2–6 Jahre)', inf: 'Kinder (0–2 Jahre)', apts: ' Apartments', pp: 'durchschnittlich ', ppn: ' pro Person und Nacht',
+        none: 'Bitte wählen Sie mindestens ein Apartment.',
+        pick: 'Bitte wählen Sie An- und Abreisetag.', order: 'Die Abreise muss mindestens einen Tag nach der Anreise liegen.', past: 'Die Anreise kann nicht in der Vergangenheit liegen.',
+        extra: 'Nicht enthalten: Ortstaxe (500\u00a0HUF pro Person und Nacht, ab 18 Jahren) und bei Haustieren 3.000\u00a0HUF pro Nacht. Beides wird vor Ort bezahlt.',
+        min: 'Der Mindestaufenthalt beträgt 2 Nächte.', one: 'Bei nur einem Gast pro Apartment senden wir den Preis in einem Angebot.',
+        march: 'Für Nächte im März senden wir den Preis in einem Angebot.', closed: 'Wir haben vom 1. März bis 31. Oktober geöffnet.' }
     };
     var chosen = function () {
       return ons.filter(function (c) { return c.checked; }).map(function (c) {
@@ -338,7 +344,8 @@
     };
     if (fMsg) fMsg.addEventListener('input', function () { msgDirty = fMsg.value.trim() !== '' && fMsg.value !== autoMsg; fitMsg(); });
     var MON = { hu: ['január', 'február', 'március', 'április', 'május', 'június', 'július', 'augusztus', 'szeptember', 'október', 'november', 'december'],
-      en: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'] };
+      en: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
+      de: ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'] };
     // időszak tömören: 2027. július 5–7. / 2027. július 30. – augusztus 2. ; 5–7 July 2027 / 30 July – 2 August 2027
     var range = function (a, b) {
       var x = parse(a), y = parse(b), sy = x.getFullYear() === y.getFullYear(), sm = sy && x.getMonth() === y.getMonth();
@@ -346,13 +353,17 @@
         var E = function (d, m, yr) { return d.getDate() + (m ? ' ' + MON.en[d.getMonth()] : '') + (yr ? ' ' + d.getFullYear() : ''); };
         return sm ? x.getDate() + '–' + E(y, 1, 1) : E(x, 1, !sy) + ' – ' + E(y, 1, 1);
       }
+      if (lang() === 'de') {
+        var G = function (d, m, yr) { return d.getDate() + '.' + (m ? ' ' + MON.de[d.getMonth()] : '') + (yr ? ' ' + d.getFullYear() : ''); };
+        return sm ? x.getDate() + '.–' + G(y, 1, 1) : G(x, 1, !sy) + ' – ' + G(y, 1, 1);
+      }
       var H = function (d, yr, m) { return (yr ? d.getFullYear() + '. ' : '') + (m ? MON.hu[d.getMonth()] + ' ' : '') + d.getDate(); };
       return sm ? H(x, 1, 1) + '–' + y.getDate() + '.' : H(x, 1, 1) + '. – ' + H(y, !sy, 1) + '.';
     };
     var who = function (x) {
-      var en = lang() === 'en', t = [x.ad + (en ? (x.ad === 1 ? ' adult' : ' adults') : ' felnőtt')];
-      if (x.ch) t.push(x.ch + (en ? (x.ch === 1 ? ' child' : ' children') + ' aged 2–6' : ' gyermek 2–6 éves'));
-      if (x.inf) t.push(x.inf + (en ? (x.inf === 1 ? ' child' : ' children') + ' aged 0–2' : ' gyermek 0–2 éves'));
+      var L = lang(), en = L === 'en', de = L === 'de', t = [x.ad + (de ? (x.ad === 1 ? ' Erwachsener' : ' Erwachsene') : en ? (x.ad === 1 ? ' adult' : ' adults') : ' felnőtt')];
+      if (x.ch) t.push(x.ch + (de ? (x.ch === 1 ? ' Kind' : ' Kinder') + ' (2–6 Jahre)' : en ? (x.ch === 1 ? ' child' : ' children') + ' aged 2–6' : ' gyermek 2–6 éves'));
+      if (x.inf) t.push(x.inf + (de ? (x.inf === 1 ? ' Kind' : ' Kinder') + ' (0–2 Jahre)' : en ? (x.inf === 1 ? ' child' : ' children') + ' aged 0–2' : ' gyermek 0–2 éves'));
       return t.join(', ');
     };
     var writeMsg = function () {
@@ -361,13 +372,19 @@
       if (list.length && cIn.value && cOut.value && cOut.value > cIn.value && !lastBlock) {
         var n = Math.round((parse(cOut.value) - parse(cIn.value)) / 864e5);
         // Tagolt, soronkénti szöveg: egy sor = egy adat, ember és gép is könnyen olvassa.
-        var apts = list.map(function (x) { return x.name + (L === 'en' ? ' apartment: ' : ' apartman: ') + who(x) + (lastTotal && list.length > 1 ? ' – ' + fmt(lastSums[x.name]) : ''); });
+        var apts = list.map(function (x) { return x.name + (L === 'en' ? ' apartment: ' : L === 'de' ? ' Apartment: ' : ' apartman: ') + who(x) + (lastTotal && list.length > 1 ? ' – ' + fmt(lastSums[x.name]) : ''); });
         if (L === 'en') {
           t = ['I would like to enquire about the following stay:', '',
             'Dates: ' + range(cIn.value, cOut.value) + ' (' + n + ' nights)']
             .concat(apts)
             .concat(['Estimated price: ' + (lastTotal ? fmt(lastTotal) : 'please send an offer'), '',
               'Could you let me know whether these dates are available?']).join('\n');
+        } else if (L === 'de') {
+          t = ['Ich möchte mich nach folgendem Aufenthalt erkundigen:', '',
+            'Zeitraum: ' + range(cIn.value, cOut.value) + ' (' + n + ' Nächte)']
+            .concat(apts)
+            .concat(['Geschätzter Preis: ' + (lastTotal ? fmt(lastTotal) : 'bitte senden Sie mir ein Angebot'), '',
+              'Bitte teilen Sie mir mit, ob die Termine frei sind.']).join('\n');
         } else {
           t = ['Az alábbi időpontra szeretnék érdeklődni:', '',
             'Időszak: ' + range(cIn.value, cOut.value) + ' (' + n + ' éjszaka)']
@@ -436,6 +453,15 @@
       sum: 'Kérjük, javítsa a megjelölt mezőket.',
       sent: 'Megnyitottuk a levelezőjét az előre kitöltött üzenettel, kérjük, küldje el. Ha nem nyílt meg, másolja ki a szöveget, vagy nyissa meg Gmailben:',
     },
+    de: {
+      name: 'Bitte geben Sie Ihren Namen ein.',
+      email: 'Bitte geben Sie eine gültige E-Mail-Adresse ein.',
+      dates: 'Bitte wählen Sie An- und Abreisetag.',
+      apt: 'Bitte wählen Sie mindestens ein Apartment.',
+      consent: 'Zum Senden müssen Sie der Datenverarbeitung zustimmen.',
+      sum: 'Bitte korrigieren Sie die markierten Felder.',
+      sent: 'Wir haben Ihre E-Mail-App mit der vorausgefüllten Nachricht geöffnet, bitte senden Sie sie ab. Falls sie sich nicht geöffnet hat, kopieren Sie den Text oder öffnen Sie ihn in Gmail:',
+    },
     en: {
       name: 'Please enter your name.',
       email: 'Please enter a valid e-mail address.',
@@ -477,13 +503,13 @@
       // Gépi feldolgozáshoz: a kulcsok nyelvtől függetlenül mindig ugyanazok,
       // soronként egy „Kulcs: érték”, dátum ÉÉÉÉ-HH-NN, összeg szóköz nélkül.
       var nights = c.nights || Math.round((new Date(c.depart) - new Date(c.arrive)) / 864e5);
-      var en = lang() === 'en';
+      var L = lang(), en = L === 'en', de = L === 'de';
       var rows = [
-        en ? 'Dear Holdudvar Guesthouse,' : 'Kedves Holdudvar Vendégház!',
+        de ? 'Sehr geehrtes Holdudvar-Team,' : en ? 'Dear Holdudvar Guesthouse,' : 'Kedves Holdudvar Vendégház!',
         '',
-        v('f-message') || (en ? 'I would like to enquire about the following stay.' : 'Az alábbi időpontra szeretnék érdeklődni.'),
+        v('f-message') || (de ? 'Ich möchte mich nach folgendem Aufenthalt erkundigen.' : en ? 'I would like to enquire about the following stay.' : 'Az alábbi időpontra szeretnék érdeklődni.'),
         '',
-        (en ? 'Kind regards,' : 'Üdvözlettel:'),
+        (de ? 'Mit freundlichen Grüßen,' : en ? 'Kind regards,' : 'Üdvözlettel:'),
         v('f-name'),
         '',
         '=== FOGLALASI ERDEKLODES ===',
@@ -522,11 +548,11 @@
     });
     var cp = document.getElementById('f-copy');
     if (cp) cp.addEventListener('click', function () {
-      var mail = window.holdudvarLastMail, st = document.getElementById('f-status'), en = lang() === 'en';
+      var mail = window.holdudvarLastMail, st = document.getElementById('f-status'), L = lang(), en = L === 'en', de = L === 'de';
       if (!mail) return;
       var NL = String.fromCharCode(10);
-      var txt = (en ? 'To: ' : 'Címzett: ') + EMAIL + NL + (en ? 'Subject: ' : 'Tárgy: ') + mail.subject + NL + NL + mail.body;
-      var done = function () { st.textContent = en ? 'Copied. Paste it into a new e-mail to ' + EMAIL + '.' : 'Kimásoltuk. Illessze be egy új levélbe, címzett: ' + EMAIL + '.'; };
+      var txt = (de ? 'An: ' : en ? 'To: ' : 'Címzett: ') + EMAIL + NL + (de ? 'Betreff: ' : en ? 'Subject: ' : 'Tárgy: ') + mail.subject + NL + NL + mail.body;
+      var done = function () { st.textContent = de ? 'Kopiert. Fügen Sie den Text in eine neue E-Mail an ' + EMAIL + ' ein.' : en ? 'Copied. Paste it into a new e-mail to ' + EMAIL + '.' : 'Kimásoltuk. Illessze be egy új levélbe, címzett: ' + EMAIL + '.'; };
       var legacy = function () { var t = document.createElement('textarea'); t.value = txt; t.setAttribute('readonly', ''); t.style.position = 'fixed'; t.style.opacity = '0'; document.body.appendChild(t); t.select(); try { document.execCommand('copy'); } catch (e) {} t.remove(); done(); };
       if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(txt).then(done, legacy); else legacy();
     });
@@ -537,7 +563,7 @@
     if (!list) return;
     var cards = Array.prototype.slice.call(list.querySelectorAll('.review'));
     var mq = window.matchMedia('(min-width: 601px)');
-    var T = { hu: { prev: 'Előző vélemények', next: 'Következő vélemények', of: ' / ' }, en: { prev: 'Previous reviews', next: 'Next reviews', of: ' / ' } };
+    var T = { hu: { prev: 'Előző vélemények', next: 'Következő vélemények', of: ' / ' }, en: { prev: 'Previous reviews', next: 'Next reviews', of: ' / ' }, de: { prev: 'Vorherige Bewertungen', next: 'Weitere Bewertungen', of: ' / ' } };
     var pager = document.createElement('div'); pager.className = 'reviews__pager';
     pager.innerHTML = '<p class="reviews__count" aria-live="polite"></p><div class="reviews__btns"><button type="button" class="rv-btn" data-d="-1"><span aria-hidden="true">←</span></button><button type="button" class="rv-btn" data-d="1"><span aria-hidden="true">→</span></button></div>';
     list.parentNode.appendChild(pager);

@@ -4,36 +4,63 @@
     <loc>https://holdudvarvendeghaz.hu/</loc>
     <xhtml:link rel="alternate" hreflang="hu" href="https://holdudvarvendeghaz.hu/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://holdudvarvendeghaz.hu/en/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://holdudvarvendeghaz.hu/de/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://holdudvarvendeghaz.hu/"/>
   </url>
   <url>
     <loc>https://holdudvarvendeghaz.hu/en/</loc>
     <xhtml:link rel="alternate" hreflang="hu" href="https://holdudvarvendeghaz.hu/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://holdudvarvendeghaz.hu/en/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://holdudvarvendeghaz.hu/de/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://holdudvarvendeghaz.hu/"/>
+  </url>
+  <url>
+    <loc>https://holdudvarvendeghaz.hu/de/</loc>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://holdudvarvendeghaz.hu/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://holdudvarvendeghaz.hu/en/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://holdudvarvendeghaz.hu/de/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://holdudvarvendeghaz.hu/"/>
   </url>
   <url>
     <loc>https://holdudvarvendeghaz.hu/galeria.html</loc>
     <xhtml:link rel="alternate" hreflang="hu" href="https://holdudvarvendeghaz.hu/galeria.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://holdudvarvendeghaz.hu/en/galeria.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://holdudvarvendeghaz.hu/de/galeria.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://holdudvarvendeghaz.hu/galeria.html"/>
   </url>
   <url>
     <loc>https://holdudvarvendeghaz.hu/en/galeria.html</loc>
     <xhtml:link rel="alternate" hreflang="hu" href="https://holdudvarvendeghaz.hu/galeria.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://holdudvarvendeghaz.hu/en/galeria.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://holdudvarvendeghaz.hu/de/galeria.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://holdudvarvendeghaz.hu/galeria.html"/>
+  </url>
+  <url>
+    <loc>https://holdudvarvendeghaz.hu/de/galeria.html</loc>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://holdudvarvendeghaz.hu/galeria.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://holdudvarvendeghaz.hu/en/galeria.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://holdudvarvendeghaz.hu/de/galeria.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://holdudvarvendeghaz.hu/galeria.html"/>
   </url>
   <url>
     <loc>https://holdudvarvendeghaz.hu/gyik.html</loc>
     <xhtml:link rel="alternate" hreflang="hu" href="https://holdudvarvendeghaz.hu/gyik.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://holdudvarvendeghaz.hu/en/gyik.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://holdudvarvendeghaz.hu/de/gyik.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://holdudvarvendeghaz.hu/gyik.html"/>
   </url>
   <url>
     <loc>https://holdudvarvendeghaz.hu/en/gyik.html</loc>
     <xhtml:link rel="alternate" hreflang="hu" href="https://holdudvarvendeghaz.hu/gyik.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://holdudvarvendeghaz.hu/en/gyik.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://holdudvarvendeghaz.hu/de/gyik.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://holdudvarvendeghaz.hu/gyik.html"/>
+  </url>
+  <url>
+    <loc>https://holdudvarvendeghaz.hu/de/gyik.html</loc>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://holdudvarvendeghaz.hu/gyik.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://holdudvarvendeghaz.hu/en/gyik.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://holdudvarvendeghaz.hu/de/gyik.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://holdudvarvendeghaz.hu/gyik.html"/>
   </url>
 </urlset>
