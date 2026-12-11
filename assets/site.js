@@ -52,6 +52,9 @@
     var k = a.getAttribute('data-lb'); if (seen[k]) return false; seen[k] = 1; return true;
   });
   var cur = 0;
+  // telefonon (≤600 px) az álló (3:4) változat nyílik meg, ha van
+  var lbPortrait = window.matchMedia('(max-width: 600px)');
+  function lbSrc(a) { return (lbPortrait.matches && a.getAttribute('data-lb-allo')) || a.getAttribute('href'); }
   // asztalon a nyilak a kép két oldalán függőlegesen középen, a bezárás a jobb oldali oszlopban a kép tetejéhez igazítva — mind 20 px-re a képtől
   var lbWide = window.matchMedia('(min-width: 601px)');
   function placeLb() {
@@ -73,12 +76,12 @@
       big.className = 'lb__img';
       lb.querySelector('.lb__fig').insertBefore(big, lb.querySelector('.lb__cap'));
     }
-    big.src = a.getAttribute('href');
+    big.src = lbSrc(a);
     big.alt = im.alt;
     lb.querySelector('.lb__text').textContent = im.alt;
     lb.querySelector('.lb__num').textContent = (cur + 1) + ' / ' + items.length;
     if (big.complete && big.naturalWidth) placeLb(); else big.onload = placeLb;
-    [cur - 1, cur + 1].forEach(function (j) { new Image().src = items[(j + items.length) % items.length].getAttribute('href'); });
+    [cur - 1, cur + 1].forEach(function (j) { new Image().src = lbSrc(items[(j + items.length) % items.length]); });
   }
   if (lb && items.length && typeof lb.showModal === 'function') {
     var keys = items.map(function (a) { return a.getAttribute('data-lb'); });

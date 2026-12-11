@@ -95,7 +95,8 @@ def solo_allo(names, big_first):
 
 def link(name, inner, cls="ph"):
     hu, en = P[name]
-    return (f'<a class="{cls}" href="assets/img/{name}-1600.webp" data-lb="{name}" '
+    la = f' data-lb-allo="assets/img/{name}-allo-1600.webp"' if allo(name) else ""
+    return (f'<a class="{cls}" href="assets/img/{name}-1600.webp" data-lb="{name}"{la} '
             f'aria-label="Nagyítás: {hu}" data-en-aria="Enlarge: {en}">{inner}</a>')
 
 
