@@ -974,7 +974,7 @@ a, button, summary, select, label { touch-action: manipulation; }
 .hero__media.hc { grid-template-columns: 1fr; gap: 12px; }
 .hero__media.hc .hc__col { flex-direction: row; gap: 12px; }
 .hero__media.hc .hc__col .hc__s:first-child { flex: 1.3333 1 0; min-width: 0; }
-.hero__media.hc .hc__col .hc__s:last-child { flex: 1.4996 1 0; min-width: 0; }
+.hero__media.hc .hc__col .hc__s:last-child { flex: 1.3333 1 0; min-width: 0; }
 .hero__media.hc .ph img { object-fit: initial; }
 @media (max-width: 600px) {
   .hero__media.hc { display: block; order: -1; width: 100%; margin: 0 0 var(--s4); grid-template-columns: none; }
