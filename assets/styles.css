@@ -1424,3 +1424,12 @@ a, button, summary, select, label { touch-action: manipulation; }
   .apt-media .ph--allo { aspect-ratio: 3 / 4; }
   .hero__media.hc .hc__col .hc__s:first-child, .hero__media.hc .hc__col .hc__s:last-child { flex: 1 1 0; }
 }
+
+/* Telefon: szorosabb nyitókép-térközök, hogy a gombok az első képernyőre kerüljenek (a kollázs marad) */
+@media (max-width: 600px) {
+  .hero .grid { row-gap: 0; }
+  .hero__media.hc { margin-bottom: 20px; }
+  .hero__text .lead { margin-top: 12px; }
+  .hero__rating { margin-top: 16px; }
+  .hero__text .btns { padding-top: 16px; }
+}
