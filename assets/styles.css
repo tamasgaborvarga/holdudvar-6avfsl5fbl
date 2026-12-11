@@ -1396,17 +1396,22 @@ a, button, summary, select, label { touch-action: manipulation; }
 .nav ul.lang-dd__list { display: flex; flex-direction: column; align-items: stretch; gap: 2px; }
 .nav ul.lang-dd__list li { display: block; width: 100%; }
 
-/* Kert szakasz, telefonon: álló fotó faltól falig (kerekítés és vágás nélkül, 3:4); asztalon a fekvő marad */
+/* Kert szakasz, telefonon: álló fotó a szöveg margóján belül (3:4, vágás nélkül); asztalon a fekvő marad */
 @media (max-width: 600px) {
-  .shared .split__media { margin-inline: calc(var(--gut) * -1); }
-  .shared .ph--kert { aspect-ratio: 1086 / 1448; --ph-r: 0; border-radius: 0; }
+  .shared .ph--kert { aspect-ratio: 1086 / 1448; }
   .shared .ph--kert picture { display: block; height: 100%; }
 }
 
 /* Galéria: álló (3:4) fotók, ha van belőlük (tools/build_allo.py) */
-.gal .ph picture { display: block; width: 100%; height: 100%; }
+.gal .ph picture, .apt-media .ph picture, .hero__media.hc .ph picture { display: block; width: 100%; height: 100%; }
 @media (max-width: 600px) {
   .gal li:not(.g-allo) { grid-column: 1 / -1; }
   .gal li.g-solo { grid-column: 1 / -1; }
   .gal .g-allo .ph, .gal .g-big.g-allo .ph { aspect-ratio: 3 / 4; }
+}
+
+/* Telefon: apartman-kollázs és nyitókép kis fotói álló (3:4) változatban, nagyobbak */
+@media (max-width: 600px) {
+  .apt-media .ph--allo { aspect-ratio: 3 / 4; }
+  .hero__media.hc .hc__col .hc__s:first-child, .hero__media.hc .hc__col .hc__s:last-child { flex: 1 1 0; }
 }
