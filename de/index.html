@@ -37,7 +37,7 @@
 <link rel="preload" as="font" type="font/woff2" href="../assets/fonts/inter-latin.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="../assets/fonts/inter-latin-ext.woff2" crossorigin>
 <link rel="stylesheet" href="../assets/fonts.css">
-<link rel="stylesheet" href="../assets/styles.css?v=de3">
+<link rel="stylesheet" href="../assets/styles.css?v=de4">
 <link rel="preload" as="image" href="../assets/img/homlokzat-1600.webp" imagesrcset="../assets/img/homlokzat-480.webp 480w, ../assets/img/homlokzat-800.webp 800w, ../assets/img/homlokzat-1600.webp 1672w" imagesizes="(max-width: 960px) 100vw, 46vw">
 <script type="application/ld+json">
 {
@@ -356,11 +356,14 @@
     <div class="wrap">
       <div class="grid split split--flip reveal">
         <div class="split__media">
-          <figure class="ph ph--43">
-            <img src="../assets/img/terasz-etkezo-1600.webp" srcset="../assets/img/terasz-etkezo-480.webp 480w, ../assets/img/terasz-etkezo-800.webp 800w, ../assets/img/terasz-etkezo-1600.webp 1448w" sizes="(max-width: 960px) 100vw, 56vw"
-                 width="1448" height="1086" loading="lazy"
-                 alt="Eine lange Tafel auf der überdachten Terrasse"
-                >
+          <figure class="ph ph--43 ph--kert">
+            <picture>
+              <source media="(max-width: 600px)" srcset="../assets/img/terasz-este-allo-480.webp 480w, ../assets/img/terasz-este-allo-800.webp 800w, ../assets/img/terasz-este-allo-1600.webp 1086w" sizes="100vw" width="1086" height="1448">
+              <img src="../assets/img/terasz-etkezo-1600.webp" srcset="../assets/img/terasz-etkezo-480.webp 480w, ../assets/img/terasz-etkezo-800.webp 800w, ../assets/img/terasz-etkezo-1600.webp 1448w" sizes="(max-width: 960px) 100vw, 56vw"
+                   width="1448" height="1086" loading="lazy"
+                   alt="Die überdachte Terrasse im Garten"
+                  >
+            </picture>
           </figure>
         </div>
         <div class="split__body">
@@ -829,6 +832,6 @@
 </dialog>
 <!-- NAGYITO:END -->
 
-<script src="../assets/site.js?v=de3" defer></script>
+<script src="../assets/site.js?v=de4" defer></script>
 </body>
 </html>

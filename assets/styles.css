@@ -1394,3 +1394,10 @@ a, button, summary, select, label { touch-action: manipulation; }
 @media (max-width: 780px) { .tools .lang-dd { display: none; } }
 .nav ul.lang-dd__list { display: flex; flex-direction: column; align-items: stretch; gap: 2px; }
 .nav ul.lang-dd__list li { display: block; width: 100%; }
+
+/* Kert szakasz, telefonon: álló fotó faltól falig (kerekítés és vágás nélkül, 3:4); asztalon a fekvő marad */
+@media (max-width: 600px) {
+  .shared .split__media { margin-inline: calc(var(--gut) * -1); }
+  .shared .ph--kert { aspect-ratio: 1086 / 1448; --ph-r: 0; border-radius: 0; }
+  .shared .ph--kert picture { display: block; height: 100%; }
+}
