@@ -58,12 +58,39 @@ def dims(name):
     return big
 
 
-def img(name, sizes, lazy=True):
+def allo(name):
+    """(w, h) ha van álló (3:4) mobil-változat (tools/build_allo.py), különben None."""
+    f = IMG / f"{name}-allo-1600.webp"
+    return Image.open(f).size if f.exists() else None
+
+
+def img(name, sizes, lazy=True, portrait=False):
     w, h = dims(name)
     hu, en = P[name]
-    return (f'<img src="assets/img/{name}-800.webp" srcset="assets/img/{name}-480.webp 480w, assets/img/{name}-800.webp 800w, assets/img/{name}-1600.webp {w}w" '
-            f'sizes="{sizes}" width="{w}" height="{h}"{" loading=\"lazy\"" if lazy else ""} '
-            f'alt="{hu}" data-en-alt="{en}">')
+    tag = (f'<img src="assets/img/{name}-800.webp" srcset="assets/img/{name}-480.webp 480w, assets/img/{name}-800.webp 800w, assets/img/{name}-1600.webp {w}w" '
+           f'sizes="{sizes}" width="{w}" height="{h}"{" loading=\"lazy\"" if lazy else ""} '
+           f'alt="{hu}" data-en-alt="{en}">')
+    a = allo(name) if portrait else None
+    if not a:
+        return tag
+    pw, ph = a
+    return (f'<picture><source media="(max-width: 600px)" srcset="assets/img/{name}-allo-480.webp 480w, assets/img/{name}-allo-800.webp 800w, assets/img/{name}-allo-1600.webp {pw}w" '
+            f'sizes="(max-width: 600px) 100vw" width="{pw}" height="{ph}">{tag}</picture>')
+
+
+def solo_allo(names, big_first):
+    """Mobilon (2 oszlop) az álló fotók párban állnak; a párját vesztett álló kép teljes sort kap (g-solo),
+    különben lyuk marad mellette. A nem álló kép és a nagy kép mindig teljes sor."""
+    solo, pend = set(), None
+    for i, n in enumerate(names):
+        full = (i == 0 and big_first) or not allo(n)
+        if full:
+            if pend is not None: solo.add(pend)
+            pend = None
+        elif pend is None: pend = i
+        else: pend = None
+    if pend is not None: solo.add(pend)
+    return solo
 
 
 def link(name, inner, cls="ph"):
@@ -103,12 +130,13 @@ def gallery():
         out.append(f'        <h2><span lang="hu">{hu}</span><span lang="en">{en}</span> <span class="gal-count">{len(names)}</span></h2>' if hu != en
                    else f'        <h2>{hu} <span class="gal-count">{len(names)}</span></h2>')
         out.append(f'        <ul class="gal gal--{len(names)}">')
+        SOLO = solo_allo(names, len(names) != 4)
         for i, n in enumerate(names):
             # bento, a fotók 3:2-es arányában (alig vág): 5 kép = nagy + 4 kicsi (4 oszlop),
             # 6 kép = nagy + 5 kicsi (3 oszlop), 4 kép = 2×2 egyforma
             size = "big" if i == 0 and len(names) != 4 else "sm"
             sizes = "(max-width: 960px) 100vw, 50vw" if size != "sm" else "(max-width: 960px) 50vw, 25vw"
-            out.append(f'          <li class="g-{size}">' + link(n, img(n, sizes), "ph") + '</li>')
+            out.append(f'          <li class="g-{size}{" g-allo" if allo(n) else ""}{" g-solo" if i in SOLO else ""}">' + link(n, img(n, sizes, portrait=True), "ph") + '</li>')
         out.append('        </ul>')
         out.append('      </div>')
     out += ['      <p class="page-cta reveal"><a class="btn btn--primary" href="index.html#kalkulator"><span lang="hu">Ajánlatkérés</span><span lang="en">Request a quote</span></a></p>',
@@ -128,10 +156,11 @@ def teaser():
            '      </div>',
            '      <div class="gal-group reveal">',
            f'        <ul class="gal gal--{len(TEASER)}">']
+    SOLO = solo_allo(TEASER, True)
     for i, n in enumerate(TEASER):
         size = "big" if i == 0 else "sm"
         sizes = "(max-width: 960px) 100vw, 50vw" if size != "sm" else "(max-width: 960px) 50vw, 25vw"
-        out.append(f'          <li class="g-{size}">' + link(n, img(n, sizes), "ph") + '</li>')
+        out.append(f'          <li class="g-{size}{" g-allo" if allo(n) else ""}{" g-solo" if i in SOLO else ""}">' + link(n, img(n, sizes, portrait=True), "ph") + '</li>')
     out += ['        </ul>',
             '      </div>',
             f'      <p class="more-link reveal"><a class="btn btn--secondary" href="galeria.html"><span lang="hu">Az összes fotó ({N})</span><span lang="en">All photos ({N})</span></a></p>',

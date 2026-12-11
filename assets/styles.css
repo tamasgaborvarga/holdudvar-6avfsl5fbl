@@ -1401,3 +1401,11 @@ a, button, summary, select, label { touch-action: manipulation; }
   .shared .ph--kert { aspect-ratio: 1086 / 1448; --ph-r: 0; border-radius: 0; }
   .shared .ph--kert picture { display: block; height: 100%; }
 }
+
+/* Galéria: álló (3:4) fotók, ha van belőlük (tools/build_allo.py) */
+.gal .ph picture { display: block; width: 100%; height: 100%; }
+@media (max-width: 600px) {
+  .gal li:not(.g-allo) { grid-column: 1 / -1; }
+  .gal li.g-solo { grid-column: 1 / -1; }
+  .gal .g-allo .ph, .gal .g-big.g-allo .ph { aspect-ratio: 3 / 4; }
+}
