@@ -58,6 +58,11 @@ def dims(name):
     return big
 
 
+# A galéria- és ízelítő-bélyegek fekvők; az álló (3:4) változat csak a nagyítóban nyílik meg telefonon (user, 12-11).
+# True-ra állítva a bélyegek is állók lennének telefonon (g-allo / gal--p, CSS a styles.css végén).
+GALLERY_PORTRAIT = False
+
+
 def allo(name):
     """(w, h) ha van álló (3:4) mobil-változat (tools/build_allo.py), különben None."""
     f = IMG / f"{name}-allo-1600.webp"
@@ -131,14 +136,14 @@ def gallery():
         out.append(f'      <div class="gal-group{" gal-group--flip" if gi % 2 else ""} reveal" id="{slug(hu)}">')
         out.append(f'        <h2><span lang="hu">{hu}</span><span lang="en">{en}</span> <span class="gal-count">{len(names)}</span></h2>' if hu != en
                    else f'        <h2>{hu} <span class="gal-count">{len(names)}</span></h2>')
-        out.append(f'        <ul class="gal gal--{len(names)}">')
+        out.append(f'        <ul class="gal gal--{len(names)}{" gal--p" if GALLERY_PORTRAIT else ""}">')
         SOLO = solo_allo(names, len(names) not in (3, 4))
         for i, n in enumerate(names):
             # bento, a fotók 3:2-es arányában (alig vág): 5 kép = nagy + 4 kicsi (4 oszlop),
             # 6 kép = nagy + 5 kicsi (3 oszlop), 4 kép = 2×2 egyforma
             size = "big" if i == 0 and len(names) not in (3, 4) else "sm"
             sizes = "(max-width: 960px) 100vw, 50vw" if size != "sm" else "(max-width: 960px) 50vw, 25vw"
-            out.append(f'          <li class="g-{size}{" g-allo" if allo(n) else ""}{" g-solo" if i in SOLO else ""}">' + link(n, img(n, sizes, portrait=True), "ph") + '</li>')
+            out.append(f'          <li class="g-{size}{" g-allo" if GALLERY_PORTRAIT and allo(n) else ""}{" g-solo" if GALLERY_PORTRAIT and i in SOLO else ""}">' + link(n, img(n, sizes, portrait=GALLERY_PORTRAIT), "ph") + '</li>')
         out.append('        </ul>')
         out.append('      </div>')
     out += ['      <p class="page-cta reveal"><a class="btn btn--primary" href="index.html#kalkulator"><span lang="hu">Ajánlatkérés</span><span lang="en">Request a quote</span></a></p>',
@@ -157,12 +162,12 @@ def teaser():
            '        <p><span lang="hu">Egy kis ízelítő a házból és a kertből.</span><span lang="en">A first look at the house and the garden.</span></p>',
            '      </div>',
            '      <div class="gal-group reveal">',
-           f'        <ul class="gal gal--{len(TEASER)}">']
+           f'        <ul class="gal gal--{len(TEASER)} gal--teaser{" gal--p" if GALLERY_PORTRAIT else ""}">']
     SOLO = solo_allo(TEASER, True)
     for i, n in enumerate(TEASER):
         size = "big" if i == 0 else "sm"
         sizes = "(max-width: 960px) 100vw, 50vw" if size != "sm" else "(max-width: 960px) 50vw, 25vw"
-        out.append(f'          <li class="g-{size}{" g-allo" if allo(n) else ""}{" g-solo" if i in SOLO else ""}">' + link(n, img(n, sizes, portrait=True), "ph") + '</li>')
+        out.append(f'          <li class="g-{size}{" g-allo" if GALLERY_PORTRAIT and allo(n) else ""}{" g-solo" if GALLERY_PORTRAIT and i in SOLO else ""}">' + link(n, img(n, sizes, portrait=GALLERY_PORTRAIT), "ph") + '</li>')
     out += ['        </ul>',
             '      </div>',
             f'      <p class="more-link reveal"><a class="btn btn--secondary" href="galeria.html"><span lang="hu">Az összes fotó ({N})</span><span lang="en">All photos ({N})</span></a></p>',
