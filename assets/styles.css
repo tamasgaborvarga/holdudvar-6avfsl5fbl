@@ -1424,3 +1424,8 @@ a, button, summary, select, label { touch-action: manipulation; }
   .apt-media .ph--allo { aspect-ratio: 3 / 4; }
   .hero__media.hc .hc__col .hc__s:first-child, .hero__media.hc .hc__col .hc__s:last-child { flex: 1 1 0; }
 }
+
+/* Telefon: a nyitóképen csak a homlokzat (a két kis fotó a galériában és az apartmanoknál úgyis látszik) — a cím és a gombok az első képernyőn maradnak */
+@media (max-width: 600px) {
+  .hero__media.hc .hc__col { display: none; }
+}
