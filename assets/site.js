@@ -133,6 +133,35 @@
     });
   }
 
+
+  /* ---- ragadós alsó sáv (telefon): a hero gombjai után jelenik meg; űrlapnál, kapcsolatnál, láblécnél, billentyűzetnél, nagyítónál rejtve ---- */
+  (function () {
+    var bar = document.getElementById('callbar'), header = document.querySelector('.site-header');
+    if (!bar) return;
+    var mq = window.matchMedia('(max-width: 600px)');
+    var heroBtns = document.querySelector('.hero .btns');
+    var hideEls = ['#kalkulator', '#kapcsolat', '.site-footer'].map(function (q) { return document.querySelector(q); }).filter(Boolean);
+    var past = !heroBtns, hit = {}, typing = false;
+    function upd() {
+      var any = false; for (var k in hit) { if (hit[k]) any = true; }
+      var lbOpen = lb && lb.open, menuOpen = header && header.classList.contains('is-open');
+      var on = mq.matches && past && !any && !typing && !lbOpen && !menuOpen;
+      if (on) { bar.hidden = false; requestAnimationFrame(function () { bar.classList.add('is-on'); }); }
+      else { bar.classList.remove('is-on'); if (!mq.matches) bar.hidden = true; }
+    }
+    if ('IntersectionObserver' in window) {
+      if (heroBtns) new IntersectionObserver(function (es) { past = !es[0].isIntersecting && es[0].boundingClientRect.top < 0; upd(); }).observe(heroBtns);
+      hideEls.forEach(function (el, i) { new IntersectionObserver(function (es) { hit[i] = es[0].isIntersecting; upd(); }).observe(el); });
+    } else if (!heroBtns) { window.addEventListener('scroll', function () { past = window.scrollY > 400; upd(); }, { passive: true }); }
+    if (!heroBtns) window.addEventListener('scroll', function () { var p = window.scrollY > 400; if (p !== past) { past = p; upd(); } }, { passive: true });
+    document.addEventListener('focusin', function (e) { typing = /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName); upd(); });
+    document.addEventListener('focusout', function () { typing = false; upd(); });
+    mq.addEventListener ? mq.addEventListener('change', upd) : mq.addListener(upd);
+    if (lb) { lb.addEventListener('close', upd); lb.addEventListener('toggle', upd); }
+    if (header) new MutationObserver(upd).observe(header, { attributes: true, attributeFilter: ['class'] });
+    upd();
+  })();
+
   /* ---- fejléc vonal ---- */
   var header = document.querySelector('.site-header');
   // a fejléc követi az alatta lévő szakasz hátterét

@@ -1440,3 +1440,19 @@ a, button, summary, select, label { touch-action: manipulation; }
 @media (max-width: 600px) {
   :root { --s5: 36px; --s6: 44px; --s7: 48px; --s8: 56px; }
 }
+
+/* Telefon: ragadós alsó sáv (Hívás + Ajánlatkérés). Csak ≤600 px-en, a site.js mutatja/rejti. */
+.callbar { display: none; }
+@media (max-width: 600px) {
+  .callbar[hidden] { display: none; }
+  .callbar {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 10px; position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
+    padding: 10px max(var(--gut), env(safe-area-inset-left)) calc(10px + env(safe-area-inset-bottom)) max(var(--gut), env(safe-area-inset-right));
+    background: var(--bg); border-top: 1px solid var(--line); box-shadow: 0 -8px 24px -16px var(--shadow);
+    transform: translateY(110%); transition: transform .25s var(--ease);
+  }
+  .callbar.is-on { transform: none; }
+  .callbar .btn { width: 100%; padding: 0 12px; }
+  .callbar .ic { stroke: currentColor; }
+}
+@media (prefers-reduced-motion: reduce) { .callbar { transition: none; } }
