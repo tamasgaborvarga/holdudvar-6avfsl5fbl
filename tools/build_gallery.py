@@ -101,12 +101,12 @@ def link(name, inner, cls="ph"):
 
 
 def apt_media(apt):
+    """Apartmankártya-kollázs: MINDIG fekvő képek (user döntése), telefonon is."""
     main, a, b = APT[apt]
-    ac = lambda n: " ph--allo" if allo(n) else ""  # telefonon álló (3:4) változat
     return ('<div class="apt-media">'
-            + link(main, img(main, "(max-width: 960px) 100vw, 56vw", portrait=True), "ph ph--32 apt-media__main" + ac(main))
-            + link(a, img(a, "(max-width: 960px) 50vw, 28vw", portrait=True), "ph ph--32" + ac(a))
-            + link(b, img(b, "(max-width: 960px) 50vw, 28vw", portrait=True), "ph ph--32" + ac(b))
+            + link(main, img(main, "(max-width: 960px) 100vw, 56vw"), "ph ph--32 apt-media__main")
+            + link(a, img(a, "(max-width: 960px) 50vw, 28vw"), "ph ph--32")
+            + link(b, img(b, "(max-width: 960px) 50vw, 28vw"), "ph ph--32")
             + "</div>")
 
 
