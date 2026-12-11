@@ -134,32 +134,41 @@
   }
 
 
-  /* ---- ragadós alsó sáv (telefon): a hero gombjai után jelenik meg; űrlapnál, kapcsolatnál, láblécnél, billentyűzetnél, nagyítónál rejtve ---- */
+  /* ---- ragadós alsó sáv (telefon) ----
+     Determinisztikus: minden görgetésnél/átméretezésnél a tényleges pozíciókból számolja az állapotot (nincs eseménysorrend-függés).
+     Látszik: a hero gombjai (ha van) már kigörgettek, vagy (hero nélküli oldalon) 400 px-nél lejjebb vagyunk.
+     Rejtve: kalkulátor / kapcsolat / lábléc a képernyőn, megnyitott menü vagy nagyító, alacsony (fekvő) nézet. */
   (function () {
     var bar = document.getElementById('callbar'), header = document.querySelector('.site-header');
     if (!bar) return;
     var mq = window.matchMedia('(max-width: 600px)');
     var heroBtns = document.querySelector('.hero .btns');
-    var hideEls = ['#kalkulator', '#kapcsolat', '.site-footer'].map(function (q) { return document.querySelector(q); }).filter(Boolean);
-    var past = !heroBtns, hit = {}, typing = false;
-    function upd() {
-      var any = false; for (var k in hit) { if (hit[k]) any = true; }
-      var lbOpen = lb && lb.open, menuOpen = header && header.classList.contains('is-open');
-      var on = mq.matches && past && !any && !typing && !lbOpen && !menuOpen;
-      if (on) { bar.hidden = false; requestAnimationFrame(function () { bar.classList.add('is-on'); }); }
-      else { bar.classList.remove('is-on'); if (!mq.matches) bar.hidden = true; }
+    var zones = ['#kalkulator', '#kapcsolat', '.site-footer'].map(function (q) { return document.querySelector(q); }).filter(Boolean);
+    var raf = 0, shown = null;
+    function calc() {
+      raf = 0;
+      var vh = window.innerHeight, on = mq.matches && vh > 480;
+      if (on) {
+        if (heroBtns) on = heroBtns.getBoundingClientRect().bottom < 0;
+        else on = window.scrollY > 400;
+      }
+      if (on) for (var n = 0; n < zones.length; n++) { var r = zones[n].getBoundingClientRect(); if (r.top < vh && r.bottom > 0) { on = false; break; } }
+      if (on && ((lb && lb.open) || (header && header.classList.contains('is-open')))) on = false;
+      if (on === shown) return;
+      shown = on;
+      if (on) { bar.hidden = false; requestAnimationFrame(function () { requestAnimationFrame(function () { if (shown) bar.classList.add('is-on'); }); }); }
+      else { bar.classList.remove('is-on'); }
     }
-    if ('IntersectionObserver' in window) {
-      if (heroBtns) new IntersectionObserver(function (es) { past = !es[0].isIntersecting && es[0].boundingClientRect.top < 0; upd(); }).observe(heroBtns);
-      hideEls.forEach(function (el, i) { new IntersectionObserver(function (es) { hit[i] = es[0].isIntersecting; upd(); }).observe(el); });
-    } else if (!heroBtns) { window.addEventListener('scroll', function () { past = window.scrollY > 400; upd(); }, { passive: true }); }
-    if (!heroBtns) window.addEventListener('scroll', function () { var p = window.scrollY > 400; if (p !== past) { past = p; upd(); } }, { passive: true });
-    document.addEventListener('focusin', function (e) { typing = /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName); upd(); });
-    document.addEventListener('focusout', function () { typing = false; upd(); });
-    mq.addEventListener ? mq.addEventListener('change', upd) : mq.addListener(upd);
-    if (lb) { lb.addEventListener('close', upd); lb.addEventListener('toggle', upd); }
-    if (header) new MutationObserver(upd).observe(header, { attributes: true, attributeFilter: ['class'] });
-    upd();
+    function sched() { if (!raf) raf = requestAnimationFrame(calc); }
+    window.addEventListener('scroll', sched, { passive: true });
+    window.addEventListener('resize', sched);
+    window.addEventListener('orientationchange', sched);
+    window.addEventListener('load', sched);
+    window.addEventListener('pageshow', sched);
+    if (lb) { lb.addEventListener('close', sched); lb.addEventListener('toggle', sched); lb.addEventListener('cancel', sched); }
+    if (header) new MutationObserver(sched).observe(header, { attributes: true, attributeFilter: ['class'] });
+    if (window.visualViewport) window.visualViewport.addEventListener('resize', sched);
+    sched();
   })();
 
   /* ---- fejléc vonal ---- */
@@ -650,7 +659,18 @@
       list.classList.remove('is-paged'); pager.hidden = true; list.style.minHeight = '';
       cards.forEach(function (c) { c.hidden = false; });
     };
-    var setup = function () { if (mq.matches) on(); else off(); };
+    // telefonon: a sáv magassága az éppen látszó kártyáéhoz igazodik (nincs üres köz a rövid vélemények alatt)
+    var rowFit = function () {
+      if (mq.matches) { list.style.height = ''; return; }
+      var cs = getComputedStyle(list), lr = list.getBoundingClientRect().left + (parseFloat(cs.paddingLeft) || 0), best = null, bd = 1e9;
+      cards.forEach(function (c) { var d = Math.abs(c.getBoundingClientRect().left - lr); if (d < bd) { bd = d; best = c; } });
+      if (best) list.style.height = (best.offsetHeight + (parseFloat(cs.paddingBottom) || 0)) + 'px';
+    };
+    var rf = 0;
+    list.addEventListener('scroll', function () { cancelAnimationFrame(rf); rf = requestAnimationFrame(rowFit); }, { passive: true });
+    window.addEventListener('load', rowFit);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(rowFit);
+    var setup = function () { if (mq.matches) on(); else off(); rowFit(); };
     var go = function (d) {
       var n = page + d; if (busy || n < 0 || n >= pages) return;
       busy = true; list.classList.add('is-fading');

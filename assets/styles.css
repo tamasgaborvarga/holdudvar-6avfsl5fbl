@@ -1441,18 +1441,29 @@ a, button, summary, select, label { touch-action: manipulation; }
   :root { --s5: 36px; --s6: 44px; --s7: 48px; --s8: 56px; }
 }
 
-/* Telefon: ragadós alsó sáv (Hívás + Ajánlatkérés). Csak ≤600 px-en, a site.js mutatja/rejti. */
+/* Telefon: ragadós alsó sáv (Hívás + Ajánlatkérés). Csak ≤600 px-en, a site.js mutatja/rejti.
+   Robusztus: biztonságos terület (home-sáv, lekerekített sarok), nem lóg ki oldalra (minmax(0,…), ellipszis), alacsony (fekvő) nézetben rejtve. */
 .callbar { display: none; }
 @media (max-width: 600px) {
   .callbar[hidden] { display: none; }
   .callbar {
-    display: grid; grid-template-columns: 1fr 1fr; gap: 10px; position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
-    padding: 10px max(var(--gut), env(safe-area-inset-left)) calc(10px + env(safe-area-inset-bottom)) max(var(--gut), env(safe-area-inset-right));
+    display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 10px; align-items: center;
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; box-sizing: border-box; width: 100%; max-width: 100vw; overflow: hidden;
+    padding: 10px max(var(--gut), env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) max(var(--gut), env(safe-area-inset-left));
     background: var(--bg); border-top: 1px solid var(--line); box-shadow: 0 -8px 24px -16px var(--shadow);
-    transform: translateY(110%); transition: transform .25s var(--ease);
+    transform: translate3d(0, 110%, 0); transition: transform .25s var(--ease); will-change: transform;
   }
-  .callbar.is-on { transform: none; }
-  .callbar .btn { width: 100%; padding: 0 12px; }
-  .callbar .ic { stroke: currentColor; }
+  .callbar.is-on { transform: translate3d(0, 0, 0); }
+  .callbar:not(.is-on) { visibility: hidden; transition: transform .25s var(--ease), visibility 0s linear .25s; } /* rejtve: ne legyen fókuszálható/kattintható */
+  .callbar .btn { width: 100%; min-width: 0; padding: 0 10px; gap: 8px; overflow: hidden; }
+  .callbar .btn span { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+  .callbar .ic { flex: 0 0 auto; stroke: currentColor; }
 }
+@media (max-width: 600px) and (max-height: 480px) { .callbar { display: none !important; } }
 @media (prefers-reduced-motion: reduce) { .callbar { transition: none; } }
+
+/* Telefon: a vélemény-kártyák saját magasságúak (nincs üres köz a rövidek alatt); a sáv magasságát a site.js igazítja a látszó kártyához */
+@media (max-width: 600px) {
+  .reviews__list { align-items: flex-start; overflow-y: hidden; transition: height .25s ease; }
+}
+@media (prefers-reduced-motion: reduce) { .reviews__list { transition: none; } }
