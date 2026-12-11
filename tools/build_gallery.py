@@ -39,14 +39,14 @@ P = {
 }
 
 GROUPS = [
-    ("Telihold", "Telihold", ["telihold-terasz", "telihold-nappali", "telihold-nappali2", "telihold-konyha", "telihold-halo", "telihold-furdo"]),
-    ("Félhold", "Félhold", ["felhold-nappali", "felhold-etkezo", "felhold-halo", "felhold-eloszoba"]),
-    ("Holdfény", "Holdfény", ["holdfeny-nappali2", "holdfeny-nappali", "holdfeny-konyha", "holdfeny-halo1", "holdfeny-halo2"]),
+    ("Telihold", "Telihold", ["telihold-terasz", "telihold-nappali", "telihold-nappali2", "telihold-konyha", "telihold-halo"]),
+    ("Félhold", "Félhold", ["felhold-nappali", "felhold-etkezo", "felhold-halo"]),
+    ("Holdfény", "Holdfény", ["holdfeny-nappali", "holdfeny-konyha", "holdfeny-halo1", "holdfeny-halo2"]),
     ("Kert és terasz", "Garden and terrace", ["terasz-etkezo", "kert", "kert-napozo", "terasz-pergola", "terasz-grill", "terasz-este"]),
 ]
 
 # a kezdőlapi válogatás (6 kép: 1 nagy + 5 kicsi), a többi a galeria.html-en
-TEASER = ["kert-napozo", "kert", "holdfeny-nappali2", "telihold-konyha", "terasz-pergola", "holdfeny-halo2"]
+TEASER = ["kert-napozo", "kert", "telihold-nappali2", "telihold-konyha", "terasz-pergola", "holdfeny-halo2"]
 
 APT = {"Telihold": ["telihold-terasz", "telihold-nappali", "telihold-halo"],
        "Félhold": ["felhold-nappali", "felhold-etkezo", "felhold-halo"],
@@ -131,11 +131,11 @@ def gallery():
         out.append(f'        <h2><span lang="hu">{hu}</span><span lang="en">{en}</span> <span class="gal-count">{len(names)}</span></h2>' if hu != en
                    else f'        <h2>{hu} <span class="gal-count">{len(names)}</span></h2>')
         out.append(f'        <ul class="gal gal--{len(names)}">')
-        SOLO = solo_allo(names, len(names) != 4)
+        SOLO = solo_allo(names, len(names) not in (3, 4))
         for i, n in enumerate(names):
             # bento, a fotók 3:2-es arányában (alig vág): 5 kép = nagy + 4 kicsi (4 oszlop),
             # 6 kép = nagy + 5 kicsi (3 oszlop), 4 kép = 2×2 egyforma
-            size = "big" if i == 0 and len(names) != 4 else "sm"
+            size = "big" if i == 0 and len(names) not in (3, 4) else "sm"
             sizes = "(max-width: 960px) 100vw, 50vw" if size != "sm" else "(max-width: 960px) 50vw, 25vw"
             out.append(f'          <li class="g-{size}{" g-allo" if allo(n) else ""}{" g-solo" if i in SOLO else ""}">' + link(n, img(n, sizes, portrait=True), "ph") + '</li>')
         out.append('        </ul>')

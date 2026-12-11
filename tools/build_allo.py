@@ -12,6 +12,7 @@ SRC = ROOT / "tools" / "forras" / "img"
 OUT = ROOT / "assets" / "img"
 
 MAP = {  # galéria-név: Desktop-fájl
+    "telihold-terasz": "telihold terasz.jpeg",
     "telihold-nappali": "telihold nappali.jpeg",
     "telihold-nappali2": "telihold nappali 2.jpeg",
     "telihold-konyha": "telihold konyha.jpeg",

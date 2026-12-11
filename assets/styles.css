@@ -227,6 +227,7 @@ a.ph:focus-visible { outline-offset: 4px; }
 .gal-group h3, .gal-group h2 { font-size: var(--fs-24); letter-spacing: -0.014em; line-height: 1.08; margin-bottom: var(--s3); }
 .gal-count { font-family: var(--sans); font-size: var(--fs-14); font-weight: 400; color: var(--muted); letter-spacing: 0; margin-left: 6px; vertical-align: middle; }
 .gal { list-style: none; margin: 0; padding: 0; display: grid; grid-auto-flow: dense; gap: 12px; }
+.gal--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .gal--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .gal--5 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .gal--6 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -615,7 +616,7 @@ figure.review { margin: 0; }
 }
 
 @media (max-width: 600px) {
-  .gal, .gal--5, .gal--6, .gal--7 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .gal, .gal--3, .gal--5, .gal--6, .gal--7 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
   .gal--7 li:nth-child(n+6) { grid-column: auto; }
   .gal--7 li:nth-child(n+6) .ph { aspect-ratio: 3 / 2; }
   .gal .g-big, .gal-group--flip .gal .g-big { grid-column: 1 / -1; grid-row: auto; }
