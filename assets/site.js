@@ -67,7 +67,8 @@
     bs[2].style.cssText = 'left:' + Math.min(window.innerWidth - w - 8, r.right + g) + 'px;right:auto;top:' + r.top + 'px';
   }
   window.addEventListener('resize', placeLb);
-  function showLb(i) {
+  var lbReduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  function showLb(i, dir) {
     cur = (i + items.length) % items.length;
     var a = items[cur], im = a.querySelector('img');
     var big = lb.querySelector('.lb__img');
@@ -80,6 +81,7 @@
     big.alt = im.alt;
     lb.querySelector('.lb__text').textContent = im.alt;
     lb.querySelector('.lb__num').textContent = (cur + 1) + ' / ' + items.length;
+    if (dir && !lbReduce.matches && big.animate) big.animate([{ opacity: 0, transform: 'translateX(' + dir * 36 + 'px)' }, { opacity: 1, transform: 'none' }], { duration: 220, easing: 'ease-out' });
     if (big.complete && big.naturalWidth) placeLb(); else big.onload = placeLb;
     [cur - 1, cur + 1].forEach(function (j) { new Image().src = lbSrc(items[(j + items.length) % items.length]); });
   }
@@ -94,25 +96,40 @@
         lb.showModal();
       });
     });
-    lb.querySelector('.lb__prev').addEventListener('click', function () { showLb(cur - 1); });
-    lb.querySelector('.lb__next').addEventListener('click', function () { showLb(cur + 1); });
+    lb.querySelector('.lb__prev').addEventListener('click', function () { showLb(cur - 1, -1); });
+    lb.querySelector('.lb__next').addEventListener('click', function () { showLb(cur + 1, 1); });
     lb.querySelector('.lb__close').addEventListener('click', function () { lb.close(); });
     lb.addEventListener('click', function (e) { if (e.target === lb) lb.close(); });
     // ujjal lapozás: vízszintes húzás a nagyítóban (függőleges görgetést nem zavar)
-    var tx = null, ty = 0;
+    var tx = null, ty = 0, tt = 0, drag = false;
+    function lbReset() {
+      var im = lb.querySelector('.lb__img');
+      if (im) { im.style.transition = 'transform .2s ease, opacity .2s ease'; im.style.transform = ''; im.style.opacity = ''; }
+    }
     lb.addEventListener('touchstart', function (e) {
       if (e.touches.length !== 1) { tx = null; return; }
-      tx = e.touches[0].clientX; ty = e.touches[0].clientY;
+      tx = e.touches[0].clientX; ty = e.touches[0].clientY; tt = Date.now(); drag = false;
+    }, { passive: true });
+    // a kép követi az ujjat, elengedéskor vagy lapoz, vagy visszaugrik
+    lb.addEventListener('touchmove', function (e) {
+      if (tx === null) return;
+      var t = e.touches[0], dx = t.clientX - tx, dy = t.clientY - ty;
+      if (!drag && Math.abs(dx) > 10 && Math.abs(dx) > Math.abs(dy) * 1.3) drag = true;
+      var im = lb.querySelector('.lb__img');
+      if (drag && im) { im.style.transition = 'none'; im.style.transform = 'translateX(' + dx * 0.5 + 'px)'; im.style.opacity = String(1 - Math.min(Math.abs(dx) / 400, 0.4)); }
     }, { passive: true });
     lb.addEventListener('touchend', function (e) {
       if (tx === null) return;
-      var t = e.changedTouches[0], dx = t.clientX - tx, dy = t.clientY - ty;
-      tx = null;
-      if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.3) showLb(cur + (dx < 0 ? 1 : -1));
+      var t = e.changedTouches[0], dx = t.clientX - tx, dy = t.clientY - ty, dt = Date.now() - tt;
+      tx = null; drag = false; lbReset();
+      var horiz = Math.abs(dx) > Math.abs(dy) * 1.3;
+      // lassú húzás: 50 px; gyors legyintés: már 25 px is elég
+      if (horiz && (Math.abs(dx) > 50 || (Math.abs(dx) > 25 && dt < 300))) showLb(cur + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1);
     }, { passive: true });
+    lb.addEventListener('touchcancel', function () { tx = null; drag = false; lbReset(); }, { passive: true });
     lb.addEventListener('keydown', function (e) {
-      if (e.key === 'ArrowLeft') { e.preventDefault(); showLb(cur - 1); }
-      if (e.key === 'ArrowRight') { e.preventDefault(); showLb(cur + 1); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); showLb(cur - 1, -1); }
+      if (e.key === 'ArrowRight') { e.preventDefault(); showLb(cur + 1, 1); }
     });
   }
 

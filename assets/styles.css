@@ -261,6 +261,12 @@ a.ph:focus-visible { outline-offset: 4px; }
 .lb__btn:hover { background: #1F5A52; border-color: #1F5A52; }
 .lb__btn:focus-visible { outline: 2px solid #F5F3EE; outline-offset: 3px; }
 .lb__btn svg { width: 22px; height: 22px; }
+.lb { touch-action: pan-y pinch-zoom; }
+/* alacsony nézet (telefon fekvő): kisebb tartalék, hogy a kép nagy maradjon */
+@media (min-width: 601px) and (max-height: 520px) {
+  .lb__fig { padding: 16px 92px 12px; gap: 8px; }
+  .lb__img { max-height: calc(100dvh - 76px); }
+}
 .lb__close { top: 16px; right: 16px; }
 .lb__prev { left: 16px; top: 50%; transform: translateY(-50%); }
 .lb__next { right: 16px; top: 50%; transform: translateY(-50%); }
@@ -623,11 +629,14 @@ figure.review { margin: 0; }
   .gal .g-big .ph { position: static; aspect-ratio: 3 / 2; }
   .gal--6 li:last-child { grid-column: 1 / -1; }
   .apt-media { gap: 10px; }
-  .lb__fig { padding: 64px 12px 96px; }
-  .lb__img { max-width: calc(100vw - 24px); max-height: calc(100dvh - 200px); }
+  /* nagyító telefonon: fix szerkezet (felül sáv: számláló + bezárás, középen a kép, alatta felirat, alul lapozó) — minden képnél ugyanott */
+  .lb__fig { box-sizing: border-box; width: 100vw; height: 100dvh; padding: 72px 12px calc(96px + env(safe-area-inset-bottom)); gap: 10px; align-content: center; }
+  .lb__img { max-width: calc(100vw - 24px); max-height: calc(100dvh - 218px - env(safe-area-inset-bottom)); }
+  .lb__cap { min-height: 40px; }
+  .lb__num { position: fixed; top: 16px; left: 16px; height: 48px; display: flex; align-items: center; margin: 0; font-size: var(--fs-14); color: #C9D3CB; }
   .lb__prev, .lb__next { top: auto; bottom: 24px; transform: none; }
-  .lb__prev { left: calc(50% - 60px); }
-  .lb__next { right: calc(50% - 60px); }
+  .lb__prev { left: calc(50% - 64px); }
+  .lb__next { right: calc(50% - 64px); }
   .form { grid-template-columns: 1fr; }
   .ptable th, .ptable td { padding: 12px 0 12px 10px; font-size: var(--fs-14); }
   .ptable thead th { font-size: var(--fs-14); }
