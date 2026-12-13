@@ -77,6 +77,8 @@ def main():
         "gyik": ("Gyakori kérdések — Holdudvar Vendégház", "FAQ — Holdudvar Guesthouse", False,
                  faq_page(re.sub(r"<(/?)h3>", lambda m: "<" + m.group(1) + "h2>", qs.replace("<details data-kiemelt", "<details")).rstrip())),
     }
+    pages["naptar"] = ("Szabad időpontok — Holdudvar Vendégház", "Availability — Holdudvar Guesthouse", False,
+                       (ROOT / "tools" / "_naptar_body.html").read_text(encoding="utf-8"))
     for slug, (thu, ten, lb, body) in pages.items():
         head, header, footer = shell(index, slug, thu, ten, lb)
         page = (head + '</head>\n<body id="top">\n' + header

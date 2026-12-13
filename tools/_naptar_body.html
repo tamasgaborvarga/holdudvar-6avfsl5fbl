@@ -1,0 +1,25 @@
+  <section class="section avail page-top" id="szabad" aria-labelledby="avail-title">
+    <div class="wrap">
+      <div class="section__head reveal">
+        <h1 id="avail-title"><span lang="hu">Szabad időpontok</span><span lang="en">Availability</span></h1>
+        <p>
+          <span lang="hu"><span class="s">Nézze meg, melyik apartman mikor szabad.</span><span class="s">A naptár tájékoztató jellegű, a foglalást ajánlatban véglegesítjük.</span></span>
+          <span lang="en"><span class="s">See when each apartment is free.</span><span class="s">The calendar is for information only, we confirm every booking in a written offer.</span></span>
+        </p>
+      </div>
+      <div class="avail__panel reveal" data-avail>
+        <p class="avail__err" data-avail-err hidden><span lang="hu">A naptár most nem érhető el. Kérjük, hívjon vagy kérjen ajánlatot, és megmondjuk a szabad időpontokat.</span><span lang="en">The calendar is unavailable right now. Please call us or request a quote and we will tell you which dates are free.</span></p>
+        <div class="avail__bar">
+          <button type="button" class="avail__step" data-avail-prev aria-label="Előző hónapok" data-en-aria="Previous months"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="m14.5 6-6 6 6 6"/></svg></button>
+          <p class="avail__range" data-avail-range aria-live="polite"></p>
+          <button type="button" class="avail__step" data-avail-next aria-label="Következő hónapok" data-en-aria="Next months"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="m9.5 6 6 6-6 6"/></svg></button>
+        </div>
+        <div class="avail__months" data-avail-months></div>
+        <p class="avail__note"><span lang="hu">A jelölés az éjszakákra vonatkozik: a távozás napja szabad éjszaka.</span><span lang="en">Each day stands for the night that begins on it: the day of departure is a free night.</span></p>
+        <p class="avail__cta"><a class="btn btn--primary" href="index.html#kalkulator"><span lang="hu">Ajánlatkérés</span><span lang="en">Request a quote</span></a></p>
+      </div>
+      <script type="application/json" id="avail-config">{"url":"https://kjakdcqnntsmfjexxjmv.supabase.co","key":"sb_publishable_0axSE8uZjF9ZYWioi_o_uA_3SjiZWT8","tenant":"764e2e8e-ca89-532d-a211-e6f586dc092c"}</script>
+      <script src="assets/availability.js?v=de33" defer></script>
+    </div>
+  </section>
+

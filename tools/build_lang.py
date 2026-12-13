@@ -81,6 +81,15 @@ PAGES = {
                  "de": "Fotos der drei Apartments des Holdudvar Gästehauses (Telihold, Félhold, Holdfény), des gepflegten Gartens und der überdachten Terrasse in Tiszafüred."},
         "sitemap": True,
     },
+    "naptar": {
+        "title": {"hu": "Szabad időpontok – Holdudvar Vendégház, Tiszafüred",
+                  "en": "Availability – Holdudvar Guesthouse, Tiszafüred",
+                  "de": "Freie Termine – Holdudvar Gästehaus, Tiszafüred"},
+        "desc": {"hu": "A Holdudvar Vendégház három apartmanjának szabad és foglalt napjai egy naptárban, Tiszafüreden.",
+                 "en": "Free and booked days of the three Holdudvar Guesthouse apartments in one calendar, Tiszafüred.",
+                 "de": "Freie und belegte Tage der drei Apartments des Holdudvar Gästehauses in einem Kalender, Tiszafüred."},
+        "sitemap": True,
+    },
     "gyik": {
         "title": {"hu": "Gyakori kérdések – Holdudvar Vendégház, Tiszafüred",
                   "en": "FAQ – Holdudvar Guesthouse, Tiszafüred",

@@ -43,6 +43,27 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://holdudvarvendeghaz.hu/galeria.html"/>
   </url>
   <url>
+    <loc>https://holdudvarvendeghaz.hu/naptar.html</loc>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://holdudvarvendeghaz.hu/naptar.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://holdudvarvendeghaz.hu/en/naptar.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://holdudvarvendeghaz.hu/de/naptar.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://holdudvarvendeghaz.hu/naptar.html"/>
+  </url>
+  <url>
+    <loc>https://holdudvarvendeghaz.hu/en/naptar.html</loc>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://holdudvarvendeghaz.hu/naptar.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://holdudvarvendeghaz.hu/en/naptar.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://holdudvarvendeghaz.hu/de/naptar.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://holdudvarvendeghaz.hu/naptar.html"/>
+  </url>
+  <url>
+    <loc>https://holdudvarvendeghaz.hu/de/naptar.html</loc>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://holdudvarvendeghaz.hu/naptar.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://holdudvarvendeghaz.hu/en/naptar.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://holdudvarvendeghaz.hu/de/naptar.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://holdudvarvendeghaz.hu/naptar.html"/>
+  </url>
+  <url>
     <loc>https://holdudvarvendeghaz.hu/gyik.html</loc>
     <xhtml:link rel="alternate" hreflang="hu" href="https://holdudvarvendeghaz.hu/gyik.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://holdudvarvendeghaz.hu/en/gyik.html"/>

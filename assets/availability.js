@@ -17,9 +17,9 @@
   var root = document.documentElement;
   var DAY = 86400000;
   var T = {
-    hu: { key: 'Üres: szabad · Piros: foglalt', booked: 'Foglalt', free: 'Szabad', day: 'Nap', wd: ['H', 'K', 'Sze', 'Cs', 'P', 'Szo', 'V'], loc: 'hu-HU' },
-    en: { key: 'Empty: free · Red: booked', booked: 'Booked', free: 'Free', day: 'Day', wd: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'], loc: 'en-GB' },
-    de: { key: 'Leer: frei · Rot: belegt', booked: 'Belegt', free: 'Frei', day: 'Tag', wd: ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'], loc: 'de-DE' }
+    hu: { booked: 'Foglalt', free: 'Szabad', day: 'Nap', wd: ['H', 'K', 'Sze', 'Cs', 'P', 'Szo', 'V'], loc: 'hu-HU' },
+    en: { booked: 'Booked', free: 'Free', day: 'Day', wd: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'], loc: 'en-GB' },
+    de: { booked: 'Belegt', free: 'Frei', day: 'Tag', wd: ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'], loc: 'de-DE' }
   };
   function lang() { var l = root.getAttribute('data-lang') || root.lang; return l === 'en' || l === 'de' ? l : 'hu'; }
   function dayNum(y, m, d) { return Math.round(Date.UTC(y, m, d) / DAY); }
@@ -32,7 +32,7 @@
   var apts = [], booked = {}, offset = 0;
   var keyEl = document.createElement('p'); keyEl.className = 'avail__key'; monthsEl.before(keyEl);
 
-  function perView() { return window.matchMedia('(max-width: 720px)').matches ? 1 : 2; }
+  function perView() { return 1; }
 
   function monthName(y, m) {
     return new Date(Date.UTC(y, m, 1)).toLocaleDateString(T[lang()].loc, { year: 'numeric', month: 'long', timeZone: 'UTC' });
@@ -48,6 +48,7 @@
     var n = new Date(Date.UTC(y, m + 1, 0)).getUTCDate(), rows = '';
     for (var d = 1; d <= n; d++) {
       var dn = dayNum(y, m, d), past = dn < today;
+      if (past) continue;   // a múltbeli napokat nem mutatjuk
       var wdi = (new Date(Date.UTC(y, m, d)).getUTCDay() + 6) % 7;   // hétfő = 0
       var cls = (past ? 'is-past' : '') + (wdi >= 4 && wdi <= 5 ? ' is-we' : '');   // péntek, szombat = hétvégi éjszaka
       rows += '<tr class="' + cls.trim() + '"><th scope="row">' + d + '.<span class="wd">' + L.wd[wdi] + '</span></th>';
@@ -74,7 +75,7 @@
       names.push(monthName(y, m));
     }
     rangeEl.textContent = k === 1 ? names[0] : names[0] + ' – ' + names[names.length - 1];
-    keyEl.textContent = T[lang()].key;
+    keyEl.innerHTML = '<span class="avail__sw avail__sw--free"></span>' + T[lang()].free.toLowerCase() + '<span class="avail__sw avail__sw--booked"></span>' + T[lang()].booked.toLowerCase();
     prevB.disabled = offset <= 0; nextB.disabled = offset >= maxOff;
   }
 
@@ -105,7 +106,7 @@
         if (navItem) navItem.hidden = false;
         render();
       })
-      .catch(function () { clearTimeout(to); section.hidden = true; });
+      .catch(function () { clearTimeout(to); var e = section.querySelector('[data-avail-err]'); if (e) e.hidden = false; monthsEl.hidden = true; panel.querySelector('.avail__bar').hidden = true; });
   }
   load();
 })();
