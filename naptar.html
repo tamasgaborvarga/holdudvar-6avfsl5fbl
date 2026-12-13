@@ -33,7 +33,7 @@
   })();
 </script>
 <link rel="stylesheet" href="assets/fonts.css">
-<link rel="stylesheet" href="assets/styles.css?v=de43">
+<link rel="stylesheet" href="assets/styles.css?v=de44">
 </head>
 <body id="top">
 <a class="skip" href="./#main">Ugrás a tartalomra</a>
@@ -75,6 +75,7 @@
           
         </p>
       </div>
+      <div class="avail__layout">
       <div class="avail__panel reveal" data-avail>
         <p class="avail__err" data-avail-err hidden>A naptár most nem érhető el. Kérjük, hívjon vagy kérjen ajánlatot, és megmondjuk a szabad időpontokat.</p>
         <div class="avail__bar">
@@ -83,11 +84,16 @@
           <button type="button" class="avail__step" data-avail-next aria-label="Következő hónapok"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="m9.5 6 6 6-6 6"/></svg></button>
         </div>
         <div class="avail__months" data-avail-months></div>
+      </div>
+      <aside class="avail__aside reveal" aria-labelledby="avail-aside-title">
+        <h2 id="avail-aside-title">Tetszik egy időpont?</h2>
+        <p>Kérjen ajánlatot, és visszajelzünk. Az ajánlatkérés nem végleges foglalás.</p>
+        <p class="avail__cta"><a class="btn btn--primary" href="./#kalkulator">Ajánlatkérés</a><a class="btn btn--secondary" href="tel:+36202589544">Hívás</a></p>
         <p class="avail__note">A jelölés az éjszakákra vonatkozik: a távozás napja szabad éjszaka.</p>
-        <p class="avail__cta"><a class="btn btn--primary" href="./#kalkulator">Ajánlatkérés</a></p>
+      </aside>
       </div>
       <script type="application/json" id="avail-config">{"url":"https://kjakdcqnntsmfjexxjmv.supabase.co","key":"sb_publishable_0axSE8uZjF9ZYWioi_o_uA_3SjiZWT8","tenant":"764e2e8e-ca89-532d-a211-e6f586dc092c"}</script>
-      <script src="assets/availability.js?v=de43" defer></script>
+      <script src="assets/availability.js?v=de44" defer></script>
     </div>
   </section>
 </main>
@@ -156,6 +162,6 @@
   <a class="btn btn--secondary" href="./#kalkulator">Ajánlatkérés</a>
 </div>
 
-<script src="assets/site.js?v=de43" defer></script>
+<script src="assets/site.js?v=de44" defer></script>
 </body>
 </html>
