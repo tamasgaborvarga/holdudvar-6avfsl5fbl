@@ -127,5 +127,12 @@
         monthsEl.hidden = true; panel.querySelector('.avail__bar').hidden = true;
       });
   }
+  // betöltés alatt vázlat-állapot (a valódi táblázat ezt váltja le)
+  (function skeleton() {
+    var sk = document.createElement('div'); sk.className = 'avail__sk'; sk.setAttribute('aria-hidden', 'true');
+    var h = '<div class="avail__sk-head"></div>';
+    for (var i = 0; i < 7; i++) h += '<div class="avail__sk-row"><i></i><i></i><i></i><i></i></div>';
+    sk.innerHTML = h; monthsEl.appendChild(sk);
+  })();
   load();
 })();

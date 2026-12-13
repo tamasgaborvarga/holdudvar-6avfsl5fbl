@@ -546,7 +546,7 @@
   function clearErrors() {
     if (!form) return;
     ['f-name', 'f-email', 'f-consent'].forEach(function (id) { setErr(id, ''); });
-    var st = document.getElementById('f-status'); if (st) st.textContent = '';
+    var st = document.getElementById('f-status'); if (st) { st.textContent = ''; st.classList.remove('is-ok'); }
   }
   if (form) {
     form.addEventListener('submit', function (ev) {
@@ -563,6 +563,11 @@
       if (bad.length) {
         st.textContent = calcErr ? calcErr + ' ' + m.sum : m.sum;
         document.getElementById(bad[0]).focus();
+        bad.forEach(function (id) {
+          var el = document.getElementById(id), box = el.closest('.field, .check') || el;
+          box.classList.remove('shake'); void box.offsetWidth; box.classList.add('shake');
+          box.addEventListener('animationend', function () { box.classList.remove('shake'); }, { once: true });
+        });
         return;
       }
       // Gépi feldolgozáshoz: a kulcsok nyelvtől függetlenül mindig ugyanazok,
@@ -603,7 +608,7 @@
       var subj = 'Foglalási érdeklődés ' + c.arrive + ' - ' + c.depart + ' | ' + c.list.map(function (x) { return x.name; }).join(', ');
       window.holdudvarLastMail = { subject: subj, body: body };
       (window.holdudvarOpenMail || function (u) { window.location.href = u; })('mailto:' + EMAIL + '?subject=' + encodeURIComponent(subj) + '&body=' + encodeURIComponent(body));
-      st.textContent = m.sent;
+      st.textContent = m.sent; st.classList.add('is-ok');
       // mentőút, ha a gépen nincs levelezőprogram: másolás vagy Gmail
       var fb = document.getElementById('f-fallback'), gm = document.getElementById('f-gmail');
       if (fb && gm) {

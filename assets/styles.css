@@ -1551,3 +1551,30 @@ a, button, summary, select, label { touch-action: manipulation; }
 .avail__grid tbody th { border-bottom: 1px solid #C4D1CA; }
 .avail__grid tr.is-we th { border-bottom-color: #BBC9C2; }
 .avail__grid tbody tr:last-child > * { border-bottom: 0; }
+
+/* ---------- naptár: vázlat-állapot betöltés alatt, utána finom megjelenés ---------- */
+.avail__sk { border: 1px solid var(--line); border-radius: var(--r-panel); overflow: hidden; background: var(--surface, #fff); }
+.avail__sk-head { height: 52px; background: var(--line); opacity: .5; }
+.avail__sk-row { display: grid; grid-template-columns: 1fr 2fr 2fr 2fr; gap: 6px; padding: 6px; border-top: 1px solid var(--line); }
+.avail__sk-row i { display: block; height: 34px; border-radius: 6px; background: var(--line); opacity: .55; }
+.avail__sk-row i:first-child { opacity: .8; }
+.avail__scroll { animation: avail-in .35s ease both; }
+@keyframes avail-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: no-preference) {
+  .avail__sk-head, .avail__sk-row i { animation: sk-pulse 1.4s ease-in-out infinite; }
+  @keyframes sk-pulse { 50% { opacity: .25; } }
+}
+@media (prefers-reduced-motion: reduce) { .avail__scroll { animation: none; } }
+
+/* ---------- űrlap: hibánál rázás, sikernél pipa; gombok finom visszajelzése ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .shake { animation: shake .38s cubic-bezier(.36,.07,.19,.97) both; }
+  @keyframes shake { 20%, 60% { transform: translateX(-5px); } 40%, 80% { transform: translateX(5px); } }
+  .form__status.is-ok::before { animation: ok-pop .35s cubic-bezier(.2,1.4,.4,1) both; }
+  @keyframes ok-pop { from { transform: scale(0) rotate(-20deg); } to { transform: scale(1); } }
+  .btn { transition: background-color .2s ease, border-color .2s ease, color .2s ease, transform .15s ease; }
+  .btn:hover { transform: translateY(-1px); }
+  .btn:active { transform: translateY(1px); }
+}
+.form__status.is-ok { display: flex; gap: 12px; align-items: flex-start; }
+.form__status.is-ok::before { content: ""; flex: none; width: 22px; height: 22px; margin-top: 1px; border-radius: 50%; background: var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6.5 12.5 3.5 3.5 7.5-8'/%3E%3C/svg%3E") center / 14px no-repeat; }
