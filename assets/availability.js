@@ -37,6 +37,15 @@
     return new Date(Date.UTC(y, m, 1)).toLocaleDateString(T[lang()].loc, { year: 'numeric', month: 'long', timeZone: 'UTC' });
   }
 
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  // magyarul: 06.01 (hónap.nap); angolul/németül rövid hónapnév, hogy ne lehessen összetéveszteni (1 Jun / 1. Jun)
+  function dayLabel(m, d, y) {
+    var l = lang();
+    if (l === 'hu') return pad(m + 1) + '.' + pad(d);
+    var mon = new Date(Date.UTC(y, m, 1)).toLocaleDateString(T[l].loc, { month: 'short', timeZone: 'UTC' }).replace('.', '');
+    return l === 'de' ? d + '. ' + mon : d + ' ' + mon;
+  }
+
   function build() {
     var L = T[lang()], html = '';
     html += '<thead><tr><th scope="col"><span class="sr-only">&nbsp;</span></th>' +
@@ -48,7 +57,7 @@
         var dn = dayNum(y, m, d);
         if (dn < today) continue;   // a múltbeli napokat nem mutatjuk
         var wdi = (new Date(Date.UTC(y, m, d)).getUTCDay() + 6) % 7;   // hétfő = 0
-        html += '<tr class="' + (wdi >= 4 && wdi <= 5 ? 'is-we' : '') + (dn === today ? ' is-today' : '') + '"><th scope="row">' + d + '.<span class="wd">' + L.wd[wdi] + '</span></th>';
+        html += '<tr class="' + (wdi >= 4 && wdi <= 5 ? 'is-we' : '') + (dn === today ? ' is-today' : '') + '"><th scope="row">' + dayLabel(m, d, y) + '<span class="wd">' + L.wd[wdi] + '</span></th>';
         apts.forEach(function (name) {
           var b = !!(booked[name] && booked[name][dn]);
           html += '<td class="' + (b ? 'is-booked' : 'is-free') + '"><span class="sr-only">' + (b ? L.booked : L.free) + '</span></td>';
