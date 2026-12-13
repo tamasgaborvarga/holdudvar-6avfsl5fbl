@@ -1523,3 +1523,22 @@ a, button, summary, select, label { touch-action: manipulation; }
 .avail__grid thead th:first-child { width: 96px; }
 .avail__grid tbody th { padding: 0 10px; }
 @media (min-width: 721px) { .avail__grid thead th:first-child { width: 132px; } .avail__grid tbody th { padding: 0 20px; } }
+
+/* v3: összefüggő foglalássávok, halvány zöld szabad napok, kevés vonal */
+.avail__month { background: var(--bg); }
+.avail__grid td { border-left: 3px solid var(--bg); border-bottom: 1px solid var(--bg); background: #E8EEEA; position: relative; }
+.avail__grid td:first-of-type { border-left: 3px solid var(--bg); }
+.avail__grid td.is-booked { background: #E8EEEA; }
+.avail__grid td.is-booked::after { content: ""; position: absolute; left: 7px; right: 7px; top: 0; bottom: -1px; background: #D88E7C; }
+.avail__grid td.run-start::after { top: 5px; border-radius: 9px 9px 0 0; }
+.avail__grid td.run-end::after { bottom: 5px; border-radius: 0 0 9px 9px; }
+.avail__grid td.run-one::after { top: 5px; bottom: 5px; border-radius: 9px; }
+.avail__grid tr.is-we { background: transparent; }
+.avail__grid tr.is-we th { background: rgba(226, 235, 232, .85); }
+.avail__grid tbody th { border-bottom: 1px solid var(--bg); }
+.avail__sw--free { background: #E8EEEA; border: 0; }
+.avail__sw--booked { background: #D88E7C; border: 0; border-radius: 4px; }
+.avail__grid td.is-free { border-bottom-color: #DCE5E0; }
+.avail__grid td.run-start, .avail__grid td.run-mid { border-bottom-color: transparent; }
+.avail__grid td.run-end, .avail__grid td.run-one { border-bottom-color: #DCE5E0; }
+.avail__grid tbody th { border-bottom-color: #DCE5E0; }

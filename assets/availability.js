@@ -59,8 +59,9 @@
         var wdi = (new Date(Date.UTC(y, m, d)).getUTCDay() + 6) % 7;   // hétfő = 0
         html += '<tr class="' + (wdi >= 4 && wdi <= 5 ? 'is-we' : '') + (dn === today ? ' is-today' : '') + '"><th scope="row">' + dayLabel(m, d, y) + '<span class="wd">' + L.wd[wdi] + '</span></th>';
         apts.forEach(function (name) {
-          var b = !!(booked[name] && booked[name][dn]);
-          html += '<td class="' + (b ? 'is-booked' : 'is-free') + '"><span class="sr-only">' + (b ? L.booked : L.free) + '</span></td>';
+          var bk = booked[name] || {}, b = !!bk[dn];
+          var pb = b && d > 1 && dn - 1 >= today && !!bk[dn - 1], nb = b && d < nd && !!bk[dn + 1];   // egy foglalás = egy összefüggő sáv
+          html += '<td class="' + (b ? 'is-booked ' + (pb && nb ? 'run-mid' : pb ? 'run-end' : nb ? 'run-start' : 'run-one') : 'is-free') + '"><span class="sr-only">' + (b ? L.booked : L.free) + '</span></td>';
         });
         html += '</tr>';
       }
