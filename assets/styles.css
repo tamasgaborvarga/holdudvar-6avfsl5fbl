@@ -1541,3 +1541,13 @@ a, button, summary, select, label { touch-action: manipulation; }
 .avail__grid td.run-start, .avail__grid td.run-mid { border-bottom-color: transparent; }
 .avail__grid td.run-end, .avail__grid td.run-one { border-bottom-color: #DCE5E0; }
 .avail__grid tbody th { border-bottom-color: #DCE5E0; }
+
+/* napok elkülönítése: jól látható vízszintes elválasztók, a foglalássávban is vékony osztás */
+.avail__grid td.is-free, .avail__grid td.run-end, .avail__grid td.run-one { border-bottom: 1px solid #C4D1CA; }
+.avail__grid td.run-start, .avail__grid td.run-mid { border-bottom: 2px solid #E8EEEA; }
+.avail__grid td.is-booked::after { bottom: 0; }
+.avail__grid td.run-end::after, .avail__grid td.run-one::after { bottom: 5px; }
+.avail__grid td.run-start::after { bottom: 0; }
+.avail__grid tbody th { border-bottom: 1px solid #C4D1CA; }
+.avail__grid tr.is-we th { border-bottom-color: #BBC9C2; }
+.avail__grid tbody tr:last-child > * { border-bottom: 0; }
