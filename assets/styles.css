@@ -1546,3 +1546,15 @@ a, button, summary, select, label { touch-action: manipulation; }
 .avail__sw--booked { background: #e8b3aa; margin-left: 10px; }
 
 .avail__grid td { background-clip: padding-box !important; }
+
+/* sima négyzetrács: vékony vonalak, nincs rés és lekerekítés */
+.avail__grid { border-collapse: collapse; border-spacing: 0; }
+.avail__grid thead th { border-bottom: 1px solid var(--ink-2); padding: 0 0 8px; }
+.avail__grid tbody th { border-bottom: 1px solid var(--line-2); padding: 0 8px 0 0; }
+.avail__grid td { border: 1px solid var(--line-2) !important; border-radius: 0 !important; background-clip: border-box !important; height: 26px; padding: 0; }
+.avail__grid td.is-free { background: transparent; }
+.avail__grid td.is-booked { background: #e8b3aa; }
+.avail__grid tr.is-we th { color: var(--ink); }
+.avail__sw { border-radius: 0; }
+.avail__sw--free { background: transparent; box-shadow: inset 0 0 0 1px var(--line-2); }
+.avail__grid td.is-booked { border-color: #d9958a !important; }
