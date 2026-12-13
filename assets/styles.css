@@ -1468,93 +1468,54 @@ a, button, summary, select, label { touch-action: manipulation; }
 }
 @media (prefers-reduced-motion: reduce) { .reviews__list { transition: none; } }
 
-/* ---------- szabad időpontok (nyilvános naptár): oszlopok = apartmanok, sorok = napok ---------- */
-#nav-list li[hidden] { display: none !important; }
-.avail__panel { background: var(--surface); border-radius: var(--r-panel); padding: var(--s5) clamp(20px, 3vw, 48px); display: grid; gap: var(--s3); }
-.avail__bar { display: flex; align-items: center; justify-content: space-between; gap: var(--s2); }
-.avail__range { font-family: var(--display); font-weight: 600; font-size: var(--fs-18); color: var(--ink); text-align: center; flex: 1; margin: 0; }
-.avail__step { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; background: transparent; border: 1px solid var(--line-2); border-radius: var(--r-btn); cursor: pointer; transition: border-color .2s ease, opacity .2s ease; }
-.avail__step:hover:not(:disabled) { border-color: var(--accent); }
+/* ---------- szabad időpontok (naptar.html) ----------
+   Egy hónap egyszerre; oszlopok = apartmanok, sorok = napok. Az oldal saját elemeihez igazítva:
+   lekerekített keret (--r-panel), zöldes fejléc (--surface), vékony vonalak, halk hétvégi sáv. */
+.avail__panel { width: min(100%, 920px); display: grid; gap: var(--s3); }
+.avail__bar { display: flex; align-items: center; gap: var(--s1); }
+.avail__range { order: -1; flex: 1; margin: 0; text-align: left; font-family: var(--display); font-weight: 600; font-size: var(--fs-24); letter-spacing: -0.014em; color: var(--ink); }
+.avail__step { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0; color: var(--ink); background: transparent; border: 1px solid var(--field); border-radius: var(--r-btn); cursor: pointer; transition: border-color .2s var(--ease), background-color .2s var(--ease), opacity .2s var(--ease); }
+.avail__step:hover:not(:disabled) { border-color: var(--accent); background: var(--surface); }
+.avail__step:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .avail__step:disabled { opacity: .35; cursor: default; }
-.avail__months { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s4) var(--gap); }
-.avail__month h3 { font-family: var(--display); font-weight: 600; font-size: var(--fs-16); color: var(--ink); margin: 0 0 12px; }
-.avail__grid { width: 100%; border-collapse: separate; border-spacing: 0 3px; table-layout: fixed; }
-.avail__grid th { font-size: var(--fs-13); font-weight: 600; color: var(--ink-2); padding: 4px 6px 8px; text-align: center; }
-.avail__grid thead th:first-child { text-align: left; width: 76px; }
-.avail__grid tbody th { font-weight: 500; font-size: var(--fs-14); color: var(--ink); text-align: left; padding: 0 6px; white-space: nowrap; font-variant-numeric: tabular-nums; }
-.avail__grid tbody th .wd { color: var(--muted); margin-left: 4px; }
-.avail__grid td { height: 36px; padding: 0 6px; text-align: center; font-size: var(--fs-13); border-radius: var(--r-sm); }
-.avail__grid td.is-free { background: var(--bg); color: var(--accent); border: 1px solid var(--line-2); font-weight: 500; }
-.avail__grid td.is-booked { color: var(--muted); border: 1px solid transparent; background: repeating-linear-gradient(135deg, var(--line) 0 3px, transparent 3px 7px); }
-.avail__grid tr.is-past th, .avail__grid tr.is-past td { opacity: .4; }
-.avail__grid tr.is-past td { background: none; border-color: transparent; }
-.avail__grid tr.is-we th { color: var(--accent); }
-.avail__note { font-size: var(--fs-14); color: var(--muted); margin: 0; max-width: 62ch; }
+.avail__key { display: flex; align-items: center; gap: 8px; margin: 0; font-size: var(--fs-14); color: var(--ink-2); }
+.avail__sw { width: 16px; height: 16px; border-radius: 4px; display: inline-block; }
+.avail__sw--free { background: var(--bg); border: 1px solid var(--line-2); }
+.avail__sw--booked { background: #E4B1A6; border: 1px solid #D49A8E; margin-left: 16px; }
+.avail__months { display: block; }
+.avail__month { border: 1px solid var(--line-2); border-radius: var(--r-panel); overflow: hidden; background: rgba(255, 255, 255, .35); }
+.avail__month h3 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.avail__grid { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.avail__grid thead th { padding: 14px 8px; background: var(--surface); font-family: var(--display); font-weight: 600; font-size: var(--fs-14); letter-spacing: -0.005em; color: var(--ink); text-align: center; border-bottom: 1px solid var(--line-2); border-left: 1px solid var(--line-2); }
+.avail__grid thead th:first-child { width: 76px; border-left: 0; color: transparent; }
+.avail__grid tbody th { padding: 0 12px; text-align: left; font-family: var(--display); font-weight: 600; font-size: var(--fs-14); color: var(--ink); white-space: nowrap; font-variant-numeric: tabular-nums; border-bottom: 1px solid var(--line); background: rgba(226, 235, 232, .4); }
+.avail__grid tbody th .wd { margin-left: 6px; font-family: var(--sans); font-weight: 400; color: var(--muted); }
+.avail__grid td { height: 38px; padding: 0; border-bottom: 1px solid var(--line); border-left: 1px solid var(--line-2); background: transparent; }
+.avail__grid tr.is-we { background: rgba(31, 90, 82, .045); }
+.avail__grid tr.is-we th { background: rgba(226, 235, 232, .75); }
+.avail__grid td.is-booked { background: #E4B1A6; border-bottom-color: #D49A8E; }
+.avail__grid tbody tr:last-child > * { border-bottom: 0; }
+.avail__note { margin: 0; font-size: var(--fs-14); color: var(--muted); }
 .avail__cta { margin: 0; }
+.avail__err { margin: 0; padding: var(--s3); background: var(--surface); border-radius: var(--r-gallery); color: var(--ink-2); }
+@media (min-width: 721px) {
+  .avail__grid thead th { padding: 18px 12px; font-size: var(--fs-16); }
+  .avail__grid thead th:first-child { width: 112px; }
+  .avail__grid tbody th { padding: 0 20px; font-size: var(--fs-16); }
+  .avail__grid td { height: 42px; }
+  .avail__note { font-size: var(--fs-16); }
+}
 @media (max-width: 720px) {
-  .avail__months { grid-template-columns: minmax(0, 1fr); }
-  .avail__month h3 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); } /* mobilon a hónapot a sáv már kiírja */
-  .avail__grid td { height: 38px; }
-  .avail__grid thead th:first-child { width: 68px; }
-  .avail__grid th { padding-left: 2px; padding-right: 2px; }
+  .avail__range { font-size: var(--fs-18); }
+  .avail__step { width: 40px; height: 40px; }
 }
 
-/* kompakt nézet: szabad = üres cella, foglalt = pirosas kitöltés */
-.avail__key { font-size: var(--fs-14); color: var(--ink-2); margin: 0; text-align: center; }
-.avail__grid { border-spacing: 0 2px; }
-.avail__grid td { height: 26px; padding: 0 3px; }
-.avail__grid td.is-free { background: var(--bg); color: inherit; border: 1px solid var(--line-2); }
-.avail__grid td.is-booked { background: #e3a59b; border: 1px solid #d48b7f; }
-.avail__grid tbody th { font-size: var(--fs-13); }
-@media (max-width: 720px) { .avail__grid td { height: 24px; } .avail__grid thead th:first-child { width: 64px; } }
-
-/* letisztult naptár: keret nélküli panel, halk cellák, kevés vonal */
-.avail__panel { background: none; padding: 0; border-top: 1px solid var(--line-2); padding-top: var(--s4); gap: var(--s2); }
-.avail__step { width: 40px; height: 40px; border-color: transparent; background: var(--surface); }
-.avail__range { font-size: var(--fs-16); font-weight: 600; }
-.avail__key { text-align: left; font-size: var(--fs-13); color: var(--muted); display: flex; align-items: center; gap: 6px; }
-.avail__key::before { content: ""; width: 14px; height: 14px; border-radius: 4px; background: #e8b3aa; }
-.avail__month h3 { font-size: var(--fs-14); font-weight: 600; color: var(--ink-2); margin-bottom: 8px; }
-.avail__grid { border-spacing: 0 3px; }
-.avail__grid thead th { font-size: var(--fs-13); font-weight: 600; color: var(--ink-2); padding-bottom: 6px; }
-.avail__grid thead th:first-child { color: transparent; }
-.avail__grid tbody th { font-size: var(--fs-13); color: var(--ink-2); font-weight: 600; }
-.avail__grid tbody th .wd { font-weight: 400; color: var(--muted); }
-.avail__grid tr.is-we th { color: var(--ink); }
-.avail__grid td { height: 22px; border-radius: 6px; padding: 0 2px; }
-.avail__grid td.is-free { background: var(--surface); border: 0; }
-.avail__grid td.is-booked { background: #e8b3aa; border: 0; }
-.avail__grid td:first-of-type { }
-@media (max-width: 720px) { .avail__grid td { height: 22px; } }
-.avail__panel { border-radius: 0; }
-.avail__grid td { border: 3px solid transparent !important; background-clip: padding-box; height: 24px; }
-.avail__grid { border-spacing: 0 1px; }
-
-/* külön oldal: egyszerre egy hónap, középre rendezve */
-.avail__months { grid-template-columns: minmax(0, 1fr); max-width: 640px; margin-inline: auto; width: 100%; }
-.avail__bar { max-width: 640px; margin-inline: auto; width: 100%; }
-.avail__key { max-width: 640px; margin-inline: auto; width: 100%; }
-.avail__month h3 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
-.avail__err { margin: 0; padding: var(--s3); background: var(--surface); border-radius: var(--r-sm); color: var(--ink-2); }
-.avail__note, .avail__cta { max-width: 640px; margin-inline: auto; width: 100%; }
-
-/* jelmagyarázat: kis négyzet + szó */
-.avail__key { display: flex; align-items: center; gap: 8px; justify-content: flex-start; }
-.avail__key::before { content: none; }
-.avail__sw { width: 14px; height: 14px; border-radius: 4px; display: inline-block; }
-.avail__sw--free { background: var(--surface); box-shadow: inset 0 0 0 1px var(--line-2); }
-.avail__sw--booked { background: #e8b3aa; margin-left: 10px; }
-
-.avail__grid td { background-clip: padding-box !important; }
-
-/* sima négyzetrács: vékony vonalak, nincs rés és lekerekítés */
-.avail__grid { border-collapse: collapse; border-spacing: 0; }
-.avail__grid thead th { border-bottom: 1px solid var(--ink-2); padding: 0 0 8px; }
-.avail__grid tbody th { border-bottom: 1px solid var(--line-2); padding: 0 8px 0 0; }
-.avail__grid td { border: 1px solid var(--line-2) !important; border-radius: 0 !important; background-clip: border-box !important; height: 26px; padding: 0; }
-.avail__grid td.is-free { background: transparent; }
-.avail__grid td.is-booked { background: #e8b3aa; }
-.avail__grid tr.is-we th { color: var(--ink); }
-.avail__sw { border-radius: 0; }
-.avail__sw--free { background: transparent; box-shadow: inset 0 0 0 1px var(--line-2); }
-.avail__grid td.is-booked { border-color: #d9958a !important; }
+/* görgethető naptárablak: fix magasság, ragadós fejléc, hónap-elválasztó sorok */
+.avail__scroll { max-height: min(68vh, 640px); overflow-y: auto; overscroll-behavior: auto; scrollbar-width: thin; scrollbar-color: var(--line-2) transparent; }
+.avail__scroll:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.avail__grid { border-collapse: separate; border-spacing: 0; }
+.avail__grid thead th { position: sticky; top: 0; z-index: 2; }
+.avail__grid tbody tr:last-child > * { border-bottom: 0; }
+.avail__grid tbody .avail__mrow th { padding: 12px 16px; background: #E8ECE6; font-size: var(--fs-14); font-weight: 600; letter-spacing: -0.005em; color: var(--ink); border-bottom: 1px solid var(--line-2); }
+.avail__grid tr.is-today th { box-shadow: inset 3px 0 0 var(--accent); }
+@media (min-width: 721px) { .avail__grid tbody .avail__mrow th { padding: 14px 20px; font-size: var(--fs-16); } }
