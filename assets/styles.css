@@ -1500,3 +1500,15 @@ a, button, summary, select, label { touch-action: manipulation; }
   .avail__month h3 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); } /* mobilon a hónapot a sáv már kiírja */
   .avail__grid td { height: 44px; }
 }
+
+/* összevont nézet: minden nap három sáv (Telihold · Félhold · Holdfény) */
+#nav-list li[hidden] { display: none !important; }
+.avail__grid td.is-all { background: var(--bg); border: 1px solid var(--line-2); height: 48px; vertical-align: top; padding-top: 6px; }
+.avail__grid td.is-all.is-full { text-decoration: line-through; text-decoration-color: var(--field); color: var(--muted); }
+.avail__bars { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; margin: 5px 5px 0; }
+.avail__seg { height: 7px; border-radius: 2px; background: var(--accent); }
+.avail__seg.is-b { background: repeating-linear-gradient(135deg, var(--field) 0 2px, transparent 2px 4px); outline: 1px solid var(--line-2); outline-offset: -1px; }
+.avail__order { font-size: var(--fs-14); color: var(--ink-2); margin: 0; }
+@media (max-width: 720px) { .avail__grid td.is-all { height: 52px; } .avail__seg { height: 8px; } .avail__bars { margin: 5px 3px 0; gap: 2px; } }
+.avail--all .avail__key--free { background: var(--accent); border-color: var(--accent); height: 8px; }
+.avail--all .avail__key--booked { height: 8px; }

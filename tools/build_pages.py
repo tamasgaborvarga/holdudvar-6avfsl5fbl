@@ -24,6 +24,7 @@ def shell(index, page, title_hu, title_en, keep_lightbox):
     head = re.sub(r'<meta name="title-en" content="[^"]*">', f'<meta name="title-en" content="{title_en}">', head)
     header = index[index.index('<a class="skip"'):index.index("<main")]
     header = header.replace('href="#top" aria-label', 'href="index.html" aria-label')
+    header = header.replace('id="nav-szabad" hidden', 'id="nav-szabad"')  # aloldalon a menüpont mindig látszik (az indexre visz)
     header = re.sub(r'href="#([a-z-]+)"', r'href="index.html#\1"', header)
     # a menüben az aktuális oldal jelölése
     header = header.replace(f'<li><a href="{page}.html">', f'<li><a href="{page}.html" aria-current="page">', 1)

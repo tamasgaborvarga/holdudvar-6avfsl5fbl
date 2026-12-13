@@ -18,7 +18,8 @@ HEAD = INDEX[:head_end]
 HEAD = re.sub(r'<link rel="preload"[^>]*>\n', "", HEAD)
 header = INDEX[INDEX.index('<a class="skip"'):INDEX.index("<main")]
 header = header.replace('href="#top" aria-label', 'href="index.html" aria-label')
-for frag in ("apartmanok", "arak", "a-haz", "galeria", "gyik", "kapcsolat"):
+header = header.replace('id="nav-szabad" hidden', 'id="nav-szabad"')  # aloldalon a menüpont mindig látszik
+for frag in ("apartmanok", "arak", "szabad", "a-haz", "galeria", "gyik", "kapcsolat"):
     header = header.replace(f'href="#{frag}"', f'href="index.html#{frag}"')
 footer = INDEX[INDEX.index('<footer'):]
 footer = footer.replace('<a class="logo" href="#top">', '<a class="logo" href="index.html">')
