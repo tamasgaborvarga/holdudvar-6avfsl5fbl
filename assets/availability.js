@@ -17,9 +17,9 @@
   var root = document.documentElement;
   var DAY = 86400000;
   var T = {
-    hu: { booked: 'Foglalt', free: 'Szabad', day: 'Nap', wd: ['H', 'K', 'Sze', 'Cs', 'P', 'Szo', 'V'], loc: 'hu-HU' },
-    en: { booked: 'Booked', free: 'Free', day: 'Day', wd: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'], loc: 'en-GB' },
-    de: { booked: 'Belegt', free: 'Frei', day: 'Tag', wd: ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'], loc: 'de-DE' }
+    hu: { key: 'Üres: szabad · Piros: foglalt', booked: 'Foglalt', free: 'Szabad', day: 'Nap', wd: ['H', 'K', 'Sze', 'Cs', 'P', 'Szo', 'V'], loc: 'hu-HU' },
+    en: { key: 'Empty: free · Red: booked', booked: 'Booked', free: 'Free', day: 'Day', wd: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'], loc: 'en-GB' },
+    de: { key: 'Leer: frei · Rot: belegt', booked: 'Belegt', free: 'Frei', day: 'Tag', wd: ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'], loc: 'de-DE' }
   };
   function lang() { var l = root.getAttribute('data-lang') || root.lang; return l === 'en' || l === 'de' ? l : 'hu'; }
   function dayNum(y, m, d) { return Math.round(Date.UTC(y, m, d) / DAY); }
@@ -30,6 +30,7 @@
   var LAST = 23;                                         // a függvény 24 hónapot ad vissza
 
   var apts = [], booked = {}, offset = 0;
+  var keyEl = document.createElement('p'); keyEl.className = 'avail__key'; monthsEl.before(keyEl);
 
   function perView() { return window.matchMedia('(max-width: 720px)').matches ? 1 : 2; }
 
@@ -52,7 +53,7 @@
       rows += '<tr class="' + cls.trim() + '"><th scope="row">' + d + '.<span class="wd">' + L.wd[wdi] + '</span></th>';
       apts.forEach(function (name) {
         var b = !!(booked[name] && booked[name][dn]);
-        rows += past ? '<td></td>' : '<td class="' + (b ? 'is-booked' : 'is-free') + '">' + (b ? L.booked : L.free) + '</td>';
+        rows += past ? '<td></td>' : '<td class="' + (b ? 'is-booked' : 'is-free') + '"><span class="sr-only">' + (b ? L.booked : L.free) + '</span></td>';
       });
       rows += '</tr>';
     }
@@ -73,6 +74,7 @@
       names.push(monthName(y, m));
     }
     rangeEl.textContent = k === 1 ? names[0] : names[0] + ' – ' + names[names.length - 1];
+    keyEl.textContent = T[lang()].key;
     prevB.disabled = offset <= 0; nextB.disabled = offset >= maxOff;
   }
 

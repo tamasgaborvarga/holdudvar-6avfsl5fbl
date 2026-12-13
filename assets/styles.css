@@ -1498,3 +1498,12 @@ a, button, summary, select, label { touch-action: manipulation; }
   .avail__grid thead th:first-child { width: 68px; }
   .avail__grid th { padding-left: 2px; padding-right: 2px; }
 }
+
+/* kompakt nézet: szabad = üres cella, foglalt = pirosas kitöltés */
+.avail__key { font-size: var(--fs-14); color: var(--ink-2); margin: 0; text-align: center; }
+.avail__grid { border-spacing: 0 2px; }
+.avail__grid td { height: 26px; padding: 0 3px; }
+.avail__grid td.is-free { background: var(--bg); color: inherit; border: 1px solid var(--line-2); }
+.avail__grid td.is-booked { background: #e3a59b; border: 1px solid #d48b7f; }
+.avail__grid tbody th { font-size: var(--fs-13); }
+@media (max-width: 720px) { .avail__grid td { height: 24px; } .avail__grid thead th:first-child { width: 64px; } }
