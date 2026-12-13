@@ -1517,5 +1517,5 @@ a, button, summary, select, label { touch-action: manipulation; }
 .avail__grid thead th { position: sticky; top: 0; z-index: 2; }
 .avail__grid tbody tr:last-child > * { border-bottom: 0; }
 .avail__grid tbody .avail__mrow th { padding: 12px 16px; background: #E8ECE6; font-size: var(--fs-14); font-weight: 600; letter-spacing: -0.005em; color: var(--ink); border-bottom: 1px solid var(--line-2); }
-.avail__grid tr.is-today th { box-shadow: inset 3px 0 0 var(--accent); }
+.avail__grid tr.is-today th { background: rgba(31, 90, 82, .16); color: var(--accent-strong); }
 @media (min-width: 721px) { .avail__grid tbody .avail__mrow th { padding: 14px 20px; font-size: var(--fs-16); } }
