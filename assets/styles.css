@@ -1471,7 +1471,7 @@ a, button, summary, select, label { touch-action: manipulation; }
 /* ---------- szabad időpontok (naptar.html) ----------
    Egy hónap egyszerre; oszlopok = apartmanok, sorok = napok. Az oldal saját elemeihez igazítva:
    lekerekített keret (--r-panel), zöldes fejléc (--surface), vékony vonalak, halk hétvégi sáv. */
-.avail__panel { width: min(100%, 920px); display: grid; gap: var(--s3); }
+.avail__panel { width: 100%; display: grid; gap: var(--s3); }
 .avail__bar { display: flex; align-items: center; gap: var(--s1); }
 .avail__range { order: -1; flex: 1; margin: 0; text-align: left; font-family: var(--display); font-weight: 600; font-size: var(--fs-24); letter-spacing: -0.014em; color: var(--ink); }
 .avail__step { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0; color: var(--ink); background: transparent; border: 1px solid var(--field); border-radius: var(--r-btn); cursor: pointer; transition: border-color .2s var(--ease), background-color .2s var(--ease), opacity .2s var(--ease); }
@@ -1541,16 +1541,3 @@ a, button, summary, select, label { touch-action: manipulation; }
 .avail__grid td.run-start, .avail__grid td.run-mid { border-bottom-color: transparent; }
 .avail__grid td.run-end, .avail__grid td.run-one { border-bottom-color: #DCE5E0; }
 .avail__grid tbody th { border-bottom-color: #DCE5E0; }
-
-/* két oszlop asztalon: naptár balra, ajánlatkérő kártya jobbra; telefonon egymás alatt */
-.avail__layout { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); row-gap: var(--s5); align-items: start; }
-.avail__layout .avail__panel { grid-column: 1 / span 8; width: 100%; }
-.avail__aside { grid-column: 9 / span 4; position: sticky; top: calc(var(--header-h) + var(--s4)); display: grid; gap: var(--s2); padding: var(--s4); background: var(--surface); border-radius: var(--r-panel); }
-.avail__aside h2 { margin: 0; font-family: var(--display); font-weight: 600; font-size: var(--fs-24); letter-spacing: -0.014em; line-height: 1.15; color: var(--ink); }
-.avail__aside p { margin: 0; color: var(--ink-2); }
-.avail__aside .avail__cta { display: flex; flex-wrap: wrap; gap: var(--s1); margin-top: var(--s1); }
-.avail__aside .avail__note { padding-top: var(--s2); border-top: 1px solid var(--line-2); }
-@media (max-width: 960px) {
-  .avail__layout .avail__panel, .avail__aside { grid-column: 1 / -1; }
-  .avail__aside { position: static; }
-}
