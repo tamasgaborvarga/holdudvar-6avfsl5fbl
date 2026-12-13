@@ -1,6 +1,7 @@
 /* Holdudvar — szabad időpontok. A foglalási rendszer public_availability függvényét hívja
    (csak apartmannév + foglalt időszak jön vissza, vendégadat nem). Ha a lekérés bármiért
-   nem sikerül, a szekció rejtve marad: nincs üres vagy hibás naptár. */
+   nem sikerül, a szekció rejtve marad: nincs üres vagy hibás naptár.
+   Nézet: oszlopok = apartmanok, sorok = napok (több apartman együttes foglalásához). */
 (function () {
   'use strict';
   var section = document.getElementById('szabad');
@@ -8,17 +9,17 @@
   if (!section || !cfgEl) return;
   var cfg; try { cfg = JSON.parse(cfgEl.textContent); } catch (e) { return; }
   var panel = section.querySelector('[data-avail]');
-  var tabsEl = panel.querySelector('[data-avail-tabs]');
   var monthsEl = panel.querySelector('[data-avail-months]');
   var rangeEl = panel.querySelector('[data-avail-range]');
   var prevB = panel.querySelector('[data-avail-prev]');
   var nextB = panel.querySelector('[data-avail-next]');
+  var navItem = document.getElementById('nav-szabad');
   var root = document.documentElement;
   var DAY = 86400000;
   var T = {
-    hu: { all: 'Mind a három', order: 'Minden nap három sávot mutat, balról jobbra: ', booked: 'foglalt', free: 'szabad', wd: ['H', 'K', 'Sze', 'Cs', 'P', 'Szo', 'V'], loc: 'hu-HU' },
-    en: { all: 'All three', order: 'Each day shows three bars, left to right: ', booked: 'booked', free: 'free', wd: ['M', 'T', 'W', 'T', 'F', 'S', 'S'], loc: 'en-GB' },
-    de: { all: 'Alle drei', order: 'Jeder Tag zeigt drei Balken, von links nach rechts: ', booked: 'belegt', free: 'frei', wd: ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'], loc: 'de-DE' }
+    hu: { booked: 'Foglalt', free: 'Szabad', day: 'Nap', wd: ['H', 'K', 'Sze', 'Cs', 'P', 'Szo', 'V'], loc: 'hu-HU' },
+    en: { booked: 'Booked', free: 'Free', day: 'Day', wd: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'], loc: 'en-GB' },
+    de: { booked: 'Belegt', free: 'Frei', day: 'Tag', wd: ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'], loc: 'de-DE' }
   };
   function lang() { var l = root.getAttribute('data-lang') || root.lang; return l === 'en' || l === 'de' ? l : 'hu'; }
   function dayNum(y, m, d) { return Math.round(Date.UTC(y, m, d) / DAY); }
@@ -28,72 +29,42 @@
   var base = now.getFullYear() * 12 + now.getMonth();   // az első megjeleníthető hónap
   var LAST = 23;                                         // a függvény 24 hónapot ad vissza
 
-  var apts = [], booked = {}, cur = -1, offset = 0;   // cur = -1: mind a három egyben
-  var navItem = document.getElementById('nav-szabad');
-  var orderEl = document.createElement('p'); orderEl.className = 'avail__order';
+  var apts = [], booked = {}, offset = 0;
 
   function perView() { return window.matchMedia('(max-width: 720px)').matches ? 1 : 2; }
 
-  function renderTabs() {
-    tabsEl.textContent = '';
-    var all = document.createElement('button');
-    all.type = 'button'; all.className = 'avail__tab'; all.textContent = T[lang()].all;
-    all.setAttribute('aria-pressed', cur === -1 ? 'true' : 'false');
-    all.addEventListener('click', function () { cur = -1; render(); });
-    tabsEl.appendChild(all);
-    apts.forEach(function (name, i) {
-      var b = document.createElement('button');
-      b.type = 'button'; b.className = 'avail__tab'; b.textContent = name;
-      b.setAttribute('aria-pressed', i === cur ? 'true' : 'false');
-      b.addEventListener('click', function () { cur = i; render(); });
-      tabsEl.appendChild(b);
-    });
-  }
-
   function monthName(y, m) {
-    var s = new Date(Date.UTC(y, m, 1)).toLocaleDateString(T[lang()].loc, { year: 'numeric', month: 'long', timeZone: 'UTC' });
-    return s;
+    return new Date(Date.UTC(y, m, 1)).toLocaleDateString(T[lang()].loc, { year: 'numeric', month: 'long', timeZone: 'UTC' });
   }
 
   function monthTable(y, m) {
-    var L = T[lang()], set = cur >= 0 ? (booked[apts[cur]] || {}) : {};
+    var L = T[lang()];
     var wrap = document.createElement('div'); wrap.className = 'avail__month';
     var h = document.createElement('h3'); h.textContent = monthName(y, m); wrap.appendChild(h);
     var t = document.createElement('table'); t.className = 'avail__grid';
-    var hr = '<thead><tr>' + L.wd.map(function (w) { return '<th scope="col">' + w + '</th>'; }).join('') + '</tr></thead>';
-    var first = (new Date(Date.UTC(y, m, 1)).getUTCDay() + 6) % 7;   // hétfő = 0
-    var n = new Date(Date.UTC(y, m + 1, 0)).getUTCDate();
-    var rows = '<tr>', c = 0, i, d, cls, label;
-    for (i = 0; i < first; i++) { rows += '<td class="is-empty"></td>'; c++; }
-    for (d = 1; d <= n; d++) {
-      var dn = dayNum(y, m, d), past = dn < today, bk = !!set[dn];
-      if (cur === -1) {
-        var segs = '', said = [], nb = 0;
-        apts.forEach(function (n) {
-          var b = !!(booked[n] && booked[n][dn]); if (b) nb++;
-          segs += '<span class="avail__seg' + (b ? ' is-b' : '') + '"></span>';
-          said.push(n + ' ' + (b ? L.booked : L.free));
-        });
-        cls = 'is-all' + (nb === apts.length ? ' is-full' : '') + (past ? ' is-past' : '');
-        rows += '<td class="' + cls + '">' + d + (past ? '' : '<span class="sr-only"> (' + said.join(', ') + ')</span>') +
-                '<span class="avail__bars" aria-hidden="true">' + segs + '</span></td>';
-      } else {
-        cls = bk ? 'is-booked' : 'is-free'; if (past) cls += ' is-past';
-        label = past ? '' : ' <span class="sr-only">(' + (bk ? L.booked : L.free) + ')</span>';
-        rows += '<td class="' + cls + '">' + d + label + '</td>';
-      }
-      if (++c % 7 === 0 && d < n) rows += '</tr><tr>';
+    var head = '<thead><tr><th scope="col">' + L.day + '</th>' +
+      apts.map(function (n) { return '<th scope="col">' + esc(n) + '</th>'; }).join('') + '</tr></thead>';
+    var n = new Date(Date.UTC(y, m + 1, 0)).getUTCDate(), rows = '';
+    for (var d = 1; d <= n; d++) {
+      var dn = dayNum(y, m, d), past = dn < today;
+      var wdi = (new Date(Date.UTC(y, m, d)).getUTCDay() + 6) % 7;   // hétfő = 0
+      var cls = (past ? 'is-past' : '') + (wdi >= 4 && wdi <= 5 ? ' is-we' : '');   // péntek, szombat = hétvégi éjszaka
+      rows += '<tr class="' + cls.trim() + '"><th scope="row">' + d + '.<span class="wd">' + L.wd[wdi] + '</span></th>';
+      apts.forEach(function (name) {
+        var b = !!(booked[name] && booked[name][dn]);
+        rows += past ? '<td></td>' : '<td class="' + (b ? 'is-booked' : 'is-free') + '">' + (b ? L.booked : L.free) + '</td>';
+      });
+      rows += '</tr>';
     }
-    while (c % 7) { rows += '<td class="is-empty"></td>'; c++; }
-    t.innerHTML = hr + '<tbody>' + rows + '</tr></tbody>';
+    t.innerHTML = head + '<tbody>' + rows + '</tbody>';
     wrap.appendChild(t);
     return wrap;
   }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 
   function render() {
     var k = perView(), maxOff = LAST - (k - 1);
     if (offset > maxOff) offset = maxOff; if (offset < 0) offset = 0;
-    renderTabs();
     monthsEl.textContent = '';
     var names = [];
     for (var j = 0; j < k; j++) {
@@ -103,9 +74,6 @@
     }
     rangeEl.textContent = k === 1 ? names[0] : names[0] + ' – ' + names[names.length - 1];
     prevB.disabled = offset <= 0; nextB.disabled = offset >= maxOff;
-    panel.classList.toggle('avail--all', cur === -1);
-    if (cur === -1) { orderEl.textContent = T[lang()].order + apts.join(' · '); if (!orderEl.parentNode) panel.querySelector('.avail__legend').after(orderEl); }
-    else if (orderEl.parentNode) orderEl.remove();
   }
 
   prevB.addEventListener('click', function () { offset -= perView(); render(); });
@@ -123,7 +91,6 @@
       .then(function (rows) {
         clearTimeout(to);
         if (!Array.isArray(rows)) throw new Error('alak');
-        var order = [];
         rows.forEach(function (r) {
           if (!r || !r.apartment || !r.arrival || !r.departure) return;
           if (!booked[r.apartment]) { booked[r.apartment] = {}; }
