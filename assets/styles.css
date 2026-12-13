@@ -1527,7 +1527,6 @@ a, button, summary, select, label { touch-action: manipulation; }
 /* v3: összefüggő foglalássávok, halvány zöld szabad napok, kevés vonal */
 .avail__month { background: var(--bg); }
 .avail__grid td { border-left: 3px solid var(--bg); border-bottom: 1px solid var(--bg); background: #E8EEEA; position: relative; }
-.avail__grid td:first-of-type { border-left: 3px solid var(--bg); }
 .avail__grid td.is-booked { background: #E8EEEA; }
 .avail__grid td.is-booked::after { content: ""; position: absolute; left: 7px; right: 7px; top: 0; bottom: -1px; background: #D88E7C; }
 .avail__grid td.run-start::after { top: 5px; border-radius: 9px 9px 0 0; }
