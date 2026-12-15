@@ -1723,3 +1723,9 @@ a, button, summary, select, label { touch-action: manipulation; }
   .qapt__h { flex-wrap: wrap; row-gap: 10px; }
   .qapt__img { order: -1; flex: 0 0 calc(100% + 24px); width: calc(100% + 24px); height: auto; aspect-ratio: 16 / 9; max-width: none; margin: 0 -12px; border-radius: 0; }
 }
+/* kártyakép: alacsonyabb; kiválasztatlanul visszafogott szín, kiválasztva élénk (2026-12-15) */
+@container (min-width: 880px) { .qapt__img { aspect-ratio: 5 / 2; } }
+.qapt__img { filter: saturate(.55) brightness(1.04); transition: filter .25s var(--ease); }
+.qapt:hover .qapt__img { filter: saturate(.85) brightness(1.02); }
+.qapt.is-on .qapt__img { filter: none; }
+@media (prefers-reduced-motion: reduce) { .qapt__img { transition: none; } }
