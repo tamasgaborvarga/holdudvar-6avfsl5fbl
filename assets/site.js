@@ -302,7 +302,7 @@
       return L === 'en' ? 'HUF ' + t : L === 'de' ? t + ' HUF' : t + ' Ft';
     };
     var CT = {
-      hu: { ad: 'Felnőtt', kids: 'Gyerek', addKid: '+ Gyerek', yrs: ' éves', cap: function (n) { return 'max. ' + n + ' fő'; },
+      hu: { ad: 'Felnőtt', kids: 'Gyerekek', addKid: '+ Gyerek', yrs: ' éves', cap: function (n) { return 'max. ' + n + ' fő'; },
         lessAd: 'Kevesebb felnőtt', moreAd: 'Több felnőtt', delKid: 'Gyerek törlése', kidAge: 'Gyerek életkora',
         price: 'Az Ön ára közvetlen foglalással', night: ' éjszaka', guest: ' vendég',
         base: function (n) { return 'Szállásdíj ' + n + ' főre'; }, xAd: 'további felnőtt', kid: function (a) { return 'gyerek, ' + a + ' éves'; }, free: 'ingyenes',
@@ -316,8 +316,8 @@
         order: 'A távozás az érkezés utáni nap vagy később legyen.', past: 'Az érkezés nem lehet múltbeli nap.',
         min: function (n) { return 'Legalább ' + n + ' éjszakára fogadunk vendégeket.'; }, over: function (a, n, c) { return a + ': ' + n + ' vendég, a férőhely ' + c + ' fő.'; },
         closed: 'Április 1. és október 31. között vagyunk nyitva.', offer: 'Erre az időszakra az árat ajánlatban küldjük el.',
-        szWas: 'Szállás.hu-n ugyanez:', cheaper: function (v) { return 'Ön ' + v + '-ot spórol'; }, direct: 'közvetlenül nálunk', freeN: function (n) { return 'Mintha ' + (n === 1 ? 'egy' : n) + ' éjszakát ingyen kapna'; }, msgSz: 'Szállás.hu-n ugyanez: ', free: 'szabad', busy: 'erre az időszakra foglalt', earlyC: function (p) { return 'Korai foglalás −' + p + '%'; }, grand: 'Végösszeg', sum: 'Összesen' },
-      en: { ad: 'Adults', kids: 'Children', addKid: '+ Child', yrs: ' yrs', cap: function (n) { return 'up to ' + n; },
+        szWas: 'Szállás.hu-n ugyanez:', cheaper: function (v) { return 'Ön ' + v + '-ot spórol'; }, direct: 'közvetlenül nálunk', freeN: function (n) { return 'Mintha ' + (n === 1 ? 'egy' : n) + ' éjszakát ingyen kapna'; }, msgSz: 'Szállás.hu-n ugyanez: ', free: 'szabad', busy: 'erre az időszakra foglalt', earlyC: function (p) { return 'Korai foglalás −' + p + '%'; }, grand: 'Végösszeg', pick: 'Kiválasztom', facts: { 'Telihold': 'Saját terasz, privát bejárat', 'Félhold': 'Franciaágy és 2 különálló heverő', 'Holdfény': '2 hálószoba, tágas nappali' }, sum: 'Összesen' },
+      en: { ad: 'Adults', kids: 'Children', addKid: '+ Child', yrs: ' yrs', cap: function (n) { return 'up to ' + n + ' guests'; },
         lessAd: 'Fewer adults', moreAd: 'More adults', delKid: 'Remove child', kidAge: 'Age of child',
         price: 'Your price when booking direct', night: ' nights', guest: ' guests',
         base: function (n) { return 'Stay for ' + n + ' guests'; }, xAd: 'extra adult', kid: function (a) { return 'child, aged ' + a; }, free: 'free',
@@ -331,7 +331,7 @@
         order: 'Departure must be at least one day after arrival.', past: 'Arrival cannot be in the past.',
         min: function (n) { return 'The minimum stay is ' + n + ' nights.'; }, over: function (a, n, c) { return a + ': ' + n + ' guests, it sleeps ' + c + '.'; },
         closed: 'We are open from 1 April to 31 October.', offer: 'For these dates we send the price in an offer.',
-        szWas: 'Same stay on Szállás.hu:', cheaper: function (v) { return 'You save ' + v; }, direct: 'booking direct with us', freeN: function (n) { return n === 1 ? 'Like getting one night free' : 'Like getting ' + n + ' nights free'; }, msgSz: 'Same stay on Szállás.hu: ', free: 'available', busy: 'booked on these dates', earlyC: function (p) { return 'Early booking −' + p + '%'; }, grand: 'Total price', sum: 'Total' },
+        szWas: 'Same stay on Szállás.hu:', cheaper: function (v) { return 'You save ' + v; }, direct: 'booking direct with us', freeN: function (n) { return n === 1 ? 'Like getting one night free' : 'Like getting ' + n + ' nights free'; }, msgSz: 'Same stay on Szállás.hu: ', free: 'available', busy: 'booked on these dates', earlyC: function (p) { return 'Early booking −' + p + '%'; }, grand: 'Total price', pick: 'Select', facts: { 'Telihold': 'Own terrace, private entrance', 'Félhold': 'Double bed and two single beds', 'Holdfény': '2 bedrooms, spacious living room' }, sum: 'Total' },
       de: { ad: 'Erwachsene', kids: 'Kinder', addKid: '+ Kind', yrs: ' Jahre', cap: function (n) { return 'max. ' + n + ' Pers.'; },
         lessAd: 'Weniger Erwachsene', moreAd: 'Mehr Erwachsene', delKid: 'Kind entfernen', kidAge: 'Alter des Kindes',
         price: 'Ihr Preis bei Direktbuchung', night: ' Nächte', guest: ' Gäste',
@@ -346,7 +346,7 @@
         order: 'Die Abreise muss mindestens einen Tag nach der Anreise liegen.', past: 'Die Anreise kann nicht in der Vergangenheit liegen.',
         min: function (n) { return 'Der Mindestaufenthalt beträgt ' + n + ' Nächte.'; }, over: function (a, n, c) { return a + ': ' + n + ' Gäste, Platz für ' + c + '.'; },
         closed: 'Wir haben vom 1. April bis 31. Oktober geöffnet.', offer: 'Für diesen Zeitraum senden wir den Preis in einem Angebot.',
-        szWas: 'Derselbe Aufenthalt auf Szállás.hu:', cheaper: function (v) { return 'Sie sparen ' + v; }, direct: 'bei Direktbuchung', freeN: function (n) { return n === 1 ? 'Als bekämen Sie eine Nacht geschenkt' : 'Als bekämen Sie ' + n + ' Nächte geschenkt'; }, msgSz: 'Derselbe Aufenthalt auf Szállás.hu: ', free: 'frei', busy: 'in diesem Zeitraum belegt', earlyC: function (p) { return 'Frühbucher −' + p + '\u00a0%'; }, grand: 'Gesamtpreis', sum: 'Summe' }
+        szWas: 'Derselbe Aufenthalt auf Szállás.hu:', cheaper: function (v) { return 'Sie sparen ' + v; }, direct: 'bei Direktbuchung', freeN: function (n) { return n === 1 ? 'Als bekämen Sie eine Nacht geschenkt' : 'Als bekämen Sie ' + n + ' Nächte geschenkt'; }, msgSz: 'Derselbe Aufenthalt auf Szállás.hu: ', free: 'frei', busy: 'in diesem Zeitraum belegt', earlyC: function (p) { return 'Frühbucher −' + p + '\u00a0%'; }, grand: 'Gesamtpreis', pick: 'Auswählen', facts: { 'Telihold': 'Eigene Terrasse, privater Eingang', 'Félhold': 'Doppelbett und zwei Einzelbetten', 'Holdfény': '2 Schlafzimmer, großes Wohnzimmer' }, sum: 'Summe' }
     };
     var ICK = '<svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>';
 
@@ -397,11 +397,15 @@
       var m = CT[lang()];
       aptBox.innerHTML = APTS.map(function (a) {
         var s = Q.a[a.name], n = s.adults + s.kids.length, id = 'c-on-' + a.name.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+        var img = THUMB[a.name] ? '<img class="qapt__img" src="' + IMGP + THUMB[a.name] + '-480.webp" srcset="' + IMGP + THUMB[a.name] + '-480.webp 480w, ' + IMGP + THUMB[a.name] + '-800.webp 800w" sizes="(min-width: 1100px) 400px, 120px" width="480" height="320" alt="" loading="lazy" decoding="async">' : '';
         return '<div class="qapt' + (s.on ? ' is-on' : '') + '" data-apt="' + esc(a.name) + '">' +
-          '<label class="qapt__h" for="' + id + '"><input type="checkbox" id="' + id + '" data-act="on"' + (s.on ? ' checked' : '') + '>' + (THUMB[a.name] ? '<img class="qapt__img" src="' + IMGP + THUMB[a.name] + '-480.webp" srcset="' + IMGP + THUMB[a.name] + '-480.webp 480w, ' + IMGP + THUMB[a.name] + '-800.webp 800w" sizes="(min-width: 1100px) 400px, 96px" width="48" height="48" alt="" loading="lazy" decoding="async">' : '') + '<span class="qapt__n">' + esc(a.name) + '</span><span class="qapt__cap">' + m.cap(a.capacity) + '</span></label>' +
+          '<label class="qapt__h" for="' + id + '"><input class="qapt__cb" type="checkbox" id="' + id + '" data-act="on"' + (s.on ? ' checked' : '') + '>' +
+            '<span class="qapt__media">' + img + '<span class="qapt__tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span></span>' +
+            '<span class="qapt__t"><span class="qapt__n">' + esc(a.name) + '</span><span class="qapt__cap">' + (m.facts[a.name] ? m.facts[a.name] + ' · ' : '') + m.cap(a.capacity) + '</span>' +
+            (s.on ? '' : '<span class="qapt__pick" aria-hidden="true">' + m.pick + '</span>') + '</span></label>' +
           (s.on ? '<div class="qapt__b">' +
             '<div class="qapt__r"><span>' + m.ad + '</span><div class="qround"><button type="button" data-act="adm" aria-label="' + m.lessAd + '"' + (s.adults <= 1 ? ' disabled' : '') + '>−</button><output>' + s.adults + '</output><button type="button" data-act="adp" aria-label="' + m.moreAd + '"' + (n >= a.capacity ? ' disabled' : '') + '>+</button></div></div>' +
-            '<div class="qapt__r qapt__r--kids"><span>' + m.kids + '</span><div class="qapt__kids">' +
+            '<div class="qapt__kb"><span>' + m.kids + '</span><div class="qapt__kids">' +
               s.kids.map(function (age, i) { return '<span class="qkid"><select data-act="kage" data-i="' + i + '" aria-label="' + m.kidAge + '">' + ageOpts(age) + '</select><button type="button" class="qkid__x" data-act="kdel" data-i="' + i + '" aria-label="' + m.delKid + '">×</button></span>'; }).join('') +
               '<button type="button" class="qadd" data-act="kadd"' + (n >= a.capacity ? ' disabled' : '') + '>' + m.addKid + '</button></div></div>' +
           '</div>' : '') + '</div>';
