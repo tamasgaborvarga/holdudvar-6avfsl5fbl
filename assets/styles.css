@@ -1717,3 +1717,9 @@ a, button, summary, select, label { touch-action: manipulation; }
   .qapt__kids { justify-content: flex-end; }
 }
 .calc__aptlist { align-items: start; }
+/* asztalon (3 kártya egymás mellett) a kép a kártya tetején, teljes szélességben */
+@container (min-width: 880px) {
+  .qapt { padding-top: 0; overflow: hidden; }
+  .qapt__h { flex-wrap: wrap; row-gap: 10px; }
+  .qapt__img { order: -1; flex: 0 0 calc(100% + 24px); width: calc(100% + 24px); height: auto; aspect-ratio: 16 / 9; max-width: none; margin: 0 -12px; border-radius: 0; }
+}

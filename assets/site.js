@@ -398,7 +398,7 @@
       aptBox.innerHTML = APTS.map(function (a) {
         var s = Q.a[a.name], n = s.adults + s.kids.length, id = 'c-on-' + a.name.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
         return '<div class="qapt' + (s.on ? ' is-on' : '') + '" data-apt="' + esc(a.name) + '">' +
-          '<label class="qapt__h" for="' + id + '"><input type="checkbox" id="' + id + '" data-act="on"' + (s.on ? ' checked' : '') + '>' + (THUMB[a.name] ? '<img class="qapt__img" src="' + IMGP + THUMB[a.name] + '-480.webp" width="48" height="48" alt="" loading="lazy" decoding="async">' : '') + '<span class="qapt__n">' + esc(a.name) + '</span><span class="qapt__cap">' + m.cap(a.capacity) + '</span></label>' +
+          '<label class="qapt__h" for="' + id + '"><input type="checkbox" id="' + id + '" data-act="on"' + (s.on ? ' checked' : '') + '>' + (THUMB[a.name] ? '<img class="qapt__img" src="' + IMGP + THUMB[a.name] + '-480.webp" srcset="' + IMGP + THUMB[a.name] + '-480.webp 480w, ' + IMGP + THUMB[a.name] + '-800.webp 800w" sizes="(min-width: 1100px) 400px, 96px" width="48" height="48" alt="" loading="lazy" decoding="async">' : '') + '<span class="qapt__n">' + esc(a.name) + '</span><span class="qapt__cap">' + m.cap(a.capacity) + '</span></label>' +
           (s.on ? '<div class="qapt__b">' +
             '<div class="qapt__r"><span>' + m.ad + '</span><div class="qround"><button type="button" data-act="adm" aria-label="' + m.lessAd + '"' + (s.adults <= 1 ? ' disabled' : '') + '>−</button><output>' + s.adults + '</output><button type="button" data-act="adp" aria-label="' + m.moreAd + '"' + (n >= a.capacity ? ' disabled' : '') + '>+</button></div></div>' +
             '<div class="qapt__r qapt__r--kids"><span>' + m.kids + '</span><div class="qapt__kids">' +
