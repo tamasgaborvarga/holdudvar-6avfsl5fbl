@@ -493,16 +493,16 @@
       var chips = BUSY ? list.map(function (x) { var b = busyFor(x.name, cIn.value, cOut.value); return '<span class="qchip ' + (b ? 'is-busy' : 'is-free') + '"><b>' + esc(x.name) + '</b> ' + (b ? m.busy : m.free) + '</span>'; }).join('') : '';
       if (ePct) chips += '<span class="qchip is-info"><b>' + m.earlyC(ePct) + '</b></span>';
       out.innerHTML =
-        (chips ? '<div class="qchips">' + chips + '</div>' : '') +
+        '<div class="qleft">' + (chips ? '<div class="qchips">' + chips + '</div>' : '') +
         '<div class="qres">' +
           '<p class="calc__k">' + m.price + '</p>' +
           '<p class="calc__total">' + fmt(total) + '</p>' +
           (save >= 1000 ? '<p class="qcmp"><span>' + m.szWas + ' <s>' + fmt(szT) + '</s></span><b class="qsave">' + m.saveP(fmt(save)) + '</b></p>' : '') +
           '<p class="calc__detail">' + (res.length > 1 ? res.length + ' apartman · ' : '') + nights.length + m.night + ' · ' + guests + m.guest + '</p>' +
           '<ul class="calc__ben">' + ben.map(function (b) { return '<li>' + ICK + '<span>' + esc(b) + '</span></li>'; }).join('') + '</ul>' +
-        '</div>' +
-        '<table class="qtab"><tbody>' + rows + '<tr class="qtot"><td>' + m.grand + '</td><td>' + fmt(total) + '</td></tr></tbody></table>' +
-        (ons ? '<div class="qons"><p>' + m.onsite + '</p><ul>' + ons + '</ul></div>' : '');
+        '</div></div>' +
+        '<div class="qright"><table class="qtab"><tbody>' + rows + '<tr class="qtot"><td>' + m.grand + '</td><td>' + fmt(total) + '</td></tr></tbody></table>' +
+        (ons ? '<div class="qons"><p>' + m.onsite + '</p><ul>' + ons + '</ul></div>' : '') + '</div>';
       if (lang() !== 'hu') out.querySelector('.calc__detail').textContent = (res.length > 1 ? res.length + (lang() === 'de' ? ' Apartments · ' : ' apartments · ') : '') + nights.length + m.night + ' · ' + guests + m.guest;
     };
 

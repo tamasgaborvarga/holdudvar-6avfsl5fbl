@@ -1670,3 +1670,17 @@ a, button, summary, select, label { touch-action: manipulation; }
 .qcmp { margin: 10px 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; font-size: var(--fs-16); color: var(--ink-2); }
 .qcmp s { margin-left: 2px; color: var(--ink-2); text-decoration-thickness: 1.5px; text-decoration-color: #A8432F; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .qsave { display: inline-flex; align-items: center; padding: 6px 14px; border-radius: 999px; background: var(--accent); color: #F4F1EA; font-weight: 600; font-size: var(--fs-15, 15px); white-space: nowrap; }
+/* Árak: nincs ártábla, a kalkulátor a teljes szélességet kapja (2026-12-15) */
+.calc__terms { margin: -8px 0 0; font-size: var(--fs-14); color: var(--ink-2); text-wrap: pretty; }
+.qleft, .qright { display: grid; gap: var(--s3); align-content: start; min-width: 0; }
+@media (min-width: 1100px) {
+  .prices { grid-template-rows: auto auto; }
+  .prices__side { position: static; grid-column: 1 / -1; grid-row: 1; }
+  .calc { grid-column: 1 / -1; grid-row: 2; margin-top: var(--s4); }
+  .calc__contact { max-width: 760px; }
+}
+@container (min-width: 1000px) {
+  .calc__out { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: var(--s5); align-items: start; }
+  .qleft { position: sticky; top: calc(var(--header-h) + var(--s3)); }
+  .qtab .qgrp:first-child th { padding-top: 0; }
+}
