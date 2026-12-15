@@ -4,7 +4,7 @@
   var root = document.documentElement;
   var EMAIL = 'holdudvartiszato@gmail.com';
   // ajánlatkérő űrlap → Google Apps Script (erdeklodes-urlap/erdeklodes.gs); üresen a régi mailto-út marad
-  var FORM_URL = '';
+  var FORM_URL = 'https://script.google.com/macros/s/AKfycbxtAiGyqjgZbeSfAwA_nNSponT9itzTFpqNarK9BzLrT0X-8hUNqBeYPwSTffuOdL0f/exec';
 
   function store(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
   function lang() { var l = root.getAttribute('data-lang'); return l === 'en' || l === 'de' ? l : 'hu'; }
