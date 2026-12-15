@@ -1666,3 +1666,7 @@ a, button, summary, select, label { touch-action: manipulation; }
   .qons li b { grid-row: 1 / span 2; align-self: center; }
 }
 .calc__apts legend { margin-bottom: 14px; }
+/* Szállás.hu összevetés: áthúzott portálár + megtakarítás */
+.qcmp { margin: 10px 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; font-size: var(--fs-16); color: var(--ink-2); }
+.qcmp s { margin-left: 2px; color: var(--ink-2); text-decoration-thickness: 1.5px; text-decoration-color: #A8432F; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.qsave { display: inline-flex; align-items: center; padding: 6px 14px; border-radius: 999px; background: var(--accent); color: #F4F1EA; font-weight: 600; font-size: var(--fs-15, 15px); white-space: nowrap; }
