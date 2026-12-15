@@ -214,7 +214,7 @@
  "<span class=\"mo-l\">August</span><span class=\"mo-s\" aria-hidden=\"true\">AUG</span>": "<span class=\"mo-l\">August</span><span class=\"mo-s\" aria-hidden=\"true\">AUG</span>",
  "<span class=\"mo-l\">September</span><span class=\"mo-s\" aria-hidden=\"true\">SEP</span>": "<span class=\"mo-l\">September</span><span class=\"mo-s\" aria-hidden=\"true\">SEP</span>",
  "<span class=\"mo-l\">October</span><span class=\"mo-s\" aria-hidden=\"true\">OCT</span>": "<span class=\"mo-l\">Oktober</span><span class=\"mo-s\" aria-hidden=\"true\">OKT</span>",
- "<span class=\"s\">Prices apply for&nbsp;at&nbsp;least 2&nbsp;guests.</span><span class=\"s\">Children under 2&nbsp;stay free, children aged 2–6&nbsp;pay&nbsp;half price.</span><span class=\"s\">The minimum stay is&nbsp;2&nbsp;nights.</span><span class=\"s\">The tourist tax and&nbsp;the pet fee are&nbsp;not included.</span><span class=\"s\">For&nbsp;the deposit, cancellation and&nbsp;payment, see the&nbsp;<a class=\"inline-link\" href=\"gyik.html\">FAQ</a>.</span>": "<span class=\"s\">Die Preise gelten für mindestens 2&nbsp;Gäste.</span><span class=\"s\">Kinder unter 2&nbsp;Jahren übernachten kostenlos, Kinder von 2–6&nbsp;Jahren zahlen den halben Preis.</span><span class=\"s\">Der Mindestaufenthalt beträgt 2&nbsp;Nächte.</span><span class=\"s\">Ortstaxe und Haustiergebühr sind nicht inbegriffen.</span><span class=\"s\">Zu Anzahlung, Stornierung und Zahlung siehe die&nbsp;<a class=\"inline-link\" href=\"gyik.html\">FAQ</a>.</span>",
+ "<span class=\"s\">Prices apply for&nbsp;at&nbsp;least 2&nbsp;guests.</span><span class=\"s\">In&nbsp;Holdfény, each guest from the&nbsp;third onwards pays 20% less.</span><span class=\"s\">Children under 2&nbsp;stay free, children aged 2–6&nbsp;pay&nbsp;half price.</span><span class=\"s\">The minimum stay is&nbsp;2&nbsp;nights.</span><span class=\"s\">The tourist tax and&nbsp;the pet fee are&nbsp;not included.</span><span class=\"s\">For&nbsp;the deposit, cancellation and&nbsp;payment, see the&nbsp;<a class=\"inline-link\" href=\"gyik.html\">FAQ</a>.</span>": "<span class=\"s\">Die Preise gelten für mindestens 2&nbsp;Gäste.</span><span class=\"s\">Im&nbsp;Holdfény zahlt jeder Gast ab dem&nbsp;dritten 20&nbsp;% weniger.</span><span class=\"s\">Kinder unter 2&nbsp;Jahren übernachten kostenlos, Kinder von 2–6&nbsp;Jahren zahlen den halben Preis.</span><span class=\"s\">Der Mindestaufenthalt beträgt 2&nbsp;Nächte.</span><span class=\"s\">Ortstaxe und Haustiergebühr sind nicht inbegriffen.</span><span class=\"s\">Zu Anzahlung, Stornierung und Zahlung siehe die&nbsp;<a class=\"inline-link\" href=\"gyik.html\">FAQ</a>.</span>",
  "Estimate the price of your stay": "Preis Ihres Aufenthalts berechnen",
  "When are you coming?": "Wann möchten Sie kommen?",
  "Arrival": "Anreise",
@@ -289,5 +289,11 @@
  "<span class=\"s\">See when each apartment is free.</span><span class=\"s\">The calendar is for information only, we confirm every booking in a written offer.</span>": "<span class=\"s\">Sehen Sie, wann welches Apartment frei ist.</span><span class=\"s\">Der Kalender dient nur der Information, jede Buchung bestätigen wir in einem schriftlichen Angebot.</span>",
  "The calendar is unavailable right now. Please call us or request a quote and we will tell you which dates are free.": "Der Kalender ist gerade nicht verfügbar. Bitte rufen Sie uns an oder fragen Sie ein Angebot an, dann nennen wir Ihnen die freien Termine.",
  "Open 1 April – 31 October": "Geöffnet vom 1. April bis 31. Oktober",
- "1 April – 31 October": "1. April – 31. Oktober"
+ "1 April – 31 October": "1. April – 31. Oktober",
+ "9,200": "9.200",
+ "10,100": "10.100",
+ "11,050": "11.050",
+ "11,950": "11.950",
+ "12,400": "12.400",
+ "13,350": "13.350"
 }

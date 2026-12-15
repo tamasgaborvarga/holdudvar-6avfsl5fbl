@@ -345,12 +345,13 @@
         return { name: n, ad: +g.ad.value, ch: +g.ch.value, inf: +g['in'].value };
       });
     };
-    // egy éjszaka díja: minden fizető vendég a 2 fős alapár felét fizeti; 2–6 év fél áron, 0–2 év ingyenes
+    // egy éjszaka díja: az első két fizető vendég a 2 fős alapár felét fizeti, a többi az alapár
+    // apartmanonkénti felárát (Holdfény 40%, a többi 50%); 2–6 év fél áron, 0–2 év ingyenes
     var nightly = function (a, base, x) {
-      var sum = 0, slots = [];
+      var sum = 0, slots = [], fel = (a && a.felar != null) ? a.felar : 0.5;
       for (var i = 0; i < x.ad; i++) slots.push(1);
       for (var j = 0; j < x.ch; j++) slots.push(0.5);
-      slots.forEach(function (f) { sum += f * base / 2; });
+      slots.forEach(function (f, k) { sum += f * base * (k < 2 ? 0.5 : fel); });
       return sum;
     };
     var people = function (x, m) {
