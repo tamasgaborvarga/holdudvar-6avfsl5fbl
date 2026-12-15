@@ -738,7 +738,7 @@
         '=== VEGE ==='
       );
       var body = rows.join('\n');
-      var subj = 'Foglalási érdeklődés ' + c.arrive + ' - ' + c.depart + ' | ' + c.list.map(function (x) { return x.name; }).join(', ');
+      var subj = 'Foglalási érdeklődés: ' + v('f-name') + ' | ' + c.arrive + ' – ' + c.depart + ' | ' + c.list.map(function (x) { return x.name; }).join(', ');
       window.holdudvarLastMail = { subject: subj, body: body };
       var fb = document.getElementById('f-fallback'), gm = document.getElementById('f-gmail');
       var viaMail = function () {
