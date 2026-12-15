@@ -383,7 +383,7 @@
         put('b', m.base(R.base), b.price); total += b.price;
         ps.forEach(function (p, i) {
           if (i < R.base) return;
-          var amt = Math.round(b.price * suppPct(p, apt)); total += amt;
+          var amt = ch === 'privat' ? Math.round(b.price * suppPct(p, apt) / 100) * 100 : Math.round(b.price * suppPct(p, apt)); total += amt; // saját áron kerek százas
           put('x' + i, p.k === 'a' ? m.xAd : m.kid(p.age), amt);
         });
       });
