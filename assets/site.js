@@ -639,6 +639,7 @@
   var MSG = {
     hu: {
       ok: 'Köszönjük, megkaptuk az érdeklődését. Hamarosan válaszolunk a megadott e-mail-címre.',
+      okAuto: 'Köszönjük! A kért időpont jelenleg szabad. A részleteket és az előleg utalási adatait elküldtük a megadott e-mail-címre.',
       sending: 'Küldés…',
       name: 'Kérjük, adja meg a nevét.',
       email: 'Kérjük, adjon meg egy érvényes e-mail-címet.',
@@ -650,6 +651,7 @@
     },
     de: {
       ok: 'Vielen Dank, wir haben Ihre Anfrage erhalten. Wir antworten Ihnen in Kürze an die angegebene E-Mail-Adresse.',
+      okAuto: 'Vielen Dank! Ihr Zeitraum ist derzeit frei. Die Details und die Angaben zur Anzahlung haben wir an Ihre E-Mail-Adresse gesendet.',
       sending: 'Wird gesendet…',
       name: 'Bitte geben Sie Ihren Namen ein.',
       email: 'Bitte geben Sie eine gültige E-Mail-Adresse ein.',
@@ -661,6 +663,7 @@
     },
     en: {
       ok: 'Thank you, we have received your request. We will reply to the e-mail address you gave us shortly.',
+      okAuto: 'Thank you! Your dates are currently available. We have sent the details and the deposit payment information to your e-mail address.',
       sending: 'Sending…',
       name: 'Please enter your name.',
       email: 'Please enter a valid e-mail address.',
@@ -755,11 +758,11 @@
       var btn = form.querySelector('button[type="submit"]');
       if (btn) btn.disabled = true;
       st.textContent = m.sending;
-      fetch(FORM_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ name: v('f-name'), email: v('f-email'), subject: subj, body: body, lang: L, website: hp ? hp.value : '' }) })
+      fetch(FORM_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ name: v('f-name'), email: v('f-email'), subject: subj, body: body, lang: L, website: hp ? hp.value : '', calc: { arrive: c.arrive, depart: c.depart, pets: c.pets, list: (c.list || []).map(function (x) { return { name: x.name, ad: x.ad, kids: x.kids }; }) } }) })
         .then(function (r) { return r.json(); })
         .then(function (d) {
           if (!d || !d.ok) throw new Error((d && d.error) || 'fail');
-          st.textContent = m.ok; st.classList.add('is-ok');
+          st.textContent = d.auto ? m.okAuto : m.ok; st.classList.add('is-ok');
           if (fb) fb.hidden = true;
         })
         .catch(function () { viaMail(); })
