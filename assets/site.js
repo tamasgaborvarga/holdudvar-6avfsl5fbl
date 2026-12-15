@@ -3,6 +3,8 @@
   'use strict';
   var root = document.documentElement;
   var EMAIL = 'holdudvartiszato@gmail.com';
+  // ajánlatkérő űrlap → Google Apps Script (erdeklodes-urlap/erdeklodes.gs); üresen a régi mailto-út marad
+  var FORM_URL = '';
 
   function store(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
   function lang() { var l = root.getAttribute('data-lang'); return l === 'en' || l === 'de' ? l : 'hu'; }
@@ -636,6 +638,8 @@
   var form = document.getElementById('kalkulator');
   var MSG = {
     hu: {
+      ok: 'Köszönjük, megkaptuk az érdeklődését. Hamarosan válaszolunk a megadott e-mail-címre.',
+      sending: 'Küldés…',
       name: 'Kérjük, adja meg a nevét.',
       email: 'Kérjük, adjon meg egy érvényes e-mail-címet.',
       dates: 'Kérjük, válassza ki az érkezés és a távozás napját.',
@@ -645,6 +649,8 @@
       sent: 'Megnyitottuk a levelezőjét az előre kitöltött üzenettel, kérjük, küldje el. Ha nem nyílt meg, másolja ki a szöveget, vagy nyissa meg Gmailben:',
     },
     de: {
+      ok: 'Vielen Dank, wir haben Ihre Anfrage erhalten. Wir antworten Ihnen in Kürze an die angegebene E-Mail-Adresse.',
+      sending: 'Wird gesendet…',
       name: 'Bitte geben Sie Ihren Namen ein.',
       email: 'Bitte geben Sie eine gültige E-Mail-Adresse ein.',
       dates: 'Bitte wählen Sie An- und Abreisetag.',
@@ -654,6 +660,8 @@
       sent: 'Wir haben Ihre E-Mail-App mit der vorausgefüllten Nachricht geöffnet, bitte senden Sie sie ab. Falls sie sich nicht geöffnet hat, kopieren Sie den Text oder öffnen Sie ihn in Gmail:',
     },
     en: {
+      ok: 'Thank you, we have received your request. We will reply to the e-mail address you gave us shortly.',
+      sending: 'Sending…',
       name: 'Please enter your name.',
       email: 'Please enter a valid e-mail address.',
       dates: 'Please choose your arrival and departure dates.',
@@ -732,14 +740,30 @@
       var body = rows.join('\n');
       var subj = 'Foglalási érdeklődés ' + c.arrive + ' - ' + c.depart + ' | ' + c.list.map(function (x) { return x.name; }).join(', ');
       window.holdudvarLastMail = { subject: subj, body: body };
-      (window.holdudvarOpenMail || function (u) { window.location.href = u; })('mailto:' + EMAIL + '?subject=' + encodeURIComponent(subj) + '&body=' + encodeURIComponent(body));
-      st.textContent = m.sent; st.classList.add('is-ok');
-      // mentőút, ha a gépen nincs levelezőprogram: másolás vagy Gmail
       var fb = document.getElementById('f-fallback'), gm = document.getElementById('f-gmail');
-      if (fb && gm) {
-        gm.href = 'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(EMAIL) + '&su=' + encodeURIComponent(subj) + '&body=' + encodeURIComponent(body);
-        fb.hidden = false;
-      }
+      var viaMail = function () {
+        (window.holdudvarOpenMail || function (u) { window.location.href = u; })('mailto:' + EMAIL + '?subject=' + encodeURIComponent(subj) + '&body=' + encodeURIComponent(body));
+        st.textContent = m.sent; st.classList.add('is-ok');
+        // mentőút, ha a gépen nincs levelezőprogram: másolás vagy Gmail
+        if (fb && gm) {
+          gm.href = 'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(EMAIL) + '&su=' + encodeURIComponent(subj) + '&body=' + encodeURIComponent(body);
+          fb.hidden = false;
+        }
+      };
+      var hp = document.getElementById('f-website');
+      if (!FORM_URL || !window.fetch) return viaMail();
+      var btn = form.querySelector('button[type="submit"]');
+      if (btn) btn.disabled = true;
+      st.textContent = m.sending;
+      fetch(FORM_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ name: v('f-name'), email: v('f-email'), subject: subj, body: body, lang: L, website: hp ? hp.value : '' }) })
+        .then(function (r) { return r.json(); })
+        .then(function (d) {
+          if (!d || !d.ok) throw new Error((d && d.error) || 'fail');
+          st.textContent = m.ok; st.classList.add('is-ok');
+          if (fb) fb.hidden = true;
+        })
+        .catch(function () { viaMail(); })
+        .then(function () { if (btn) btn.disabled = false; });
     });
     var cp = document.getElementById('f-copy');
     if (cp) cp.addEventListener('click', function () {

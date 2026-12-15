@@ -1730,3 +1730,6 @@ a, button, summary, select, label { touch-action: manipulation; }
   .qapt__h { align-items: start; min-height: 0; padding: 16px 18px; }
 }
 @media (prefers-reduced-motion: reduce) { .qapt, .qapt__tick { transition: none; } }
+
+/* ajánlatkérő űrlap: robotcsapda-mező, embernek láthatatlan */
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
