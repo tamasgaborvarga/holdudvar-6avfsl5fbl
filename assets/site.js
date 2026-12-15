@@ -288,7 +288,7 @@
   if (calc && document.getElementById('price-fallback')) {
     var PDATA = JSON.parse(document.getElementById('price-fallback').textContent);
     var PCFG = null; try { PCFG = JSON.parse(document.getElementById('price-config').textContent); } catch (e) {}
-    var DEF = { base: 2, adultPct: 50, freeTo: 2, midTo: 5, midPct: 50, highPct: 100, ifa: 500, ifaAge: 18, pet: 3000, e1d: 90, e1p: 10, e2d: 60, e2p: 5, adultApt: { 'Holdfény': 40 } };
+    var DEF = { base: 2, adultPct: 50, freeTo: 2, midTo: 5, midPct: 50, highPct: 100, ifa: 500, ifaAge: 18, pet: 3000, e1d: 60, e1p: 5, e2d: 60, e2p: 0, adultApt: { 'Holdfény': 40 } };
     var R = DEF, RATES = [], APTS = [];
     var cIn = document.getElementById('c-arrive'), cOut = document.getElementById('c-depart');
     var aptBox = document.getElementById('c-apts'), out = document.getElementById('c-out');
