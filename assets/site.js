@@ -765,6 +765,9 @@
         .catch(function () { viaMail(); })
         .then(function () { if (btn) btn.disabled = false; });
     });
+    // a mezők hibaüzenete eltűnik, amint a vendég javította
+    ['f-name', 'f-email'].forEach(function (id) { var el = document.getElementById(id); if (el) el.addEventListener('input', function () { if (el.getAttribute('aria-invalid')) setErr(id, ''); }); });
+    var cs = document.getElementById('f-consent'); if (cs) cs.addEventListener('change', function () { if (cs.checked) setErr('f-consent', ''); });
     var cp = document.getElementById('f-copy');
     if (cp) cp.addEventListener('click', function () {
       var mail = window.holdudvarLastMail, st = document.getElementById('f-status'), L = lang(), en = L === 'en', de = L === 'de';
