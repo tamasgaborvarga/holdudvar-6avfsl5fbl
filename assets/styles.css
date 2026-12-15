@@ -1698,45 +1698,35 @@ a, button, summary, select, label { touch-action: manipulation; }
 .prices__deal { margin-top: var(--s3); padding: 16px 20px; border: 1px solid #B9D3CB; border-radius: 16px; background: #E6F0EC; max-width: 620px; }
 .prices__deal p { margin: 0; font-size: var(--fs-16); color: var(--ink); }
 .prices__deal .prices__deal-h { font-family: var(--display); font-weight: 700; font-size: var(--fs-20, 20px); color: var(--accent); margin-bottom: 4px; }
-/* ===== apartmankártyák v4 — a kártya maga a gomb, pipa-jelvény, egyforma magasság (2026-12-15) ===== */
+/* ===== apartmankártyák v5 — csendes lista: fotó nélkül, fehér sor, pipa-négyzet jobbra (2026-12-15) ===== */
 .calc > .calc__terms { grid-column: 1 / -1; }
-.calc__aptlist { gap: 12px; align-items: stretch; }
-.qapt { position: relative; display: flex; flex-direction: column; padding: 0; overflow: hidden; border-radius: 16px; border: 1px solid var(--line-2); background: var(--bg); box-shadow: none; transition: border-color .2s var(--ease), background-color .2s var(--ease), box-shadow .2s var(--ease); }
+.calc__aptlist { gap: 10px; align-items: start; }
+.qapt { position: relative; display: flex; flex-direction: column; padding: 0; border-radius: 12px; border: 1px solid var(--line-2); background: #fff; box-shadow: none; transition: border-color .2s var(--ease), box-shadow .2s var(--ease); }
 .qapt:hover { border-color: #9DBDB3; }
-.qapt.is-on { background: #F1F6F4; border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+.qapt.is-on { background: #fff; border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+.qapt__nw { white-space: nowrap; }
 .qapt:has(.qapt__cb:focus-visible) { outline: 2px solid var(--accent); outline-offset: 3px; }
 .qapt__cb { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; pointer-events: none; }
-.qapt__h { display: grid; grid-template-columns: 96px minmax(0, 1fr); align-items: center; gap: 0; min-height: 84px; cursor: pointer; }
-.qapt__media { position: relative; align-self: stretch; overflow: hidden; background: var(--line); }
-.qapt__img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; border-radius: 0; filter: saturate(.55) brightness(1.04); transition: filter .25s var(--ease), transform .4s var(--ease); }
-.qapt:hover .qapt__img { filter: saturate(.85) brightness(1.02); }
-.qapt.is-on .qapt__img { filter: none; }
-.qapt__tick { position: absolute; top: 8px; left: 8px; width: 26px; height: 26px; border-radius: 999px; display: grid; place-items: center; background: rgba(255, 255, 255, .88); border: 1.5px solid rgba(31, 41, 38, .35); color: transparent; transition: background-color .2s var(--ease), border-color .2s var(--ease); }
+.qapt__h { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 16px; min-height: 72px; padding: 14px 16px; cursor: pointer; }
+.qapt__t { display: grid; gap: 2px; min-width: 0; }
+.qapt__n { font-family: var(--display); font-weight: 600; font-size: var(--fs-18); line-height: 1.25; color: var(--ink); }
+.qapt__cap { margin: 0; font-size: var(--fs-14); line-height: 1.45; color: var(--ink-2); white-space: normal; text-wrap: pretty; }
+.qapt__tick { width: 24px; height: 24px; flex: none; border-radius: 6px; display: grid; place-items: center; background: #fff; border: 1.5px solid #8FA7A0; color: transparent; transition: background-color .2s var(--ease), border-color .2s var(--ease); }
+.qapt:hover .qapt__tick { border-color: var(--accent); }
 .qapt__tick svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
 .qapt.is-on .qapt__tick { background: var(--accent); border-color: var(--accent); color: #fff; }
-.qapt__t { display: grid; gap: 3px; padding: 12px 14px; min-width: 0; }
-.qapt__n { font-family: var(--display); font-weight: 600; font-size: var(--fs-18); line-height: 1.2; color: var(--ink); }
-.qapt__cap { margin: 0; font-size: var(--fs-14); line-height: 1.4; color: var(--ink-2); white-space: normal; text-wrap: pretty; }
-.qapt__pick { margin-top: 4px; font-size: var(--fs-14); font-weight: 600; color: var(--accent); }
-.qapt__b { display: grid; gap: 12px; margin: 0; padding: 4px 14px 14px; border: 0; }
+.qapt__b { display: grid; gap: 12px; margin: 0 16px; padding: 14px 0 16px; border-top: 1px solid var(--line); }
 .qapt__r { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: var(--fs-16); color: var(--ink); }
 .qround button { width: 40px; height: 40px; background: #fff; border: 1px solid var(--line-2); }
 .qapt__kb { display: grid; gap: 8px; }
 .qapt__kb > span { font-size: var(--fs-16); color: var(--ink); }
 .qapt__kids { display: flex; flex-wrap: wrap; justify-content: flex-start; align-items: center; gap: 8px; }
-.qkid { display: inline-flex; align-items: center; gap: 2px; padding-right: 2px; border: 1px solid var(--line-2); border-radius: 999px; background: #fff; }
-.qkid select { height: 38px; min-width: 0; border: 0; border-radius: 999px; background-color: transparent; padding: 0 28px 0 14px; background-position: calc(100% - 16px) 17px, calc(100% - 11px) 17px; }
+.qkid { display: inline-flex; align-items: center; gap: 2px; padding-right: 2px; border: 1px solid var(--line-2); border-radius: 10px; background: #fff; }
+.qkid select { height: 38px; min-width: 0; border: 0; border-radius: 10px; background-color: transparent; padding: 0 28px 0 12px; background-position: calc(100% - 16px) 17px, calc(100% - 11px) 17px; }
 .qkid__x { width: 32px; height: 32px; font-size: 18px; }
 .qadd { height: 40px; }
-/* asztal: 3 kártya egymás mellett, kép felül, „Kiválasztom” alul — egyforma magasság */
 @container (min-width: 880px) {
-  .qapt__h { grid-template-columns: 1fr; grid-template-rows: auto 1fr; align-items: start; flex: 1; min-height: 0; }
-  .qapt__media { aspect-ratio: 5 / 2; align-self: auto; }
-  .qapt__tick { top: 10px; left: auto; right: 10px; width: 30px; height: 30px; }
-  .qapt__t { padding: 12px 16px 14px; height: 100%; grid-template-rows: auto auto 1fr; }
-  .qapt__pick { align-self: end; margin-top: 12px; display: grid; place-items: center; height: 40px; border: 1px solid #B9D3CB; border-radius: 999px; background: #fff; }
-  .qapt:hover .qapt__pick { border-color: var(--accent); }
-  .qapt__b { padding: 0 16px 16px; }
+  .calc__aptlist { gap: 12px; }
+  .qapt__h { align-items: start; min-height: 0; padding: 16px 18px; }
 }
-@media (prefers-reduced-motion: reduce) { .qapt, .qapt__img, .qapt__tick { transition: none; } }
-.qapt__tick { border-color: rgba(31, 41, 38, .55); box-shadow: 0 1px 4px rgba(0, 0, 0, .18); }
+@media (prefers-reduced-motion: reduce) { .qapt, .qapt__tick { transition: none; } }
