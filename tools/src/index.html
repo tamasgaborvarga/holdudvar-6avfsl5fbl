@@ -295,7 +295,7 @@
       </div>
       <div class="prices__table reveal">
         <!-- Árak: a CRM 2027-es PRIVÁT ára (Szállás.hu ár −8%), fejenként = a 2 fős ár fele. Holdfény: a 3. főtől fejenként az alapár 40%-a (= a táblázati ár −20%). Forrás: CRM Árak fül, 2026-12-15. -->
-        <table class="ptable" role="table">
+        <table class="ptable" role="table" id="ptable">
           <caption class="ptable__cap"><span lang="hu">Ft / fő / éj</span><span lang="en">HUF / person / night</span></caption>
           <thead role="rowgroup">
             <tr role="row">
@@ -306,53 +306,53 @@
             </tr>
           </thead>
           <tbody role="rowgroup">
-            <tr role="row">
+            <tr role="row" data-m="4">
               <th scope="row" role="rowheader"><span lang="hu"><span class="mo-l">Április</span><span class="mo-s" aria-hidden="true">ÁPR</span></span><span lang="en"><span class="mo-l">April</span><span class="mo-s" aria-hidden="true">APR</span></span></th>
-              <td role="cell"><span lang="hu">9 200</span><span lang="en">9,200</span></td>
-              <td role="cell"><span lang="hu">9 200</span><span lang="en">9,200</span></td>
-              <td role="cell"><span lang="hu">10 100</span><span lang="en">10,100</span></td>
+              <td role="cell" data-apt="Telihold"><span lang="hu">9 200</span><span lang="en">9,200</span></td>
+              <td role="cell" data-apt="Félhold"><span lang="hu">9 200</span><span lang="en">9,200</span></td>
+              <td role="cell" data-apt="Holdfény"><span lang="hu">10 100</span><span lang="en">10,100</span></td>
             </tr>
-            <tr role="row">
+            <tr role="row" data-m="5">
               <th scope="row" role="rowheader"><span lang="hu"><span class="mo-l">Május</span><span class="mo-s" aria-hidden="true">MÁJ</span></span><span lang="en"><span class="mo-l">May</span><span class="mo-s" aria-hidden="true">MAY</span></span></th>
-              <td role="cell"><span lang="hu">10 100</span><span lang="en">10,100</span></td>
-              <td role="cell"><span lang="hu">10 100</span><span lang="en">10,100</span></td>
-              <td role="cell"><span lang="hu">11 050</span><span lang="en">11,050</span></td>
+              <td role="cell" data-apt="Telihold"><span lang="hu">10 100</span><span lang="en">10,100</span></td>
+              <td role="cell" data-apt="Félhold"><span lang="hu">10 100</span><span lang="en">10,100</span></td>
+              <td role="cell" data-apt="Holdfény"><span lang="hu">11 050</span><span lang="en">11,050</span></td>
             </tr>
-            <tr role="row">
+            <tr role="row" data-m="6">
               <th scope="row" role="rowheader"><span lang="hu"><span class="mo-l">Június</span><span class="mo-s" aria-hidden="true">JÚN</span></span><span lang="en"><span class="mo-l">June</span><span class="mo-s" aria-hidden="true">JUN</span></span></th>
-              <td role="cell"><span lang="hu">11 050</span><span lang="en">11,050</span></td>
-              <td role="cell"><span lang="hu">11 050</span><span lang="en">11,050</span></td>
-              <td role="cell"><span lang="hu">11 950</span><span lang="en">11,950</span></td>
+              <td role="cell" data-apt="Telihold"><span lang="hu">11 050</span><span lang="en">11,050</span></td>
+              <td role="cell" data-apt="Félhold"><span lang="hu">11 050</span><span lang="en">11,050</span></td>
+              <td role="cell" data-apt="Holdfény"><span lang="hu">11 950</span><span lang="en">11,950</span></td>
             </tr>
-            <tr role="row">
+            <tr role="row" data-m="7">
               <th scope="row" role="rowheader"><span lang="hu"><span class="mo-l">Július</span><span class="mo-s" aria-hidden="true">JÚL</span></span><span lang="en"><span class="mo-l">July</span><span class="mo-s" aria-hidden="true">JUL</span></span></th>
-              <td role="cell"><span lang="hu">12 400</span><span lang="en">12,400</span></td>
-              <td role="cell"><span lang="hu">12 400</span><span lang="en">12,400</span></td>
-              <td role="cell"><span lang="hu">13 350</span><span lang="en">13,350</span></td>
+              <td role="cell" data-apt="Telihold"><span lang="hu">12 400</span><span lang="en">12,400</span></td>
+              <td role="cell" data-apt="Félhold"><span lang="hu">12 400</span><span lang="en">12,400</span></td>
+              <td role="cell" data-apt="Holdfény"><span lang="hu">13 350</span><span lang="en">13,350</span></td>
             </tr>
-            <tr role="row">
+            <tr role="row" data-m="8">
               <th scope="row" role="rowheader"><span lang="hu"><span class="mo-l">Augusztus</span><span class="mo-s" aria-hidden="true">AUG</span></span><span lang="en"><span class="mo-l">August</span><span class="mo-s" aria-hidden="true">AUG</span></span></th>
-              <td role="cell"><span lang="hu">12 400</span><span lang="en">12,400</span></td>
-              <td role="cell"><span lang="hu">12 400</span><span lang="en">12,400</span></td>
-              <td role="cell"><span lang="hu">13 350</span><span lang="en">13,350</span></td>
+              <td role="cell" data-apt="Telihold"><span lang="hu">12 400</span><span lang="en">12,400</span></td>
+              <td role="cell" data-apt="Félhold"><span lang="hu">12 400</span><span lang="en">12,400</span></td>
+              <td role="cell" data-apt="Holdfény"><span lang="hu">13 350</span><span lang="en">13,350</span></td>
             </tr>
-            <tr role="row">
+            <tr role="row" data-m="9">
               <th scope="row" role="rowheader"><span lang="hu"><span class="mo-l">Szeptember</span><span class="mo-s" aria-hidden="true">SZEP</span></span><span lang="en"><span class="mo-l">September</span><span class="mo-s" aria-hidden="true">SEP</span></span></th>
-              <td role="cell"><span lang="hu">11 050</span><span lang="en">11,050</span></td>
-              <td role="cell"><span lang="hu">11 050</span><span lang="en">11,050</span></td>
-              <td role="cell"><span lang="hu">11 950</span><span lang="en">11,950</span></td>
+              <td role="cell" data-apt="Telihold"><span lang="hu">11 050</span><span lang="en">11,050</span></td>
+              <td role="cell" data-apt="Félhold"><span lang="hu">11 050</span><span lang="en">11,050</span></td>
+              <td role="cell" data-apt="Holdfény"><span lang="hu">11 950</span><span lang="en">11,950</span></td>
             </tr>
-            <tr role="row">
+            <tr role="row" data-m="10">
               <th scope="row" role="rowheader"><span lang="hu"><span class="mo-l">Október</span><span class="mo-s" aria-hidden="true">OKT</span></span><span lang="en"><span class="mo-l">October</span><span class="mo-s" aria-hidden="true">OCT</span></span></th>
-              <td role="cell"><span lang="hu">9 200</span><span lang="en">9,200</span></td>
-              <td role="cell"><span lang="hu">9 200</span><span lang="en">9,200</span></td>
-              <td role="cell"><span lang="hu">10 100</span><span lang="en">10,100</span></td>
+              <td role="cell" data-apt="Telihold"><span lang="hu">9 200</span><span lang="en">9,200</span></td>
+              <td role="cell" data-apt="Félhold"><span lang="hu">9 200</span><span lang="en">9,200</span></td>
+              <td role="cell" data-apt="Holdfény"><span lang="hu">10 100</span><span lang="en">10,100</span></td>
             </tr>
           </tbody>
         </table>
       </div>
-      <div class="pinfo reveal">
-          <p><span lang="hu"><span class="s">Az&nbsp;ár legalább 2&nbsp;fő esetén érvényes.</span><span class="s">A&nbsp;Holdfényben a&nbsp;harmadik vendégtől fejenként 20%-kal kevesebb az&nbsp;ár.</span><span class="s">2&nbsp;éves korig a&nbsp;gyermekek ingyen, 2&nbsp;és&nbsp;6&nbsp;év között fél áron szállnak meg.</span><span class="s">A&nbsp;legrövidebb foglalható időszak 2&nbsp;éjszaka.</span><span class="s">Az&nbsp;idegenforgalmi adó és&nbsp;a&nbsp;kisállat díja nincs az&nbsp;árban.</span><span class="s">Az&nbsp;előlegről, a&nbsp;lemondásról és&nbsp;a&nbsp;fizetésről a&nbsp;<a class="inline-link" href="gyik.html">gyakori kérdések</a> között olvashat.</span></span><span lang="en"><span class="s">Prices apply for&nbsp;at&nbsp;least 2&nbsp;guests.</span><span class="s">In&nbsp;Holdfény, each guest from the&nbsp;third onwards pays 20% less.</span><span class="s">Children under 2&nbsp;stay free, children aged 2–6&nbsp;pay&nbsp;half price.</span><span class="s">The minimum stay is&nbsp;2&nbsp;nights.</span><span class="s">The tourist tax and&nbsp;the pet fee are&nbsp;not included.</span><span class="s">For&nbsp;the deposit, cancellation and&nbsp;payment, see the&nbsp;<a class="inline-link" href="gyik.html">FAQ</a>.</span></span></p>
+      <div class="pinfo reveal" id="pinfo">
+          <p><span lang="hu"><span class="s">Az&nbsp;ár legalább 2&nbsp;fő esetén érvényes.</span><span class="s">A&nbsp;Holdfényben a&nbsp;harmadik vendégtől fejenként 20%-kal kevesebb az&nbsp;ár.</span><span class="s">2&nbsp;éves korig a&nbsp;gyermekek ingyen, 3&nbsp;és&nbsp;5&nbsp;év között fél áron szállnak meg.</span><span class="s">A&nbsp;legrövidebb foglalható időszak 2&nbsp;éjszaka.</span><span class="s">Legalább 90&nbsp;nappal az&nbsp;érkezés előtt foglalva 10%, legalább 60&nbsp;nappal előtte 5% kedvezményt adunk.</span><span class="s">Az&nbsp;idegenforgalmi adó és&nbsp;a&nbsp;kisállat díja nincs az&nbsp;árban.</span><span class="s">Az&nbsp;előlegről, a&nbsp;lemondásról és&nbsp;a&nbsp;fizetésről a&nbsp;<a class="inline-link" href="gyik.html">gyakori kérdések</a> között olvashat.</span></span><span lang="en"><span class="s">Prices apply for&nbsp;at&nbsp;least 2&nbsp;guests.</span><span class="s">In&nbsp;Holdfény, each guest from the&nbsp;third onwards pays 20% less.</span><span class="s">Children up to 2&nbsp;stay free, children aged 3–5&nbsp;pay&nbsp;half price.</span><span class="s">The minimum stay is&nbsp;2&nbsp;nights.</span><span class="s">Book at&nbsp;least 90&nbsp;days before arrival for 10% off, or at&nbsp;least 60&nbsp;days before for 5% off.</span><span class="s">The tourist tax and&nbsp;the pet fee are&nbsp;not included.</span><span class="s">For&nbsp;the deposit, cancellation and&nbsp;payment, see the&nbsp;<a class="inline-link" href="gyik.html">FAQ</a>.</span></span></p>
       </div>
 
       </div>
@@ -370,68 +370,21 @@
             <label for="c-depart"><span lang="hu">Távozás</span><span lang="en">Departure</span></label>
             <input id="c-depart" type="date">
           </div>
+          <div class="calc__meta field--full">
+            <p class="calc__nights"><span lang="hu">Éjszaka</span><span lang="en">Nights</span> <b id="c-nights">–</b></p>
+            <div class="calc__pets">
+              <span id="c-pets-l"><span lang="hu">Kisállat</span><span lang="en">Pets</span></span>
+              <div class="qstep" role="group" aria-labelledby="c-pets-l">
+                <button type="button" data-pets="-1" aria-label="Kevesebb kisállat" data-en-aria="Fewer pets">−</button><output id="c-pets" aria-live="polite">0</output><button type="button" data-pets="1" aria-label="Több kisállat" data-en-aria="More pets">+</button>
+              </div>
+            </div>
+          </div>
           <fieldset class="calc__apts field--full">
             <legend class="calc__step"><span lang="hu">Apartmanok és vendégek</span><span lang="en">Apartments and guests</span> <span class="opt"><span lang="hu">(több is választható)</span><span lang="en">(choose one or more)</span></span></legend>
-            <p class="calc__hint"><span lang="hu">2 év alatt a gyermekek ingyen, 2–6 év között fél áron szállnak meg.</span><span lang="en">Children under 2 stay free; children aged 2–6 pay half price.</span></p>
-            <div class="calc__apt">
-              <label class="check" for="c-on-telihold"><input type="checkbox" id="c-on-telihold" data-apt-on="Telihold" data-max="4" checked><span>Telihold <span class="calc__cap"><span lang="hu">max. 4 fő</span><span lang="en">up to 4</span></span></span></label>
-              <div class="calc__gs">
-                <div class="calc__g">
-                  <label for="c-ad-telihold"><span lang="hu">Felnőtt</span><span lang="en">Adults</span></label>
-                  <select id="c-ad-telihold" data-apt="Telihold" data-k="ad"></select>
-                </div>
-                <div class="calc__g">
-                  <label for="c-ch-telihold"><span lang="hu">2–6 év</span><span lang="en">Age 2–6</span></label>
-                  <select id="c-ch-telihold" data-apt="Telihold" data-k="ch"></select>
-                </div>
-                <div class="calc__g">
-                  <label for="c-in-telihold"><span lang="hu">0–2 év</span><span lang="en">Age 0–2</span></label>
-                  <select id="c-in-telihold" data-apt="Telihold" data-k="in"></select>
-                </div>
-              </div>
-            </div>
-            <div class="calc__apt">
-              <label class="check" for="c-on-felhold"><input type="checkbox" id="c-on-felhold" data-apt-on="Félhold" data-max="4"><span>Félhold <span class="calc__cap"><span lang="hu">max. 4 fő</span><span lang="en">up to 4</span></span></span></label>
-              <div class="calc__gs">
-                <div class="calc__g">
-                  <label for="c-ad-felhold"><span lang="hu">Felnőtt</span><span lang="en">Adults</span></label>
-                  <select id="c-ad-felhold" data-apt="Félhold" data-k="ad"></select>
-                </div>
-                <div class="calc__g">
-                  <label for="c-ch-felhold"><span lang="hu">2–6 év</span><span lang="en">Age 2–6</span></label>
-                  <select id="c-ch-felhold" data-apt="Félhold" data-k="ch"></select>
-                </div>
-                <div class="calc__g">
-                  <label for="c-in-felhold"><span lang="hu">0–2 év</span><span lang="en">Age 0–2</span></label>
-                  <select id="c-in-felhold" data-apt="Félhold" data-k="in"></select>
-                </div>
-              </div>
-            </div>
-            <div class="calc__apt">
-              <label class="check" for="c-on-holdfeny"><input type="checkbox" id="c-on-holdfeny" data-apt-on="Holdfény" data-max="6"><span>Holdfény <span class="calc__cap"><span lang="hu">max. 6 fő</span><span lang="en">up to 6</span></span></span></label>
-              <div class="calc__gs">
-                <div class="calc__g">
-                  <label for="c-ad-holdfeny"><span lang="hu">Felnőtt</span><span lang="en">Adults</span></label>
-                  <select id="c-ad-holdfeny" data-apt="Holdfény" data-k="ad"></select>
-                </div>
-                <div class="calc__g">
-                  <label for="c-ch-holdfeny"><span lang="hu">2–6 év</span><span lang="en">Age 2–6</span></label>
-                  <select id="c-ch-holdfeny" data-apt="Holdfény" data-k="ch"></select>
-                </div>
-                <div class="calc__g">
-                  <label for="c-in-holdfeny"><span lang="hu">0–2 év</span><span lang="en">Age 0–2</span></label>
-                  <select id="c-in-holdfeny" data-apt="Holdfény" data-k="in"></select>
-                </div>
-              </div>
-            </div>
+            <div class="calc__aptlist" id="c-apts"></div>
           </fieldset>
         </div>
-        <div class="calc__out" aria-live="polite">
-          <p class="calc__total" id="c-total"></p>
-          <p class="calc__detail" id="c-detail"></p>
-          <ul class="calc__lines" id="c-lines"></ul>
-          <p class="calc__msg" id="c-msg"></p>
-        </div>
+        <div class="calc__out" id="c-out" aria-live="polite"></div>
         <div class="calc__contact">
           <h4 class="calc__step"><span lang="hu">Ajánlatkérés</span><span lang="en">Request a quote</span></h4>
           <div class="field">
@@ -457,7 +410,7 @@
           </div>
         </div>
         <div class="calc__foot">
-          <div class="calc__foot-text"><p class="calc__confirm"><span lang="hu">Az ajánlatkérés nem végleges foglalás: visszajelzünk a szabad időpontokról, és ajánlatot küldünk.</span><span lang="en">A quote request is not a confirmed booking: we reply about availability and send an offer.</span></p><p class="calc__note"><span lang="hu">Tájékoztató összeg. Az idegenforgalmi adó (500&nbsp;Ft / fő / éj, 18 év felett) a helyszínen fizetendő, kisállat esetén 3&nbsp;000&nbsp;Ft / éj.</span><span lang="en">An estimate. Tourist tax (HUF 500 / person / night, over 18) is paid on site; pets HUF 3,000 / night.</span></p></div>
+          <div class="calc__foot-text"><p class="calc__confirm"><span lang="hu">Az ajánlatkérés nem végleges foglalás: visszajelzünk a szabad időpontokról, és ajánlatot küldünk.</span><span lang="en">A quote request is not a confirmed booking: we reply about availability and send an offer.</span></p><p class="calc__note"><span lang="hu">Tájékoztató összeg, a pontos árat ajánlatban küldjük el.</span><span lang="en">An estimate; we confirm the exact price in an offer.</span></p></div>
           <button class="btn btn--primary" type="submit"><span lang="hu">Ajánlatkérés elküldése</span><span lang="en">Send request</span></button>
         </div>
         <p class="form__status calc__status" id="f-status" role="status" aria-live="polite"></p>
@@ -466,7 +419,9 @@
           <a class="btn btn--secondary" id="f-gmail" href="https://mail.google.com/" target="_blank" rel="noopener"><span lang="hu">Megnyitás Gmailben</span><span lang="en">Open in Gmail</span></a>
         </div>
         <!-- HIÁNYZIK: űrlap-backend (pl. Web3Forms-kulcs) — most mailto-ra esik vissza, mint a v2-ben -->
-        <script type="application/json" id="price-data">{"szezon": {"4": "szel", "5": "majus", "6": "koz", "7": "csucs", "8": "csucs", "9": "koz", "10": "szel"}, "hetvege": [], "ifa": 500, "apt": {"Telihold": {"max": 4, "potagy": 0, "min": 2, "alap": {"csucs": {"hetvege": 24800, "hetkoznap": 24800}, "koz": {"hetvege": 22100, "hetkoznap": 22100}, "majus": {"hetvege": 20200, "hetkoznap": 20200}, "marc": {"hetvege": 22000, "hetkoznap": 18000}, "szel": {"hetvege": 18400, "hetkoznap": 18400}}, "felar": 0.5}, "Félhold": {"max": 4, "potagy": 0, "min": 2, "alap": {"csucs": {"hetvege": 24800, "hetkoznap": 24800}, "koz": {"hetvege": 22100, "hetkoznap": 22100}, "majus": {"hetvege": 20200, "hetkoznap": 20200}, "marc": {"hetvege": 22000, "hetkoznap": 18000}, "szel": {"hetvege": 18400, "hetkoznap": 18400}}, "felar": 0.5}, "Holdfény": {"max": 6, "potagy": 0, "min": 2, "alap": {"csucs": {"hetvege": 26700, "hetkoznap": 26700}, "koz": {"hetvege": 23900, "hetkoznap": 23900}, "majus": {"hetvege": 22100, "hetkoznap": 22100}, "marc": {"hetvege": 24000, "hetkoznap": 20000}, "szel": {"hetvege": 20200, "hetkoznap": 20200}}, "felar": 0.4}}}</script>
+        <script type="application/json" id="price-config">{"url":"https://kjakdcqnntsmfjexxjmv.supabase.co","key":"sb_publishable_0axSE8uZjF9ZYWioi_o_uA_3SjiZWT8","tenant":"764e2e8e-ca89-532d-a211-e6f586dc092c"}</script>
+        <!-- tartalék: a CRM árai 2026-12-15-én; élőben a public_prices függvény adata írja felül -->
+        <script type="application/json" id="price-fallback">{"rates":[{"to":"2027-04-30","from":"2027-04-01","label":"Április","price":20000,"channel":"szallas_hu","apartment":"Telihold","minNights":2},{"to":"2027-04-30","from":"2027-04-01","label":"Április","price":18400,"channel":"privat","apartment":"Telihold","minNights":2},{"to":"2027-05-31","from":"2027-05-01","label":"Május","price":22000,"channel":"szallas_hu","apartment":"Telihold","minNights":2},{"to":"2027-05-31","from":"2027-05-01","label":"Május","price":20200,"channel":"privat","apartment":"Telihold","minNights":2},{"to":"2027-06-30","from":"2027-06-01","label":"Június","price":22100,"channel":"privat","apartment":"Telihold","minNights":2},{"to":"2027-06-30","from":"2027-06-01","label":"Június","price":24000,"channel":"szallas_hu","apartment":"Telihold","minNights":2},{"to":"2027-08-31","from":"2027-07-01","label":"Július–augusztus","price":24800,"channel":"privat","apartment":"Telihold","minNights":2},{"to":"2027-08-31","from":"2027-07-01","label":"Július–augusztus","price":27000,"channel":"szallas_hu","apartment":"Telihold","minNights":2},{"to":"2027-09-30","from":"2027-09-01","label":"Szeptember","price":22100,"channel":"privat","apartment":"Telihold","minNights":2},{"to":"2027-09-30","from":"2027-09-01","label":"Szeptember","price":24000,"channel":"szallas_hu","apartment":"Telihold","minNights":2},{"to":"2027-10-31","from":"2027-10-01","label":"Október","price":18400,"channel":"privat","apartment":"Telihold","minNights":2},{"to":"2027-10-31","from":"2027-10-01","label":"Október","price":20000,"channel":"szallas_hu","apartment":"Telihold","minNights":2},{"to":"2027-04-30","from":"2027-04-01","label":"Április","price":20000,"channel":"szallas_hu","apartment":"Félhold","minNights":2},{"to":"2027-04-30","from":"2027-04-01","label":"Április","price":18400,"channel":"privat","apartment":"Félhold","minNights":2},{"to":"2027-05-31","from":"2027-05-01","label":"Május","price":20200,"channel":"privat","apartment":"Félhold","minNights":2},{"to":"2027-05-31","from":"2027-05-01","label":"Május","price":22000,"channel":"szallas_hu","apartment":"Félhold","minNights":2},{"to":"2027-06-30","from":"2027-06-01","label":"Június","price":22100,"channel":"privat","apartment":"Félhold","minNights":2},{"to":"2027-06-30","from":"2027-06-01","label":"Június","price":24000,"channel":"szallas_hu","apartment":"Félhold","minNights":2},{"to":"2027-08-31","from":"2027-07-01","label":"Július–augusztus","price":24800,"channel":"privat","apartment":"Félhold","minNights":2},{"to":"2027-08-31","from":"2027-07-01","label":"Július–augusztus","price":27000,"channel":"szallas_hu","apartment":"Félhold","minNights":2},{"to":"2027-09-30","from":"2027-09-01","label":"Szeptember","price":24000,"channel":"szallas_hu","apartment":"Félhold","minNights":2},{"to":"2027-09-30","from":"2027-09-01","label":"Szeptember","price":22100,"channel":"privat","apartment":"Félhold","minNights":2},{"to":"2027-10-31","from":"2027-10-01","label":"Október","price":20000,"channel":"szallas_hu","apartment":"Félhold","minNights":2},{"to":"2027-10-31","from":"2027-10-01","label":"Október","price":18400,"channel":"privat","apartment":"Félhold","minNights":2},{"to":"2027-04-30","from":"2027-04-01","label":"Április","price":22000,"channel":"szallas_hu","apartment":"Holdfény","minNights":2},{"to":"2027-04-30","from":"2027-04-01","label":"Április","price":20200,"channel":"privat","apartment":"Holdfény","minNights":2},{"to":"2027-05-31","from":"2027-05-01","label":"Május","price":24000,"channel":"szallas_hu","apartment":"Holdfény","minNights":2},{"to":"2027-05-31","from":"2027-05-01","label":"Május","price":22100,"channel":"privat","apartment":"Holdfény","minNights":2},{"to":"2027-06-30","from":"2027-06-01","label":"Június","price":26000,"channel":"szallas_hu","apartment":"Holdfény","minNights":2},{"to":"2027-06-30","from":"2027-06-01","label":"Június","price":23900,"channel":"privat","apartment":"Holdfény","minNights":2},{"to":"2027-08-31","from":"2027-07-01","label":"Július–augusztus","price":26700,"channel":"privat","apartment":"Holdfény","minNights":2},{"to":"2027-08-31","from":"2027-07-01","label":"Július–augusztus","price":29000,"channel":"szallas_hu","apartment":"Holdfény","minNights":2},{"to":"2027-09-30","from":"2027-09-01","label":"Szeptember","price":26000,"channel":"szallas_hu","apartment":"Holdfény","minNights":2},{"to":"2027-09-30","from":"2027-09-01","label":"Szeptember","price":23900,"channel":"privat","apartment":"Holdfény","minNights":2},{"to":"2027-10-31","from":"2027-10-01","label":"Október","price":22000,"channel":"szallas_hu","apartment":"Holdfény","minNights":2},{"to":"2027-10-31","from":"2027-10-01","label":"Október","price":20200,"channel":"privat","apartment":"Holdfény","minNights":2}],"rules":{},"apartments":[{"name":"Telihold","capacity":4},{"name":"Félhold","capacity":4},{"name":"Holdfény","capacity":6}]}</script>
       </form>
     </div>
   </section>
