@@ -16,9 +16,9 @@
   var root = document.documentElement;
   var DAY = 86400000;
   var T = {
-    hu: { booked: 'Foglalt', free: 'Szabad', wd: ['H', 'K', 'Sze', 'Cs', 'P', 'Szo', 'V'], loc: 'hu-HU' },
-    en: { booked: 'Booked', free: 'Free', wd: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'], loc: 'en-GB' },
-    de: { booked: 'Belegt', free: 'Frei', wd: ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'], loc: 'de-DE' }
+    hu: { closed: function (y) { return 'Zárva tartunk. Nyitás: ' + y + '. március 1.'; }, booked: 'Foglalt', free: 'Szabad', wd: ['H', 'K', 'Sze', 'Cs', 'P', 'Szo', 'V'], loc: 'hu-HU' },
+    en: { closed: function (y) { return 'Closed for the season. Reopening on 1 March ' + y + '.'; }, booked: 'Booked', free: 'Free', wd: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'], loc: 'en-GB' },
+    de: { closed: function (y) { return 'Saisonpause. Wir öffnen wieder am 1. März ' + y + '.'; }, booked: 'Belegt', free: 'Frei', wd: ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'], loc: 'de-DE' }
   };
   function lang() { var l = root.getAttribute('data-lang') || root.lang; return l === 'en' || l === 'de' ? l : 'hu'; }
   function dayNum(y, m, d) { return Math.round(Date.UTC(y, m, d) / DAY); }
@@ -28,6 +28,10 @@
   var today = dayNum(now.getFullYear(), now.getMonth(), now.getDate());
   var base = now.getFullYear() * 12 + now.getMonth();   // az első megjelenített hónap
   var LAST = 23;                                         // a függvény 24 hónapot ad vissza
+  // nyitvatartás: március 1. – október 31. (0-tól számolt hónapok); a zárt hónapok egy „Zárva” sorrá vonódnak össze,
+  // hogy a naptár télen ne mutasson mindent szabadnak
+  var OPEN_FROM = 2, OPEN_TO = 9;
+  function isClosed(m) { return m < OPEN_FROM || m > OPEN_TO; }
 
   var apts = [], booked = {};
   var keyEl = document.createElement('p'); keyEl.className = 'avail__key'; monthsEl.before(keyEl);
@@ -46,12 +50,31 @@
     return l === 'de' ? d + '. ' + mon : d + ' ' + mon;
   }
 
+  function hasBooking(y, m, nd) {
+    for (var d = 1; d <= nd; d++) { var dn = dayNum(y, m, d); if (dn < today) continue;
+      for (var a in booked) if (booked[a][dn]) return true; }
+    return false;
+  }
+
   function build() {
     var L = T[lang()], html = '';
     html += '<thead><tr><th scope="col"><span class="sr-only">&nbsp;</span></th>' +
       apts.map(function (n) { return '<th scope="col">' + esc(n) + '</th>'; }).join('') + '</tr></thead><tbody>';
     for (var k = 0; k <= LAST; k++) {
       var idx = base + k, y = Math.floor(idx / 12), m = idx % 12, nd = new Date(Date.UTC(y, m + 1, 0)).getUTCDate();
+      if (isClosed(m) && !hasBooking(y, m, nd)) {
+        // egymást követő zárt hónapok egy blokkban (pl. 2026. december – 2027. február)
+        var k2 = k;
+        while (k2 < LAST) { var n = base + k2 + 1, ny = Math.floor(n / 12), nm = n % 12;
+          if (!isClosed(nm) || hasBooking(ny, nm, new Date(Date.UTC(ny, nm + 1, 0)).getUTCDate())) break; k2++; }
+        var ei = base + k2, ey = Math.floor(ei / 12), em = ei % 12;
+        var lbl = monthName(y, m) + (k2 > k ? ' – ' + monthName(ey, em) : '');
+        var openY = em > OPEN_TO ? ey + 1 : ey;
+        html += '<tr class="avail__mrow" data-label="' + esc(lbl) + '"><th colspan="' + (apts.length + 1) + '" scope="colgroup">' + esc(lbl) + '</th></tr>' +
+          '<tr class="avail__closed"><td colspan="' + (apts.length + 1) + '">' + esc(L.closed(openY)) + '</td></tr>';
+        k = k2;
+        continue;
+      }
       html += '<tr class="avail__mrow" data-label="' + esc(monthName(y, m)) + '"><th colspan="' + (apts.length + 1) + '" scope="colgroup">' + esc(monthName(y, m)) + '</th></tr>';
       for (var d = 1; d <= nd; d++) {
         var dn = dayNum(y, m, d);
