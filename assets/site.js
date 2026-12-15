@@ -316,7 +316,7 @@
         order: 'A távozás az érkezés utáni nap vagy később legyen.', past: 'Az érkezés nem lehet múltbeli nap.',
         min: function (n) { return 'Legalább ' + n + ' éjszakára fogadunk vendégeket.'; }, over: function (a, n, c) { return a + ': ' + n + ' vendég, a férőhely ' + c + ' fő.'; },
         closed: 'Április 1. és október 31. között vagyunk nyitva.', offer: 'Erre az időszakra az árat ajánlatban küldjük el.',
-        szWas: 'Szállás.hu-n ugyanez:', saveP: function (v) { return 'Ön ' + v + '-ot spórol'; }, free: 'szabad', busy: 'erre az időszakra foglalt', earlyC: function (p) { return 'Korai foglalás −' + p + '%'; }, grand: 'Végösszeg', sum: 'Összesen' },
+        szWas: 'Szállás.hu-n:', cheaper: function (v) { return v + '-tal olcsóbb, mint a Szállás.hu-n'; }, direct: 'közvetlenül nálunk', freeN: function (n) { return 'Mintha ' + (n === 1 ? 'egy' : n) + ' éjszakát ingyen kapna'; }, msgSz: 'Szállás.hu-n ugyanez: ', free: 'szabad', busy: 'erre az időszakra foglalt', earlyC: function (p) { return 'Korai foglalás −' + p + '%'; }, grand: 'Végösszeg', sum: 'Összesen' },
       en: { ad: 'Adults', kids: 'Children', addKid: '+ Child', yrs: ' yrs', cap: function (n) { return 'up to ' + n; },
         lessAd: 'Fewer adults', moreAd: 'More adults', delKid: 'Remove child', kidAge: 'Age of child',
         price: 'Your price when booking direct', night: ' nights', guest: ' guests',
@@ -331,7 +331,7 @@
         order: 'Departure must be at least one day after arrival.', past: 'Arrival cannot be in the past.',
         min: function (n) { return 'The minimum stay is ' + n + ' nights.'; }, over: function (a, n, c) { return a + ': ' + n + ' guests, it sleeps ' + c + '.'; },
         closed: 'We are open from 1 April to 31 October.', offer: 'For these dates we send the price in an offer.',
-        szWas: 'Same stay on Szállás.hu:', saveP: function (v) { return 'You save ' + v; }, free: 'available', busy: 'booked on these dates', earlyC: function (p) { return 'Early booking −' + p + '%'; }, grand: 'Total price', sum: 'Total' },
+        szWas: 'On Szállás.hu:', cheaper: function (v) { return v + ' less than on Szállás.hu'; }, direct: 'booking direct with us', freeN: function (n) { return n === 1 ? 'Like getting one night free' : 'Like getting ' + n + ' nights free'; }, msgSz: 'Same stay on Szállás.hu: ', free: 'available', busy: 'booked on these dates', earlyC: function (p) { return 'Early booking −' + p + '%'; }, grand: 'Total price', sum: 'Total' },
       de: { ad: 'Erwachsene', kids: 'Kinder', addKid: '+ Kind', yrs: ' Jahre', cap: function (n) { return 'max. ' + n + ' Pers.'; },
         lessAd: 'Weniger Erwachsene', moreAd: 'Mehr Erwachsene', delKid: 'Kind entfernen', kidAge: 'Alter des Kindes',
         price: 'Ihr Preis bei Direktbuchung', night: ' Nächte', guest: ' Gäste',
@@ -346,7 +346,7 @@
         order: 'Die Abreise muss mindestens einen Tag nach der Anreise liegen.', past: 'Die Anreise kann nicht in der Vergangenheit liegen.',
         min: function (n) { return 'Der Mindestaufenthalt beträgt ' + n + ' Nächte.'; }, over: function (a, n, c) { return a + ': ' + n + ' Gäste, Platz für ' + c + '.'; },
         closed: 'Wir haben vom 1. April bis 31. Oktober geöffnet.', offer: 'Für diesen Zeitraum senden wir den Preis in einem Angebot.',
-        szWas: 'Derselbe Aufenthalt auf Szállás.hu:', saveP: function (v) { return 'Sie sparen ' + v; }, free: 'frei', busy: 'in diesem Zeitraum belegt', earlyC: function (p) { return 'Frühbucher −' + p + '\u00a0%'; }, grand: 'Gesamtpreis', sum: 'Summe' }
+        szWas: 'Auf Szállás.hu:', cheaper: function (v) { return v + ' günstiger als auf Szállás.hu'; }, direct: 'bei Direktbuchung', freeN: function (n) { return n === 1 ? 'Als bekämen Sie eine Nacht geschenkt' : 'Als bekämen Sie ' + n + ' Nächte geschenkt'; }, msgSz: 'Derselbe Aufenthalt auf Szállás.hu: ', free: 'frei', busy: 'in diesem Zeitraum belegt', earlyC: function (p) { return 'Frühbucher −' + p + '\u00a0%'; }, grand: 'Gesamtpreis', sum: 'Summe' }
     };
     var ICK = '<svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>';
 
@@ -390,12 +390,15 @@
     };
 
     var ageOpts = function (age) { var h = '', m = CT[lang()]; for (var i = 0; i < 18; i++) h += '<option value="' + i + '"' + (i === age ? ' selected' : '') + '>' + i + m.yrs + '</option>'; return h; };
+    // kis bélyegkép az apartmankártyán (az apartman-szakasz első fotója)
+    var IMGP = (function () { var l = document.querySelector('link[href*="styles.css"]'); return l ? l.getAttribute('href').replace(/styles\.css.*$/, 'img/') : 'assets/img/'; })();
+    var THUMB = { 'Telihold': 'telihold-terasz', 'Félhold': 'felhold-nappali', 'Holdfény': 'holdfeny-nappali' };
     var renderApts = function () {
       var m = CT[lang()];
       aptBox.innerHTML = APTS.map(function (a) {
         var s = Q.a[a.name], n = s.adults + s.kids.length, id = 'c-on-' + a.name.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
         return '<div class="qapt' + (s.on ? ' is-on' : '') + '" data-apt="' + esc(a.name) + '">' +
-          '<label class="qapt__h" for="' + id + '"><input type="checkbox" id="' + id + '" data-act="on"' + (s.on ? ' checked' : '') + '><span class="qapt__n">' + esc(a.name) + '</span><span class="qapt__cap">' + m.cap(a.capacity) + '</span></label>' +
+          '<label class="qapt__h" for="' + id + '"><input type="checkbox" id="' + id + '" data-act="on"' + (s.on ? ' checked' : '') + '>' + (THUMB[a.name] ? '<img class="qapt__img" src="' + IMGP + THUMB[a.name] + '-480.webp" width="48" height="48" alt="" loading="lazy" decoding="async">' : '') + '<span class="qapt__n">' + esc(a.name) + '</span><span class="qapt__cap">' + m.cap(a.capacity) + '</span></label>' +
           (s.on ? '<div class="qapt__b">' +
             '<div class="qapt__r"><span>' + m.ad + '</span><div class="qround"><button type="button" data-act="adm" aria-label="' + m.lessAd + '"' + (s.adults <= 1 ? ' disabled' : '') + '>−</button><output>' + s.adults + '</output><button type="button" data-act="adp" aria-label="' + m.moreAd + '"' + (n >= a.capacity ? ' disabled' : '') + '>+</button></div></div>' +
             '<div class="qapt__r qapt__r--kids"><span>' + m.kids + '</span><div class="qapt__kids">' +
@@ -481,7 +484,9 @@
       // Szállás.hu ugyanerre (a CRM Szállás.hu ársávjaiból, kb. ezresre kerekítve); csak ha drágább, mint nálunk
       var szT = isFinite(rawSz) ? Math.round(rawSz * (ePct && R.eSz ? 1 - ePct / 100 : 1) / 1000) * 1000 : 0;
       var save = szT > total ? szT - total : 0;
-      last.saving = save;
+      last.saving = save; last.sz = szT;
+      // ha a megtakarítás eléri egy átlagos éjszaka árát: „mintha n éjszakát ingyen kapna”
+      var freeN = save && nights.length ? Math.floor(save / (total / nights.length)) : 0;
       var ben = [];
       if (ePct) ben.push(m.earlyB(ePct, ePct === R.e1p ? R.e1d : R.e2d));
       ben.push(m.dep(fmt(Math.round(total * 0.2))));
@@ -495,9 +500,12 @@
       out.innerHTML =
         '<div class="qleft">' + (chips ? '<div class="qchips">' + chips + '</div>' : '') +
         '<div class="qres">' +
-          '<p class="calc__k">' + m.price + '</p>' +
-          '<p class="calc__total">' + fmt(total) + '</p>' +
-          (save >= 1000 ? '<p class="qcmp"><span>' + m.szWas + ' <s>' + fmt(szT) + '</s></span><b class="qsave">' + m.saveP(fmt(save)) + '</b></p>' : '') +
+          (save >= 1000
+            ? '<p class="qhead">' + m.cheaper(fmt(save)) + '</p>' +
+              '<p class="qwas">' + m.szWas + ' <s>' + fmt(szT) + '</s></p>' +
+              '<p class="calc__total">' + fmt(total) + ' <span class="qdir">' + m.direct + '</span></p>' +
+              (freeN >= 1 ? '<p class="qfree">' + m.freeN(freeN) + '</p>' : '')
+            : '<p class="calc__k">' + m.price + '</p><p class="calc__total">' + fmt(total) + '</p>') +
           '<p class="calc__detail">' + (res.length > 1 ? res.length + ' apartman · ' : '') + nights.length + m.night + ' · ' + guests + m.guest + '</p>' +
           '<ul class="calc__ben">' + ben.map(function (b) { return '<li>' + ICK + '<span>' + esc(b) + '</span></li>'; }).join('') + '</ul>' +
         '</div></div>' +
@@ -542,13 +550,13 @@
         var pets = Q.pets ? [(L === 'en' ? 'Pets: ' : L === 'de' ? 'Haustiere: ' : 'Kisállat: ') + Q.pets] : [];
         if (L === 'en') {
           t = ['I would like to enquire about the following stay:', '', 'Dates: ' + range(cIn.value, cOut.value) + ' (' + n + ' nights)'].concat(apts, pets)
-            .concat(['Estimated price: ' + (last.total ? fmt(last.total) : 'please send an offer'), '', 'Could you let me know whether these dates are available?']).join('\n');
+            .concat(['Estimated price: ' + (last.total ? fmt(last.total) : 'please send an offer')].concat(last.saving ? [CT[L].msgSz + fmt(last.sz)] : []).concat(['', 'Could you let me know whether these dates are available?'])).join('\n');
         } else if (L === 'de') {
           t = ['Ich möchte mich nach folgendem Aufenthalt erkundigen:', '', 'Zeitraum: ' + range(cIn.value, cOut.value) + ' (' + n + ' Nächte)'].concat(apts, pets)
-            .concat(['Geschätzter Preis: ' + (last.total ? fmt(last.total) : 'bitte senden Sie mir ein Angebot'), '', 'Bitte teilen Sie mir mit, ob die Termine frei sind.']).join('\n');
+            .concat(['Geschätzter Preis: ' + (last.total ? fmt(last.total) : 'bitte senden Sie mir ein Angebot')].concat(last.saving ? [CT[L].msgSz + fmt(last.sz)] : []).concat(['', 'Bitte teilen Sie mir mit, ob die Termine frei sind.'])).join('\n');
         } else {
           t = ['Az alábbi időpontra szeretnék érdeklődni:', '', 'Időszak: ' + range(cIn.value, cOut.value) + ' (' + n + ' éjszaka)'].concat(apts, pets)
-            .concat(['Becsült szállásdíj: ' + (last.total ? fmt(last.total) : 'ajánlatban kérem'), '', 'Kérem, jelezzék, hogy szabad-e az időpont.']).join('\n');
+            .concat(['Becsült szállásdíj: ' + (last.total ? fmt(last.total) : 'ajánlatban kérem')].concat(last.saving ? [CT[L].msgSz + fmt(last.sz)] : []).concat(['', 'Kérem, jelezzék, hogy szabad-e az időpont.'])).join('\n');
         }
       }
       autoMsg = t.replace(/ /g, ' ');

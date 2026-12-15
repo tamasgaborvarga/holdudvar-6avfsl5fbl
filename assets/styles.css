@@ -1684,3 +1684,36 @@ a, button, summary, select, label { touch-action: manipulation; }
   .qleft { position: sticky; top: calc(var(--header-h) + var(--s3)); }
   .qtab .qgrp:first-child th { padding-top: 0; }
 }
+/* összehasonlítás hangsúlyosabban (2026-12-15): horgonyár → saját ár, megtakarítás a kártya címében */
+.qhead { margin: 0; font-family: var(--display); font-weight: 700; font-size: clamp(20px, 3.4cqi, 24px); line-height: 1.2; letter-spacing: -0.01em; color: var(--accent); text-wrap: balance; }
+.qwas { margin: 12px 0 0; font-size: var(--fs-16); color: var(--muted); }
+.qwas s { color: var(--ink-2); text-decoration-thickness: 1.5px; text-decoration-color: #A8432F; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.qres .qwas + .calc__total { margin-top: 2px; }
+.qdir { display: inline-block; font-family: var(--sans); font-size: var(--fs-16); font-weight: 500; letter-spacing: 0; color: var(--ink-2); vertical-align: middle; }
+.qfree { display: inline-flex; margin: 10px 0 0; padding: 6px 14px; border-radius: 999px; background: var(--accent); color: #F4F1EA; font-weight: 600; font-size: 15px; }
+.hero__deal { margin: var(--s2) 0 0; font-size: var(--fs-16); font-weight: 600; }
+.hero__deal a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: var(--accent); text-decoration: none; }
+.hero__deal a:hover span { text-decoration: underline; text-underline-offset: 3px; }
+.hero__deal .ic { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.prices__deal { margin-top: var(--s3); padding: 16px 20px; border: 1px solid #B9D3CB; border-radius: 16px; background: #E6F0EC; max-width: 620px; }
+.prices__deal p { margin: 0; font-size: var(--fs-16); color: var(--ink); }
+.prices__deal .prices__deal-h { font-family: var(--display); font-weight: 700; font-size: var(--fs-20, 20px); color: var(--accent); margin-bottom: 4px; }
+/* apartmankártyák: bélyegkép + tömörebb (2026-12-15) */
+.calc > .calc__terms { grid-column: 1 / -1; }
+.calc__aptlist { gap: 10px; }
+.qapt { padding: 8px 12px; border-radius: 14px; }
+.qapt__h { gap: 10px; }
+.qapt__img { width: 48px; height: 48px; flex: none; border-radius: 10px; object-fit: cover; }
+.qapt__h input { width: 20px; height: 20px; }
+.qapt__b { gap: 4px; margin-top: 6px; padding-top: 8px; border-top: 1px solid rgba(31, 90, 82, .18); }
+.qapt__r { gap: 10px; }
+.qround button { width: 40px; height: 40px; }
+.qapt__r--kids { flex-wrap: wrap; }
+.qkid select, .qkid__x, .qadd { height: 40px; }
+.qkid__x { width: 40px; }
+@container (max-width: 520px) {
+  .qapt__r--kids { flex-direction: row; align-items: center; }
+  .qapt__r--kids > span { line-height: 40px; }
+  .qapt__kids { justify-content: flex-end; }
+}
+.calc__aptlist { align-items: start; }
