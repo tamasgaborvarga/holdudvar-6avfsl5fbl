@@ -325,19 +325,19 @@
         pick: 'Válassza ki az érkezés és a távozás napját.', order: 'A távozás az érkezés utáni nap vagy később legyen.', past: 'Az érkezés nem lehet múltbeli nap.',
         extra: 'Nincs benne: idegenforgalmi adó (500 Ft / fő / éj, 18 év felett) és kisállat esetén 3\u00a0000 Ft / éj. Ezeket a helyszínen kérjük.',
         min: 'Legalább 2 éjszakára fogadunk vendégeket.', one: 'Egy vendég esetén az árat ajánlatban küldjük el.',
-        march: 'Márciusi éjszakákra az árat ajánlatban küldjük el.', closed: 'Március 1. és október 31. között vagyunk nyitva.' },
+        march: 'Márciusi éjszakákra az árat ajánlatban küldjük el.', closed: 'Április 1. és október 31. között vagyunk nyitva.' },
       en: { night: ' nights', guest: ' guests', ad: 'adults', ch: 'children (2–6)', inf: 'children (0–2)', apts: ' apartments', pp: 'on average ', ppn: ' per person per night',
         none: 'Choose at least one apartment.',
         pick: 'Choose your arrival and departure dates.', order: 'Departure must be at least one day after arrival.', past: 'Arrival cannot be in the past.',
         extra: 'Not included: tourist tax (HUF 500 per person per night, over 18) and, with a pet, HUF 3,000 per night. Both are paid on site.',
         min: 'The minimum stay is 2 nights.', one: 'For one guest in an apartment we send the price in an offer.',
-        march: 'For nights in March we send the price in an offer.', closed: 'We are open from 1 March to 31 October.' },
+        march: 'For nights in March we send the price in an offer.', closed: 'We are open from 1 April to 31 October.' },
       de: { night: ' Nächte', guest: ' Gäste', ad: 'Erwachsene', ch: 'Kinder (2–6 Jahre)', inf: 'Kinder (0–2 Jahre)', apts: ' Apartments', pp: 'durchschnittlich ', ppn: ' pro Person und Nacht',
         none: 'Bitte wählen Sie mindestens ein Apartment.',
         pick: 'Bitte wählen Sie An- und Abreisetag.', order: 'Die Abreise muss mindestens einen Tag nach der Anreise liegen.', past: 'Die Anreise kann nicht in der Vergangenheit liegen.',
         extra: 'Nicht enthalten: Ortstaxe (500\u00a0HUF pro Person und Nacht, ab 18 Jahren) und bei Haustieren 3.000\u00a0HUF pro Nacht. Beides wird vor Ort bezahlt.',
         min: 'Der Mindestaufenthalt beträgt 2 Nächte.', one: 'Bei nur einem Gast pro Apartment senden wir den Preis in einem Angebot.',
-        march: 'Für Nächte im März senden wir den Preis in einem Angebot.', closed: 'Wir haben vom 1. März bis 31. Oktober geöffnet.' }
+        march: 'Für Nächte im März senden wir den Preis in einem Angebot.', closed: 'Wir haben vom 1. April bis 31. Oktober geöffnet.' }
     };
     var chosen = function () {
       return ons.filter(function (c) { return c.checked; }).map(function (c) {
@@ -378,7 +378,7 @@
       list.forEach(function (x) { x.sum = 0; guests += x.ad + x.ch + x.inf; });
       for (var d = new Date(start); d < end; d.setDate(d.getDate() + 1)) {
         var mo = d.getMonth() + 1, sz = D.szezon[mo];
-        if (!sz) { if (mo === 3) march = true; else closed = true; continue; }
+        if (!sz) { closed = true; continue; }
         var we = D.hetvege.indexOf(d.getDay()) > -1;
         list.forEach(function (x) { var a = D.apt[x.name]; x.sum += nightly(a, a.alap[sz][we ? 'hetvege' : 'hetkoznap'], x); });
         n++;

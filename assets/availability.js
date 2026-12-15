@@ -16,9 +16,9 @@
   var root = document.documentElement;
   var DAY = 86400000;
   var T = {
-    hu: { closed: function (y) { return 'Zárva tartunk. Nyitás: ' + y + '. március 1.'; }, booked: 'Foglalt', free: 'Szabad', wd: ['H', 'K', 'Sze', 'Cs', 'P', 'Szo', 'V'], loc: 'hu-HU' },
-    en: { closed: function (y) { return 'Closed for the season. Reopening on 1 March ' + y + '.'; }, booked: 'Booked', free: 'Free', wd: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'], loc: 'en-GB' },
-    de: { closed: function (y) { return 'Saisonpause. Wir öffnen wieder am 1. März ' + y + '.'; }, booked: 'Belegt', free: 'Frei', wd: ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'], loc: 'de-DE' }
+    hu: { closed: function (y) { return 'Zárva tartunk. Nyitás: ' + y + '. április 1.'; }, booked: 'Foglalt', free: 'Szabad', wd: ['H', 'K', 'Sze', 'Cs', 'P', 'Szo', 'V'], loc: 'hu-HU' },
+    en: { closed: function (y) { return 'Closed for the season. Reopening on 1 April ' + y + '.'; }, booked: 'Booked', free: 'Free', wd: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'], loc: 'en-GB' },
+    de: { closed: function (y) { return 'Saisonpause. Wir öffnen wieder am 1. April ' + y + '.'; }, booked: 'Belegt', free: 'Frei', wd: ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'], loc: 'de-DE' }
   };
   function lang() { var l = root.getAttribute('data-lang') || root.lang; return l === 'en' || l === 'de' ? l : 'hu'; }
   function dayNum(y, m, d) { return Math.round(Date.UTC(y, m, d) / DAY); }
@@ -28,9 +28,9 @@
   var today = dayNum(now.getFullYear(), now.getMonth(), now.getDate());
   var base = now.getFullYear() * 12 + now.getMonth();   // az első megjelenített hónap
   var LAST = 23;                                         // a függvény 24 hónapot ad vissza
-  // nyitvatartás: március 1. – október 31. (0-tól számolt hónapok); a zárt hónapok egy „Zárva” sorrá vonódnak össze,
+  // nyitvatartás: április 1. – október 31. (0-tól számolt hónapok); a zárt hónapok egy „Zárva” sorrá vonódnak össze,
   // hogy a naptár télen ne mutasson mindent szabadnak
-  var OPEN_FROM = 2, OPEN_TO = 9;
+  var OPEN_FROM = 3, OPEN_TO = 9;
   function isClosed(m) { return m < OPEN_FROM || m > OPEN_TO; }
 
   var apts = [], booked = {};

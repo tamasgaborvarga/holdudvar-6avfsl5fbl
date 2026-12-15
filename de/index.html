@@ -37,7 +37,7 @@
 <link rel="preload" as="font" type="font/woff2" href="../assets/fonts/inter-latin.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="../assets/fonts/inter-latin-ext.woff2" crossorigin>
 <link rel="stylesheet" href="../assets/fonts.css">
-<link rel="stylesheet" href="../assets/styles.css?v=zs15">
+<link rel="stylesheet" href="../assets/styles.css?v=zs15b">
 <link rel="preload" as="image" href="../assets/img/homlokzat-1600.webp" imagesrcset="../assets/img/homlokzat-480.webp 480w, ../assets/img/homlokzat-800.webp 800w, ../assets/img/homlokzat-1600.webp 1672w" imagesizes="(max-width: 960px) 100vw, 46vw">
 <script type="application/ld+json">
 {
@@ -218,7 +218,7 @@
         </div>
         <p class="hero__place">
           <span class="ico-line hero__addr"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg><span class="nowrap">5350 Tiszafüred, Igari&nbsp;út&nbsp;21.</span></span>
-          <span class="ico-line"><svg class="ic" aria-hidden="true"><use href="#i-cal"/></svg><span class="nowrap">Geöffnet vom 1. März bis 31. Oktober</span></span>
+          <span class="ico-line"><svg class="ic" aria-hidden="true"><use href="#i-cal"/></svg><span class="nowrap">Geöffnet vom 1. April bis 31. Oktober</span></span>
         </p>
       </div>
       <div class="hero__media hc">
@@ -419,7 +419,7 @@
         </p>
       </div>
       <div class="prices__table reveal">
-        <!-- ELLENŐRIZENDŐ: a számok a CRM arak.json 2027-es JAVASLATÁBÓL jönnek (jovahagyva: false), ott 2 fős apartmanárként; itt a 2 fős ár fele áll fejenként, minden további főre is (pótágy-felár nincs, user döntése 2026-12-02). 1 fős ár nincs a forrásban. Hétvégi felár nincs (user döntése, 2026-12-02), a hétköznapi sáv áll — élesítés előtt a családnak jóvá kell hagynia. Március (9/9/10 e Ft) a user kérésére az áprilisnál kb. 10%-kal olcsóbb (2026-12-06), család még nem hagyta jóvá. -->
+        <!-- ELLENŐRIZENDŐ: a számok a CRM arak.json 2027-es JAVASLATÁBÓL jönnek (jovahagyva: false), ott 2 fős apartmanárként; itt a 2 fős ár fele áll fejenként, minden további főre is (pótágy-felár nincs, user döntése 2026-12-02). 1 fős ár nincs a forrásban. Hétvégi felár nincs (user döntése, 2026-12-02), a hétköznapi sáv áll — élesítés előtt a családnak jóvá kell hagynia. Nyitás április 1. (user, 2026-12-15) — a márciusi sor kivéve. -->
         <table class="ptable" role="table">
           <caption class="ptable__cap">HUF / Person / Nacht</caption>
           <thead role="rowgroup">
@@ -431,12 +431,6 @@
             </tr>
           </thead>
           <tbody role="rowgroup">
-            <tr role="row">
-              <th scope="row" role="rowheader"><span class="mo-l">März</span><span class="mo-s" aria-hidden="true">MÄR</span></th>
-              <td role="cell">9.000</td>
-              <td role="cell">9.000</td>
-              <td role="cell">10.000</td>
-            </tr>
             <tr role="row">
               <th scope="row" role="rowheader"><span class="mo-l">April</span><span class="mo-s" aria-hidden="true">APR</span></th>
               <td role="cell">10.000</td>
@@ -597,7 +591,7 @@
           <a class="btn btn--secondary" id="f-gmail" href="https://mail.google.com/" target="_blank" rel="noopener">In Gmail öffnen</a>
         </div>
         <!-- HIÁNYZIK: űrlap-backend (pl. Web3Forms-kulcs) — most mailto-ra esik vissza, mint a v2-ben -->
-        <script type="application/json" id="price-data">{"szezon": {"3": "marc", "4": "szel", "5": "majus", "6": "koz", "7": "csucs", "8": "csucs", "9": "koz", "10": "szel"}, "hetvege": [], "ifa": 500, "apt": {"Telihold": {"max": 4, "potagy": 0, "min": 2, "alap": {"csucs": {"hetvege": 32000, "hetkoznap": 27000}, "koz": {"hetvege": 28000, "hetkoznap": 24000}, "majus": {"hetvege": 26000, "hetkoznap": 22000}, "marc": {"hetvege": 22000, "hetkoznap": 18000}, "szel": {"hetvege": 24000, "hetkoznap": 20000}}}, "Félhold": {"max": 4, "potagy": 0, "min": 2, "alap": {"csucs": {"hetvege": 32000, "hetkoznap": 27000}, "koz": {"hetvege": 28000, "hetkoznap": 24000}, "majus": {"hetvege": 26000, "hetkoznap": 22000}, "marc": {"hetvege": 22000, "hetkoznap": 18000}, "szel": {"hetvege": 24000, "hetkoznap": 20000}}}, "Holdfény": {"max": 6, "potagy": 0, "min": 2, "alap": {"csucs": {"hetvege": 34000, "hetkoznap": 29000}, "koz": {"hetvege": 30000, "hetkoznap": 26000}, "majus": {"hetvege": 28000, "hetkoznap": 24000}, "marc": {"hetvege": 24000, "hetkoznap": 20000}, "szel": {"hetvege": 26000, "hetkoznap": 22000}}}}}</script>
+        <script type="application/json" id="price-data">{"szezon": {"4": "szel", "5": "majus", "6": "koz", "7": "csucs", "8": "csucs", "9": "koz", "10": "szel"}, "hetvege": [], "ifa": 500, "apt": {"Telihold": {"max": 4, "potagy": 0, "min": 2, "alap": {"csucs": {"hetvege": 32000, "hetkoznap": 27000}, "koz": {"hetvege": 28000, "hetkoznap": 24000}, "majus": {"hetvege": 26000, "hetkoznap": 22000}, "marc": {"hetvege": 22000, "hetkoznap": 18000}, "szel": {"hetvege": 24000, "hetkoznap": 20000}}}, "Félhold": {"max": 4, "potagy": 0, "min": 2, "alap": {"csucs": {"hetvege": 32000, "hetkoznap": 27000}, "koz": {"hetvege": 28000, "hetkoznap": 24000}, "majus": {"hetvege": 26000, "hetkoznap": 22000}, "marc": {"hetvege": 22000, "hetkoznap": 18000}, "szel": {"hetvege": 24000, "hetkoznap": 20000}}}, "Holdfény": {"max": 6, "potagy": 0, "min": 2, "alap": {"csucs": {"hetvege": 34000, "hetkoznap": 29000}, "koz": {"hetvege": 30000, "hetkoznap": 26000}, "majus": {"hetvege": 28000, "hetkoznap": 24000}, "marc": {"hetvege": 24000, "hetkoznap": 20000}, "szel": {"hetvege": 26000, "hetkoznap": 22000}}}}}</script>
       </form>
     </div>
   </section>
@@ -742,7 +736,7 @@
           <div><dt class="dt-ic"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg>Telefon</dt><dd><a href="tel:+36202589544">+36&nbsp;20&nbsp;258&nbsp;9544</a></dd></div>
           <div><dt class="dt-ic"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg>E-mail</dt><dd><a href="mailto:holdudvartiszato@gmail.com">holdudvartiszato@gmail.com</a></dd></div>
           <div><dt class="dt-ic"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg>Anschrift</dt><dd><span class="nowrap">5350 Tiszafüred,</span> <span class="nowrap">Igari út 21.</span></dd></div>
-          <div><dt class="dt-ic"><svg class="ic" aria-hidden="true"><use href="#i-cal"/></svg>Saison</dt><dd>1. März – 31. Oktober</dd></div>
+          <div><dt class="dt-ic"><svg class="ic" aria-hidden="true"><use href="#i-cal"/></svg>Saison</dt><dd>1. April – 31. Oktober</dd></div>
         </dl>
         <a class="btn btn--primary contact__route" href="https://www.google.com/maps/search/?api=1&amp;query=Tiszaf%C3%BCred%20Igari%20%C3%BAt%2021" target="_blank" rel="noopener">Anfahrt<span aria-hidden="true">↗</span></a>
       </aside>
@@ -838,6 +832,6 @@
 </dialog>
 <!-- NAGYITO:END -->
 
-<script src="../assets/site.js?v=zs15" defer></script>
+<script src="../assets/site.js?v=zs15b" defer></script>
 </body>
 </html>
