@@ -495,13 +495,14 @@
             <label for="c-depart">Távozás</label>
             <input id="c-depart" type="date">
           </div>
-          <div class="calc__meta field--full">
-            <p class="calc__nights">Éjszaka <b id="c-nights">–</b></p>
-            <div class="calc__pets">
-              <span id="c-pets-l">Kisállat</span>
-              <div class="qstep" role="group" aria-labelledby="c-pets-l">
-                <button type="button" data-pets="-1" aria-label="Kevesebb kisállat">−</button><output id="c-pets" aria-live="polite">0</output><button type="button" data-pets="1" aria-label="Több kisállat">+</button>
-              </div>
+          <div class="field calc__nf">
+            <span class="calc__lbl">Éjszaka</span>
+            <b id="c-nights">–</b>
+          </div>
+          <div class="field calc__pets">
+            <span class="calc__lbl" id="c-pets-l">Kisállat</span>
+            <div class="qstep" role="group" aria-labelledby="c-pets-l">
+              <button type="button" data-pets="-1" aria-label="Kevesebb kisállat">−</button><output id="c-pets" aria-live="polite">0</output><button type="button" data-pets="1" aria-label="Több kisállat">+</button>
             </div>
           </div>
           <fieldset class="calc__apts field--full">

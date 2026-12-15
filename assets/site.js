@@ -315,7 +315,8 @@
         loading: 'Árak betöltése…', none: 'Válasszon legalább egy apartmant.', pick: 'Válassza ki az érkezés és a távozás napját.',
         order: 'A távozás az érkezés utáni nap vagy később legyen.', past: 'Az érkezés nem lehet múltbeli nap.',
         min: function (n) { return 'Legalább ' + n + ' éjszakára fogadunk vendégeket.'; }, over: function (a, n, c) { return a + ': ' + n + ' vendég, a férőhely ' + c + ' fő.'; },
-        closed: 'Április 1. és október 31. között vagyunk nyitva.', offer: 'Erre az időszakra az árat ajánlatban küldjük el.' },
+        closed: 'Április 1. és október 31. között vagyunk nyitva.', offer: 'Erre az időszakra az árat ajánlatban küldjük el.',
+        free: 'szabad', busy: 'erre az időszakra foglalt', earlyC: function (p) { return 'Korai foglalás −' + p + '%'; }, grand: 'Mindösszesen', sum: 'Összesen' },
       en: { ad: 'Adults', kids: 'Children', addKid: '+ Child', yrs: ' yrs', cap: function (n) { return 'up to ' + n; },
         lessAd: 'Fewer adults', moreAd: 'More adults', delKid: 'Remove child', kidAge: 'Age of child',
         price: 'Your price when booking direct', night: ' nights', guest: ' guests',
@@ -329,7 +330,8 @@
         loading: 'Loading prices…', none: 'Choose at least one apartment.', pick: 'Choose your arrival and departure dates.',
         order: 'Departure must be at least one day after arrival.', past: 'Arrival cannot be in the past.',
         min: function (n) { return 'The minimum stay is ' + n + ' nights.'; }, over: function (a, n, c) { return a + ': ' + n + ' guests, it sleeps ' + c + '.'; },
-        closed: 'We are open from 1 April to 31 October.', offer: 'For these dates we send the price in an offer.' },
+        closed: 'We are open from 1 April to 31 October.', offer: 'For these dates we send the price in an offer.',
+        free: 'available', busy: 'booked on these dates', earlyC: function (p) { return 'Early booking −' + p + '%'; }, grand: 'Grand total', sum: 'Total' },
       de: { ad: 'Erwachsene', kids: 'Kinder', addKid: '+ Kind', yrs: ' Jahre', cap: function (n) { return 'max. ' + n + ' Pers.'; },
         lessAd: 'Weniger Erwachsene', moreAd: 'Mehr Erwachsene', delKid: 'Kind entfernen', kidAge: 'Alter des Kindes',
         price: 'Ihr Preis bei Direktbuchung', night: ' Nächte', guest: ' Gäste',
@@ -343,7 +345,8 @@
         loading: 'Preise werden geladen…', none: 'Bitte wählen Sie mindestens ein Apartment.', pick: 'Bitte wählen Sie An- und Abreisetag.',
         order: 'Die Abreise muss mindestens einen Tag nach der Anreise liegen.', past: 'Die Anreise kann nicht in der Vergangenheit liegen.',
         min: function (n) { return 'Der Mindestaufenthalt beträgt ' + n + ' Nächte.'; }, over: function (a, n, c) { return a + ': ' + n + ' Gäste, Platz für ' + c + '.'; },
-        closed: 'Wir haben vom 1. April bis 31. Oktober geöffnet.', offer: 'Für diesen Zeitraum senden wir den Preis in einem Angebot.' }
+        closed: 'Wir haben vom 1. April bis 31. Oktober geöffnet.', offer: 'Für diesen Zeitraum senden wir den Preis in einem Angebot.',
+        free: 'frei', busy: 'in diesem Zeitraum belegt', earlyC: function (p) { return 'Frühbucher −' + p + '\u00a0%'; }, grand: 'Gesamtsumme', sum: 'Summe' }
     };
     var ICK = '<svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>';
 
@@ -391,13 +394,13 @@
       var m = CT[lang()];
       aptBox.innerHTML = APTS.map(function (a) {
         var s = Q.a[a.name], n = s.adults + s.kids.length, id = 'c-on-' + a.name.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
-        return '<div class="calc__apt' + (s.on ? ' is-on' : ' is-off') + '" data-apt="' + esc(a.name) + '">' +
-          '<label class="check" for="' + id + '"><input type="checkbox" id="' + id + '" data-act="on"' + (s.on ? ' checked' : '') + '><span>' + esc(a.name) + ' <span class="calc__cap">' + m.cap(a.capacity) + '</span></span></label>' +
-          (s.on ? '<div class="calc__gs">' +
-            '<div class="calc__row"><span class="calc__rl">' + m.ad + '</span><div class="qstep"><button type="button" data-act="adm" aria-label="' + m.lessAd + '"' + (s.adults <= 1 ? ' disabled' : '') + '>−</button><output>' + s.adults + '</output><button type="button" data-act="adp" aria-label="' + m.moreAd + '"' + (n >= a.capacity ? ' disabled' : '') + '>+</button></div></div>' +
-            '<div class="calc__row calc__row--kids"><span class="calc__rl">' + m.kids + '</span><div class="calc__kids">' +
-              s.kids.map(function (age, i) { return '<span class="calc__kid"><select data-act="kage" data-i="' + i + '" aria-label="' + m.kidAge + '">' + ageOpts(age) + '</select><button type="button" data-act="kdel" data-i="' + i + '" aria-label="' + m.delKid + '">×</button></span>'; }).join('') +
-              '<button type="button" class="calc__addkid" data-act="kadd"' + (n >= a.capacity ? ' disabled' : '') + '>' + m.addKid + '</button></div></div>' +
+        return '<div class="qapt' + (s.on ? ' is-on' : '') + '" data-apt="' + esc(a.name) + '">' +
+          '<label class="qapt__h" for="' + id + '"><input type="checkbox" id="' + id + '" data-act="on"' + (s.on ? ' checked' : '') + '><span class="qapt__n">' + esc(a.name) + '</span><span class="qapt__cap">' + m.cap(a.capacity) + '</span></label>' +
+          (s.on ? '<div class="qapt__b">' +
+            '<div class="qapt__r"><span>' + m.ad + '</span><div class="qround"><button type="button" data-act="adm" aria-label="' + m.lessAd + '"' + (s.adults <= 1 ? ' disabled' : '') + '>−</button><output>' + s.adults + '</output><button type="button" data-act="adp" aria-label="' + m.moreAd + '"' + (n >= a.capacity ? ' disabled' : '') + '>+</button></div></div>' +
+            '<div class="qapt__r qapt__r--kids"><span>' + m.kids + '</span><div class="qapt__kids">' +
+              s.kids.map(function (age, i) { return '<span class="qkid"><select data-act="kage" data-i="' + i + '" aria-label="' + m.kidAge + '">' + ageOpts(age) + '</select><button type="button" class="qkid__x" data-act="kdel" data-i="' + i + '" aria-label="' + m.delKid + '">×</button></span>'; }).join('') +
+              '<button type="button" class="qadd" data-act="kadd"' + (n >= a.capacity ? ' disabled' : '') + '>' + m.addKid + '</button></div></div>' +
           '</div>' : '') + '</div>';
       }).join('');
     };
@@ -427,6 +430,9 @@
       b.addEventListener('click', function () { Q.pets = Math.max(0, Math.min(4, Q.pets + +b.getAttribute('data-pets'))); petOut.textContent = Q.pets; renderCalc(); });
     });
 
+    // szabad / foglalt címke a naptár nyilvános adatából (public_availability)
+    var BUSY = null;
+    var busyFor = function (apt, arr, dep) { return (BUSY || []).some(function (b) { return b.apartment === apt && b.arrival < dep && b.departure > arr; }); };
     var chosen = function () { return APTS.filter(function (a) { return Q.a[a.name].on; }).map(function (a) { var s = Q.a[a.name]; return { name: a.name, cap: a.capacity, ad: s.adults, kids: s.kids.slice() }; }); };
     var last = { total: 0, nights: 0, err: '', block: false, sums: {}, saving: 0, early: 0 };
     var loaded = false;
@@ -462,13 +468,13 @@
         var p = r.p, sub = p.total;
         rawP += p.total; rawSz += r.sz.missing.length ? NaN : r.sz.total;
         guests += r.x.ad + r.x.kids.length;
-        if (res.length > 1) rows += '<tr class="qgrp"><th colspan="2">' + esc(r.x.name) + '</th></tr>';
-        p.order.forEach(function (k) { var l = p.lines[k]; rows += row(esc(l.label) + ' <small>' + m.nN(l.n) + '</small>', l.sum ? fmt(l.sum) : '0'); });
+        rows += '<tr class="qgrp"><th colspan="2">' + esc(r.x.name) + ' <span>' + esc(who(r.x)) + ' · ' + m.nN(nights.length) + '</span></th></tr>';
+        p.order.forEach(function (k) { var l = p.lines[k]; rows += row(esc(l.label) + '<small>' + m.nN(l.n) + '</small>', l.sum ? fmt(l.sum) : '0'); });
         // végösszeg lefelé kerek ezresre; korai kedvezménynél a kerekítés a kedvezménybe olvad (egy kerek sor)
         var fin = Math.floor((sub - (ePct ? sub * ePct / 100 : 0)) / 1000) * 1000;
         if (ePct) rows += row(m.early(ePct), fmt(fin - sub), 'is-minus');
         else if (sub - fin >= 1) rows += row(m.round, fmt(fin - sub), 'is-minus');
-        if (res.length > 1) rows += row(esc(r.x.name) + ' ' + m.total, fmt(fin), 'qsub');
+        rows += row(esc(r.x.name) + ' ' + m.total, fmt(fin), 'qsub');
         last.sums[r.x.name] = fin; total += fin;
       });
       last.total = total; last.early = ePct;
@@ -481,15 +487,21 @@
       ben.push(m.dep(fmt(Math.round(total * 0.2))));
       var ifaP = 0; list.forEach(function (x) { ifaP += x.ad + x.kids.filter(function (a) { return a >= R.ifaAge; }).length; });
       var ifaT = ifaP * nights.length * R.ifa, petT = Q.pets * nights.length * R.pet, ons = '';
-      if (R.ifa && ifaP) ons += '<li><span>' + m.ifa + '<small>' + m.ifaW(ifaP, nights.length, fmt(R.ifa)) + '</small></span><b>' + fmt(ifaT) + '</b></li>';
-      if (R.pet && Q.pets) ons += '<li><span>' + m.pet + '<small>' + m.petW(Q.pets, nights.length, fmt(R.pet)) + '</small></span><b>' + fmt(petT) + '</b></li>';
+      if (R.ifa && ifaP) ons += '<li><span>' + m.ifa + '</span><span>' + m.ifaW(ifaP, nights.length, fmt(R.ifa)) + '</span><b>' + fmt(ifaT) + '</b></li>';
+      if (R.pet && Q.pets) ons += '<li><span>' + m.pet + '</span><span>' + m.petW(Q.pets, nights.length, fmt(R.pet)) + '</span><b>' + fmt(petT) + '</b></li>';
+      if (ons) ons += '<li class="qons__t"><span>' + m.sum + '</span><span></span><b>' + fmt(ifaT + petT) + '</b></li>';
+      var chips = BUSY ? list.map(function (x) { var b = busyFor(x.name, cIn.value, cOut.value); return '<span class="qchip ' + (b ? 'is-busy' : 'is-free') + '"><b>' + esc(x.name) + '</b> ' + (b ? m.busy : m.free) + '</span>'; }).join('') : '';
+      if (ePct) chips += '<span class="qchip is-info"><b>' + m.earlyC(ePct) + '</b></span>';
       out.innerHTML =
-        '<p class="calc__k">' + m.price + '</p>' +
-        '<p class="calc__total">' + fmt(total) + '</p>' +
-        '<p class="calc__detail">' + (res.length > 1 ? res.length + ' apartman · ' : '') + nights.length + m.night + ' · ' + guests + m.guest + '</p>' +
-        '<ul class="calc__ben">' + ben.map(function (b) { return '<li>' + ICK + '<span>' + esc(b) + '</span></li>'; }).join('') + '</ul>' +
-        '<table class="calc__tab"><tbody>' + rows + '</tbody></table>' +
-        (ons ? '<div class="calc__ons"><p>' + m.onsite + '</p><ul>' + ons + '</ul></div>' : '');
+        (chips ? '<div class="qchips">' + chips + '</div>' : '') +
+        '<div class="qres">' +
+          '<p class="calc__k">' + m.price + '</p>' +
+          '<p class="calc__total">' + fmt(total) + '</p>' +
+          '<p class="calc__detail">' + (res.length > 1 ? res.length + ' apartman · ' : '') + nights.length + m.night + ' · ' + guests + m.guest + '</p>' +
+          '<ul class="calc__ben">' + ben.map(function (b) { return '<li>' + ICK + '<span>' + esc(b) + '</span></li>'; }).join('') + '</ul>' +
+        '</div>' +
+        '<table class="qtab"><tbody>' + rows + '<tr class="qtot"><td>' + m.grand + '</td><td>' + fmt(total) + '</td></tr></tbody></table>' +
+        (ons ? '<div class="qons"><p>' + m.onsite + '</p><ul>' + ons + '</ul></div>' : '');
       if (lang() !== 'hu') out.querySelector('.calc__detail').textContent = (res.length > 1 ? res.length + (lang() === 'de' ? ' Apartments · ' : ' apartments · ') : '') + nights.length + m.night + ' · ' + guests + m.guest;
     };
 
@@ -585,6 +597,11 @@
         .then(function (d) { clearTimeout(to); if (d && Array.isArray(d.rates) && d.rates.length) { useData(d); fillTable(); renderApts(); renderCalc(); } })
         .catch(function () { clearTimeout(to); })
         .then(function () { loaded = true; });
+      fetch(PCFG.url + '/rest/v1/rpc/public_availability', {
+        method: 'POST', headers: { apikey: PCFG.key, Authorization: 'Bearer ' + PCFG.key, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ p_tenant: PCFG.tenant })
+      }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+        .then(function (rows) { if (Array.isArray(rows)) { BUSY = rows; renderCalc(); } }).catch(function () {});
     } else loaded = true;
     loaded = true;
     window.holdudvarCalc = function () {

@@ -495,13 +495,14 @@
             <label for="c-depart">Departure</label>
             <input id="c-depart" type="date">
           </div>
-          <div class="calc__meta field--full">
-            <p class="calc__nights">Nights <b id="c-nights">–</b></p>
-            <div class="calc__pets">
-              <span id="c-pets-l">Pets</span>
-              <div class="qstep" role="group" aria-labelledby="c-pets-l">
-                <button type="button" data-pets="-1" aria-label="Fewer pets">−</button><output id="c-pets" aria-live="polite">0</output><button type="button" data-pets="1" aria-label="More pets">+</button>
-              </div>
+          <div class="field calc__nf">
+            <span class="calc__lbl">Nights</span>
+            <b id="c-nights">–</b>
+          </div>
+          <div class="field calc__pets">
+            <span class="calc__lbl" id="c-pets-l">Pets</span>
+            <div class="qstep" role="group" aria-labelledby="c-pets-l">
+              <button type="button" data-pets="-1" aria-label="Fewer pets">−</button><output id="c-pets" aria-live="polite">0</output><button type="button" data-pets="1" aria-label="More pets">+</button>
             </div>
           </div>
           <fieldset class="calc__apts field--full">

@@ -370,13 +370,14 @@
             <label for="c-depart"><span lang="hu">Távozás</span><span lang="en">Departure</span></label>
             <input id="c-depart" type="date">
           </div>
-          <div class="calc__meta field--full">
-            <p class="calc__nights"><span lang="hu">Éjszaka</span><span lang="en">Nights</span> <b id="c-nights">–</b></p>
-            <div class="calc__pets">
-              <span id="c-pets-l"><span lang="hu">Kisállat</span><span lang="en">Pets</span></span>
-              <div class="qstep" role="group" aria-labelledby="c-pets-l">
-                <button type="button" data-pets="-1" aria-label="Kevesebb kisállat" data-en-aria="Fewer pets">−</button><output id="c-pets" aria-live="polite">0</output><button type="button" data-pets="1" aria-label="Több kisállat" data-en-aria="More pets">+</button>
-              </div>
+          <div class="field calc__nf">
+            <span class="calc__lbl"><span lang="hu">Éjszaka</span><span lang="en">Nights</span></span>
+            <b id="c-nights">–</b>
+          </div>
+          <div class="field calc__pets">
+            <span class="calc__lbl" id="c-pets-l"><span lang="hu">Kisállat</span><span lang="en">Pets</span></span>
+            <div class="qstep" role="group" aria-labelledby="c-pets-l">
+              <button type="button" data-pets="-1" aria-label="Kevesebb kisállat" data-en-aria="Fewer pets">−</button><output id="c-pets" aria-live="polite">0</output><button type="button" data-pets="1" aria-label="Több kisállat" data-en-aria="More pets">+</button>
             </div>
           </div>
           <fieldset class="calc__apts field--full">

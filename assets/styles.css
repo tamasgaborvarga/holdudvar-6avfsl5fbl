@@ -1585,52 +1585,84 @@ a, button, summary, select, label { touch-action: manipulation; }
 .avail__grid tr.avail__closed td { height: auto; padding: 18px 16px; border-left: 0; background: var(--bg); text-align: center; font-size: var(--fs-14); color: var(--ink-2); }
 @media (min-width: 721px) { .avail__grid tr.avail__closed td { padding: 22px 20px; font-size: var(--fs-16); } }
 
-/* ===== kalkulátor v2 (CRM-logika, 2026-12-15) ===== */
-.calc__meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s2) var(--s4); }
-.calc__nights { margin: 0; font-size: var(--fs-16); color: var(--ink-2); }
-.calc__nights b { margin-left: 6px; font-family: var(--display); font-weight: 600; font-size: var(--fs-18); color: var(--ink); font-variant-numeric: tabular-nums; }
-.calc__pets { display: flex; align-items: center; gap: 12px; font-size: var(--fs-16); color: var(--ink-2); }
-.qstep { display: inline-flex; align-items: center; border: 1px solid var(--field); border-radius: var(--r-btn); background: var(--field-bg, var(--bg)); }
-.qstep button { appearance: none; width: 44px; height: 44px; border: 0; background: transparent; color: var(--ink); font: 500 20px/1 var(--sans); cursor: pointer; border-radius: var(--r-btn); }
-.qstep button:hover:not(:disabled) { color: var(--accent); }
-.qstep button:disabled { color: var(--muted); opacity: .45; cursor: default; }
-.qstep button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-.qstep output { min-width: 28px; text-align: center; font: 600 var(--fs-16)/1 var(--sans); color: var(--ink); font-variant-numeric: tabular-nums; }
-.calc__aptlist { display: grid; }
-.calc__apt { grid-template-columns: 1fr; align-items: start; }
-.calc__apt .calc__gs { display: grid; grid-template-columns: 1fr; gap: 10px; }
-.calc__row { display: flex; align-items: center; justify-content: space-between; gap: var(--s2); }
-.calc__row--kids { align-items: flex-start; }
-.calc__rl { font-size: var(--fs-16); color: var(--ink-2); min-height: 44px; display: flex; align-items: center; }
-.calc__kids { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
-.calc__kid { display: inline-flex; align-items: center; gap: 2px; }
-.calc__kid select { width: auto !important; min-width: 104px; }
-.calc__kid button { appearance: none; width: 44px; height: 44px; border: 0; background: transparent; color: var(--muted); font: 400 22px/1 var(--sans); cursor: pointer; border-radius: var(--r-btn); }
-.calc__kid button:hover { color: var(--ink); }
-.calc__addkid { appearance: none; height: 44px; padding: 0 16px; border: 1px dashed var(--field); border-radius: var(--r-btn); background: transparent; color: var(--accent); font: 500 var(--fs-14)/1 var(--sans); cursor: pointer; }
-.calc__addkid:hover:not(:disabled) { border-style: solid; }
-.calc__addkid:disabled { color: var(--muted); opacity: .5; cursor: default; }
-.calc__kid button:focus-visible, .calc__addkid:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-.calc__k { margin: 0 0 4px; font-size: var(--fs-14); font-weight: 500; color: var(--ink-2); }
-.calc__ben { list-style: none; margin: var(--s3) 0 0; padding: 0; display: grid; gap: 8px; }
-.calc__ben li { display: flex; gap: 10px; align-items: flex-start; font-size: var(--fs-15, 15px); line-height: 1.45; color: var(--ink); text-wrap: pretty; }
+/* ===== kalkulátor v3 — a CRM Ajánlat-kalkulátorának felépítése, a weboldal színeivel (2026-12-15) ===== */
+.calc { container-type: inline-size; }
+.calc__out { grid-column: 1 / -1 !important; border-left: 0; padding-left: 0; min-height: 0; display: grid; gap: var(--s3); }
+.calc__out:empty { display: none; }
+.calc__lbl { font-size: var(--fs-14); font-weight: 500; color: var(--ink); }
+.calc__nf, .calc__pets { display: grid; gap: 6px; align-content: start; }
+.calc__nf b { font-family: var(--display); font-weight: 600; font-size: var(--fs-24); line-height: 44px; color: var(--ink); font-variant-numeric: tabular-nums; }
+@container (min-width: 600px) { .calc__form { grid-template-columns: 1fr 1fr auto auto; } .calc__form > .field--full, .calc__form > .calc__step { grid-column: 1 / -1; } }
+.qstep { display: inline-flex; align-items: center; width: max-content; border: 1px solid var(--field); border-radius: var(--r-btn); background: var(--field-bg, var(--bg)); }
+.qstep button, .qround button { appearance: none; width: 44px; height: 44px; border: 0; background: transparent; color: var(--ink); font: 500 20px/1 var(--sans); cursor: pointer; border-radius: 999px; }
+.qstep output, .qround output { min-width: 32px; text-align: center; font: 600 var(--fs-18)/1 var(--sans); color: var(--ink); font-variant-numeric: tabular-nums; }
+.qstep button:disabled, .qround button:disabled { color: var(--muted); opacity: .4; cursor: default; }
+.qstep button:focus-visible, .qround button:focus-visible, .qadd:focus-visible, .qkid__x:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+/* apartmankártyák */
+.calc__aptlist { display: grid; gap: 12px; grid-template-columns: 1fr; }
+@container (min-width: 880px) { .calc__aptlist { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.qapt { background: var(--bg); border: 1px solid var(--line-2); border-radius: 16px; padding: 14px 16px; transition: border-color .2s var(--ease), background-color .2s var(--ease); }
+.qapt.is-on { background: #F1F6F4; border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+.qapt__h { display: flex; align-items: center; gap: 12px; min-height: 44px; cursor: pointer; }
+.qapt__h input { width: 22px; height: 22px; margin: 0; accent-color: var(--accent); flex: none; }
+.qapt__n { font-family: var(--display); font-weight: 600; font-size: var(--fs-18); color: var(--ink); }
+.qapt__cap { margin-left: auto; font-size: var(--fs-14); color: var(--muted); white-space: nowrap; }
+.qapt__b { display: grid; gap: 10px; margin-top: 8px; }
+.qapt__r { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: var(--fs-16); color: var(--ink-2); }
+.qapt__r--kids { align-items: flex-start; }
+.qapt__r--kids > span { line-height: 44px; }
+.qround { display: inline-flex; align-items: center; gap: 4px; }
+.qround button { width: 44px; height: 44px; background: var(--bg); border: 1px solid var(--line-2); }
+.qround button:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
+.qapt__kids { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 8px; }
+.qkid { display: inline-flex; align-items: center; gap: 4px; }
+.qkid select { height: 44px; min-width: 104px; padding: 0 32px 0 12px; border: 1px solid var(--field); border-radius: var(--r-input); font: inherit; font-size: var(--fs-16); color: var(--ink); background-color: var(--bg);
+  -webkit-appearance: none; appearance: none; background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%), linear-gradient(135deg, var(--muted) 50%, transparent 50%); background-position: calc(100% - 18px) 19px, calc(100% - 13px) 19px; background-size: 5px 5px, 5px 5px; background-repeat: no-repeat; }
+.qkid select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.qkid__x { appearance: none; width: 44px; height: 44px; border: 0; border-radius: 999px; background: transparent; color: var(--muted); font: 400 22px/1 var(--sans); cursor: pointer; }
+.qkid__x:hover { color: var(--ink); }
+.qadd { appearance: none; height: 44px; padding: 0 18px; border: 1.5px dashed var(--accent); border-radius: 999px; background: transparent; color: var(--accent); font: 600 var(--fs-14)/1 var(--sans); cursor: pointer; }
+.qadd:hover:not(:disabled) { background: rgba(31, 90, 82, .06); }
+.qadd:disabled { border-color: var(--line-2); color: var(--muted); cursor: default; }
+/* címkék */
+.qchips { display: flex; flex-wrap: wrap; gap: 8px; }
+.qchip { display: inline-flex; align-items: baseline; gap: 6px; padding: 7px 14px; border: 1px solid; border-radius: 999px; font-size: var(--fs-14); line-height: 1.3; }
+.qchip b { font-weight: 600; }
+.qchip.is-free { color: #1F5A52; background: #E6F0EC; border-color: #B9D3CB; }
+.qchip.is-busy { color: #8A3324; background: #FBEAE6; border-color: #EDC3B9; }
+.qchip.is-info { color: #1F5A52; background: var(--bg); border-color: #B9D3CB; }
+/* eredmény-kártya */
+.qres { background: var(--bg); border: 1px solid var(--line-2); border-radius: 16px; padding: clamp(18px, 3cqi, 28px); }
+.calc__k { margin: 0; font-size: var(--fs-14); font-weight: 500; color: var(--ink-2); }
+.qres .calc__total { margin-top: 6px; font-size: clamp(34px, 7cqi, 44px); font-weight: 700; color: var(--ink); line-height: 1.05; font-variant-numeric: tabular-nums; }
+.qres .calc__detail { margin-top: 6px; color: var(--ink-2); }
+.calc__ben { list-style: none; margin: var(--s3) 0 0; padding: var(--s3) 0 0; border-top: 1px solid var(--line); display: grid; gap: 8px; }
+.calc__ben li { display: flex; gap: 10px; align-items: flex-start; font-size: 15px; line-height: 1.45; color: var(--ink); text-wrap: pretty; }
+.calc__ben li:first-child { font-weight: 600; color: var(--accent); }
 .calc__ben .ic { flex: none; width: 18px; height: 18px; margin-top: 2px; fill: none; stroke: var(--accent); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
-.calc__ben li:first-child { font-weight: 600; }
-.calc__tab { width: 100%; margin-top: var(--s3); border-collapse: collapse; font-size: var(--fs-14); color: var(--ink-2); font-variant-numeric: tabular-nums; }
-.calc__tab td { padding: 7px 0; border-top: 1px solid var(--line); vertical-align: baseline; }
-.calc__tab td:last-child { text-align: right; white-space: nowrap; padding-left: var(--s2); color: var(--ink); }
-.calc__tab small { margin-left: 4px; color: var(--muted); font-size: var(--fs-13, 13px); }
-.calc__tab tr.is-minus td:last-child { color: var(--accent); }
-.calc__tab .qgrp th { padding: 12px 0 6px; text-align: left; font: 600 var(--fs-14)/1.2 var(--sans); color: var(--ink); }
-.calc__tab .qsub td { font-weight: 600; color: var(--ink); }
-.calc__ons { margin-top: var(--s3); }
-.calc__ons p { margin: 0 0 6px; font-size: var(--fs-14); font-weight: 600; color: var(--ink); }
-.calc__ons ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; font-size: var(--fs-14); color: var(--ink-2); }
-.calc__ons li { display: flex; justify-content: space-between; gap: var(--s2); }
-.calc__ons small { display: block; color: var(--muted); font-size: var(--fs-13, 13px); }
-.calc__ons b { font-weight: 500; color: var(--ink); white-space: nowrap; }
-@media (max-width: 600px) {
-  .calc__row--kids { flex-direction: column; align-items: stretch; }
-  .calc__row--kids .calc__rl { min-height: 0; }
-  .calc__kids { justify-content: flex-start; }
+/* tételes táblázat */
+.qtab { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.qtab td { padding: 12px 0; border-top: 1px solid var(--line-2); vertical-align: top; font-size: var(--fs-16); color: var(--ink); }
+.qtab td:last-child { text-align: right; white-space: nowrap; padding-left: var(--s2); }
+.qtab td small { display: block; margin-top: 2px; font-size: var(--fs-13, 13px); color: var(--muted); }
+.qtab .qgrp th { padding: 18px 0 10px; text-align: left; font-family: var(--display); font-weight: 600; font-size: var(--fs-18); color: var(--ink); }
+.qtab .qgrp th span { margin-left: 6px; font-family: var(--sans); font-weight: 400; font-size: var(--fs-14); color: var(--muted); }
+.qtab tr.is-minus td:last-child { color: var(--accent); }
+.qtab .qsub td { font-weight: 600; }
+.qtab .qtot td { padding-top: 14px; border-top: 2px solid var(--ink); font-family: var(--display); font-weight: 700; font-size: var(--fs-20, 20px); }
+/* helyszínen */
+.qons p { margin: 0 0 6px; font-size: var(--fs-16); font-weight: 600; color: var(--ink); }
+.qons ul { list-style: none; margin: 0; padding: 0; }
+.qons li { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 4px var(--s2); padding: 10px 0; border-top: 1px solid var(--line-2); font-size: var(--fs-14); color: var(--ink-2); }
+.qons li span:nth-child(2) { color: var(--muted); }
+.qons li b { font-weight: 600; color: var(--ink); white-space: nowrap; text-align: right; }
+.qons .qons__t { font-weight: 600; color: var(--ink); }
+@container (max-width: 520px) {
+  .qapt__r--kids { flex-direction: column; align-items: stretch; }
+  .qapt__r--kids > span { line-height: 1.4; }
+  .qapt__kids { justify-content: flex-start; }
+  .qons li { grid-template-columns: minmax(0, 1fr) auto; }
+  .qons li span:nth-child(2) { grid-column: 1; grid-row: 2; font-size: var(--fs-13, 13px); }
+  .qons li b { grid-row: 1 / span 2; align-self: center; }
 }
+.calc__apts legend { margin-bottom: 14px; }
