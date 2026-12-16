@@ -67,9 +67,9 @@ PAGES = {
         "title": {"hu": "Holdudvar Vendégház – szállás Tiszafüreden, a Tisza-tónál",
                   "en": "Holdudvar Guesthouse – accommodation in Tiszafüred, Lake Tisza",
                   "de": "Holdudvar Gästehaus – Unterkunft in Tiszafüred am Theiß-See"},
-        "desc": {"hu": "Három önálló apartman 2–6 főre Tiszafüreden, a Tisza-tó közelében. Gondozott kert, fedett terasz, ingyenes parkolás. Árak, árkalkulátor, közvetlen ajánlatkérés.",
-                 "en": "Three self-contained apartments for 2–6 guests in Tiszafüred, near Lake Tisza. Tended garden, covered terrace, free parking. Prices, calculator, direct quote requests.",
-                 "de": "Drei abgeschlossene Apartments für 2–6 Gäste in Tiszafüred, nahe dem Theiß-See. Gepflegter Garten, überdachte Terrasse, kostenloses Parken. Preise, Preisrechner, direkte Angebotsanfrage."},
+        "desc": {"hu": "Három önálló apartman pároknak, családoknak és baráti társaságoknak Tiszafüreden. Gondozott kert, fedett terasz, ingyenes parkolás. Közvetlen ajánlatkérés.",
+                 "en": "Three self-contained apartments for couples, families and groups of friends in Tiszafüred. Tended garden, covered terrace, free parking. Direct quote requests.",
+                 "de": "Drei abgeschlossene Apartments für Paare, Familien und Freundesgruppen in Tiszafüred. Gepflegter Garten, überdachte Terrasse, kostenloses Parken. Direkte Angebotsanfrage."},
         "sitemap": True,
     },
     "galeria": {
@@ -299,9 +299,9 @@ def faq_jsonld(html):
 
 
 LOCALE = {"hu": "hu_HU", "en": "en_GB", "de": "de_DE"}
-OG_ALT = {"hu": "A Holdudvar Vendégház kertje és fedett tornáca Tiszafüreden",
-          "en": "The garden and covered porch of Holdudvar Guesthouse in Tiszafüred",
-          "de": "Der Garten und die überdachte Veranda des Holdudvar Gästehauses in Tiszafüred"}
+OG_ALT = {"hu": "A Holdudvar Vendégház fehér homlokzata Tiszafüreden",
+          "en": "The white front of Holdudvar Guesthouse in Tiszafüred",
+          "de": "Die weiße Fassade des Holdudvar Gästehauses in Tiszafüred"}
 
 
 def head_meta(page, lang):
