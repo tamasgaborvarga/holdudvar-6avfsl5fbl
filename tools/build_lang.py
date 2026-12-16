@@ -67,9 +67,9 @@ PAGES = {
         "title": {"hu": "Holdudvar Vendégház – szállás Tiszafüreden",
                   "en": "Holdudvar Guesthouse – accommodation in Tiszafüred",
                   "de": "Holdudvar Gästehaus – Unterkunft in Tiszafüred"},
-        "desc": {"hu": "Három önálló apartman pároknak, családoknak és baráti társaságoknak Tiszafüreden. Gondozott kert, fedett terasz, ingyenes parkolás. Közvetlen ajánlatkérés.",
-                 "en": "Three self-contained apartments for couples, families and groups of friends in Tiszafüred. Tended garden, covered terrace, free parking. Direct quote requests.",
-                 "de": "Drei abgeschlossene Apartments für Paare, Familien und Freundesgruppen in Tiszafüred. Gepflegter Garten, überdachte Terrasse, kostenloses Parken. Direkte Angebotsanfrage."},
+        "desc": {"hu": "Három önálló apartman pároknak, családoknak és baráti társaságoknak Tiszafüreden, a Tisza-tónál. Gondozott kert, fedett terasz, ingyenes parkolás. Közvetlen ajánlatkérés.",
+                 "en": "Three self-contained apartments for couples, families and groups of friends in Tiszafüred at Lake Tisza. Tended garden, covered terrace, free parking. Direct quote requests.",
+                 "de": "Drei abgeschlossene Apartments für Paare, Familien und Freundesgruppen in Tiszafüred am Theiß-See. Gepflegter Garten, überdachte Terrasse, kostenloses Parken. Direkte Angebotsanfrage."},
         "sitemap": True,
     },
     "galeria": {
@@ -253,7 +253,9 @@ def jsonld(lang):
                 "email": "holdudvartiszato@gmail.com",
                 "address": {"@type": "PostalAddress", "streetAddress": "Igari út 21.", "postalCode": "5350",
                             "addressLocality": "Tiszafüred", "addressRegion": "Jász-Nagykun-Szolnok", "addressCountry": "HU"},
-                "hasMap": "https://www.google.com/maps/search/?api=1&query=Holdudvar+Vend%C3%A9gh%C3%A1z+Tiszaf%C3%BCred+Igari+%C3%BAt+21",
+                "hasMap": "https://www.google.com/maps?cid=471041154290204105",
+                "geo": {"@type": "GeoCoordinates", "latitude": 47.6127953, "longitude": 20.7609641},
+                "priceRange": T("19 000 Ft/éjtől", "from HUF 19,000 per night", "ab 19.000 HUF pro Nacht"),
                 "checkinTime": "15:00",
                 "checkoutTime": "10:00",
                 "petsAllowed": True,
@@ -267,7 +269,8 @@ def jsonld(lang):
                      "occupancy": {"@type": "QuantitativeValue", "minValue": 2 if mx == 4 else 4, "maxValue": mx}}
                     for n, frag, mx, hu, en_, de_ in apts
                 ],
-                "sameAs": ["https://www.facebook.com/holdudvarvendeghaz", "https://www.instagram.com/holdudvarvendeghaz"],
+                "sameAs": ["https://www.facebook.com/holdudvarvendeghaz", "https://www.instagram.com/holdudvarvendeghaz",
+                           "https://www.google.com/maps?cid=471041154290204105", "https://szallas.hu/holdudvar-vendeghaz-tiszafured"],
             },
             {
                 "@type": "WebSite",
