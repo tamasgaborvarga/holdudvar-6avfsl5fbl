@@ -1742,3 +1742,8 @@ a, button, summary, select, label { touch-action: manipulation; }
 .calc .field .check input[type="checkbox"][aria-invalid="true"] { border-color: var(--danger); }
 .calc .field .check { grid-template-columns: 22px 1fr; align-items: start; }
 .calc .field .check input[type="checkbox"] { margin-top: 1px; }
+
+/* ===== „-tól” ár az Árak fejlécben, géppel is olvasható (2026-12-16) ===== */
+.prices__from { margin: var(--s3) 0 0; display: flex; flex-direction: column; gap: 2px; }
+.prices__from-v { font-family: var(--display); font-weight: 700; font-size: var(--fs-24, 24px); color: var(--ink); font-variant-numeric: tabular-nums; }
+.prices__from-n { font-size: var(--fs-16); color: var(--ink-2); }
