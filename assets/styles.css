@@ -1747,3 +1747,34 @@ a, button, summary, select, label { touch-action: manipulation; }
 .prices__from { margin: var(--s3) 0 0; display: flex; flex-direction: column; gap: 2px; }
 .prices__from-v { font-family: var(--display); font-weight: 700; font-size: var(--fs-24, 24px); color: var(--ink); font-variant-numeric: tabular-nums; }
 .prices__from-n { font-size: var(--fs-16); color: var(--ink-2); }
+
+/* ---------- környék (tools/build_kornyek.py) ---------- */
+.near { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s5) var(--gap); }
+.near__group h3 { font-size: var(--fs-24); letter-spacing: -0.014em; line-height: 1.08; margin-bottom: var(--s2); }
+.near__list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line-2); }
+.near__list li { border-bottom: 1px solid var(--line); }
+.near__list a {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--s2); row-gap: 2px;
+  min-height: 44px; padding: 12px 0; color: inherit; text-decoration: none;
+}
+.near__name { grid-column: 1; font-size: var(--fs-16); color: var(--ink); line-height: 1.35; text-wrap: pretty; }
+.near__addr { grid-column: 1; font-size: var(--fs-14); color: var(--muted); line-height: 1.4; }
+.near__d { grid-column: 2; grid-row: 1 / span 2; align-self: center; font-size: var(--fs-16); color: var(--accent); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.near__list a:hover .near__name, .near__list a:focus-visible .near__name { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+.near__note { margin-top: var(--s4); font-size: var(--fs-14); color: var(--muted); }
+@media (max-width: 960px) { .near { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .near { grid-template-columns: 1fr; gap: var(--s4); } }
+
+/* ===== főcím: kulcsszavas felirat a szlogen fölött, egy h1-ben (2026-12-16) ===== */
+.hero h1 .hero__kicker { display: block; margin-bottom: 12px; font-family: var(--sans); font-size: var(--fs-16, 16px); font-weight: 600; line-height: 1.4; letter-spacing: .02em; color: var(--accent); }
+.hero h1 .hero__slogan { display: block; }
+.hero.section--green h1 .hero__kicker { color: inherit; opacity: .85; }
+/* 8 menüpont (Környék is): keskeny asztali sávon kisebb betű és köz, hogy ne lógjon ki (német feliratokkal is) */
+@media (min-width: 781px) and (max-width: 1040px) {
+  .logo { font-size: 18px; }
+  .site-header .wrap { gap: 12px; }
+  .nav { gap: 12px; }
+  .nav ul { gap: 12px; }
+  .nav ul a { font-size: 14px; }
+}
+@media (min-width: 781px) and (max-width: 860px) { .nav ul { gap: 6px; } .nav { gap: 6px; } }
