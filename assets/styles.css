@@ -172,8 +172,11 @@ a { color: inherit; }
   border: 1px solid transparent;
   transition: background-color .2s ease, border-color .2s ease, color .2s ease;
 }
-.btn--primary { background: var(--accent); color: var(--on-accent); }
-.btn--primary:hover { background: var(--accent-strong); }
+.btn--primary { background: transparent; color: var(--accent); border-color: var(--accent); }
+.btn--primary:hover { background: var(--surface); color: var(--accent-strong); border-color: var(--accent-strong); }
+/* csak a fő lépés kitöltött: nyitókép „Ajánlatkérés” + kalkulátor „Ajánlatkérés elküldése” */
+.btn--primary.btn--solid { background: var(--accent); color: var(--on-accent); border-color: transparent; }
+.btn--primary.btn--solid:hover, .btn--primary.btn--solid:active { background: var(--accent-strong); color: var(--on-accent); border-color: transparent; }
 .btn--secondary { background: transparent; color: var(--ink); border-color: var(--line-2); }
 .btn--secondary:hover { border-color: var(--accent); color: var(--accent); }
 .btns { display: flex; flex-wrap: wrap; gap: var(--s2); }
@@ -617,7 +620,7 @@ figure.review { margin: 0; }
   .logo { font-size: 19px; }
   .tools .lang-btn, .nav .tools a.lang-btn { display: none; }
   .nav ul li.nav-tools { display: flex; align-items: center; gap: 12px; padding-top: var(--s3); border-top: 0; }
-  .nav ul a.nav-call { display: inline-flex; flex: 1; padding: 0 22px; font-family: var(--sans); font-weight: 600; font-size: 16px; letter-spacing: 0; color: var(--on-accent); }
+  .nav ul a.nav-call { display: inline-flex; flex: 1; padding: 0 22px; font-family: var(--sans); font-weight: 600; font-size: 16px; letter-spacing: 0; color: var(--accent); }
   .nav-call .ic { stroke: currentColor; }
   .nav-tools .lang-btn, .nav ul .nav-tools a.lang-btn { height: 40px; min-width: 52px; font-size: var(--fs-14); }
 }
@@ -724,7 +727,7 @@ a, button, summary, select, label { touch-action: manipulation; }
 @media (hover: none) {
   .ph:hover img { transform: none; }
   .tlink:hover .tlink__a { transform: none; }
-  .btn--primary:active { background: var(--accent-strong); }
+  .btn--primary:active { background: var(--surface); color: var(--accent-strong); border-color: var(--accent-strong); }
   .btn--secondary:active, .lang-btn:active { border-color: var(--accent); color: var(--accent); }
   .tlink:active, .inline-link:active, .faq summary:active, .nav ul a:active { color: var(--accent); }
   .ph:active img { opacity: .88; }
