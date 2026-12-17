@@ -40,7 +40,7 @@ def dist(m):
 def route_url(it):
     town = it.get("town", "Tiszafüred")
     dest = it.get("q") or f'{it["name"]}, {it["addr"]}, {town}'
-    q = urllib.parse.urlencode({"api": 1, "origin": ORIGIN, "destination": dest, "travelmode": "walking"})
+    q = urllib.parse.urlencode({"api": 1, "origin": ORIGIN, "destination": dest})
     return "https://www.google.com/maps/dir/?" + html.escape(q)
 
 
@@ -64,9 +64,9 @@ for g in DATA["groups"]:
         '          <ul class="near__list">\n' + "\n".join(rows) + "\n          </ul>\n        </div>"
     )
 
-head_hu = "Minden távolság gyalogos útvonalon mérve, a ház kapujától. A helyre kattintva a Google Térkép megmutatja az útvonalat."
-head_en = "All distances are walking routes from our gate. Tap a place to see the route in Google Maps."
-head_de = "Alle Entfernungen sind Fußwege ab unserem Tor. Tippen Sie auf einen Ort, um die Route in Google Maps zu sehen."
+head_hu = "Távolságok a ház kapujától, útvonalon mérve. A helyre kattintva a Google Térkép megmutatja az útvonalat."
+head_en = "Distances from our gate, measured along the route. Tap a place to see the route in Google Maps."
+head_de = "Entfernungen ab unserem Tor, entlang der Strecke gemessen. Tippen Sie auf einen Ort, um die Route in Google Maps zu sehen."
 de_pairs[head_en] = head_de
 de_pairs["The area"] = "Umgebung"
 de_pairs["5350 Tiszafüred, Igari út 21. Measured on OpenStreetMap data, December 2026."] = \
