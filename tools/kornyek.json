@@ -1,11 +1,17 @@
 {
-  "_forras": "Gyalogos útvonal-távolság a ház elől (Igari út, 47.612856, 20.761123) az OSRM gyalogos profiljával (routing.openstreetmap.de), OpenStreetMap-adatokból, 2026-12-16. Helyek: OSM + a helyek saját honlapja (Kiscipó, AstaPasta) + NNGYK (szabadstrand). Az AstaPasta helye házszámból becsült. Frissítés: py tools/build_kornyek.py 2026-12-17: 5350 Biciklis Megálló Pont (Kistisza út 6.) és Albatrosz kikötő (kajak-kenu) felvéve, a user ajánlása.",
+  "_forras": "Gyalogos útvonal-távolság a ház elől (Igari út, 47.612856, 20.761123) az OSRM gyalogos profiljával (routing.openstreetmap.de), OpenStreetMap-adatokból, 2026-12-16. Helyek: OSM + a helyek saját honlapja (Kiscipó, AstaPasta) + NNGYK (szabadstrand). Az AstaPasta helye házszámból becsült. Frissítés: py tools/build_kornyek.py 2026-12-17: 5350 Biciklis Megálló Pont (Kistisza út 6.) és Albatrosz kikötő (kajak-kenu) felvéve, a user ajánlása. 2026-12-17: Akció Market (Igari út, a házzal szemben, OSM node 4939179129) felvéve, a user jelzése.",
   "groups": [
     {
       "hu": "Bevásárlás",
       "en": "Groceries",
       "de": "Einkaufen",
       "items": [
+        {
+          "name": "Akció Market",
+          "addr": "Igari út",
+          "m": 50,
+          "q": "Akció Market Igari út Tiszafüred"
+        },
         {
           "name": "Coop Szuper",
           "addr": "Fő utca",
