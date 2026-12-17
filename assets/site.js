@@ -848,3 +848,59 @@
   };
   openHash(); window.addEventListener('hashchange', openHash);
 })();
+
+/* ---- Környék-térkép: lista és pötty összekapcsolása ---- */
+(function () {
+  var map = document.querySelector('.near-map svg');
+  if (!map) return;
+  var tip = map.querySelector('.nm-tip'), tipText = tip.querySelector('text'), tipRect = tip.querySelector('rect');
+  var W = map.viewBox.baseVal.width;
+  function li(n) { return document.querySelector('.near__list li[data-n="' + n + '"]'); }
+  function pin(n) { return map.querySelector('.nm-pin[data-n="' + n + '"]'); }
+  function on(n) {
+    var p = pin(n), l = li(n);
+    if (!p || !l) return;
+    p.classList.add('is-on'); p.parentNode.appendChild(p); l.classList.add('is-on');
+    var m = /translate\(([-\d.]+)[ ,]+([-\d.]+)\)/.exec(p.getAttribute('transform'));
+    var x = +m[1], y = +m[2];
+    tipText.textContent = l.querySelector('.near__name').innerText.trim();
+    tip.removeAttribute('hidden');
+    var w = tipText.getComputedTextLength() + 20;
+    var tx = Math.min(Math.max(x - w / 2, 4), W - w - 4), ty = y - 46 < 4 ? y + 20 : y - 46;
+    tipRect.setAttribute('width', w);
+    tip.setAttribute('transform', 'translate(' + tx + ' ' + ty + ')');
+    tipText.setAttribute('x', 10);
+  }
+  function off(n) {
+    var p = pin(n), l = li(n);
+    if (p) p.classList.remove('is-on');
+    if (l) l.classList.remove('is-on');
+    tip.setAttribute('hidden', '');
+  }
+  document.querySelectorAll('.near__list li[data-n]').forEach(function (el) {
+    var n = el.getAttribute('data-n');
+    el.addEventListener('mouseenter', function () { on(n); });
+    el.addEventListener('mouseleave', function () { off(n); });
+    el.addEventListener('focusin', function () { on(n); });
+    el.addEventListener('focusout', function () { off(n); });
+  });
+  map.querySelectorAll('.nm-pin').forEach(function (el) {
+    var n = el.getAttribute('data-n');
+    el.addEventListener('mouseenter', function () { on(n); });
+    el.addEventListener('mouseleave', function () { off(n); });
+  });
+})();
+
+/* ---- Környék-térkép: szűrés csoportra ---- */
+(function () {
+  var box = document.querySelector('.nm-chips');
+  if (!box) return;
+  var svg = document.querySelector('.near-map svg');
+  box.addEventListener('click', function (e) {
+    var b = e.target.closest('.nm-chip');
+    if (!b) return;
+    var g = b.getAttribute('data-g');
+    box.querySelectorAll('.nm-chip').forEach(function (c) { c.setAttribute('aria-pressed', c === b ? 'true' : 'false'); });
+    svg.querySelectorAll('[data-g]').forEach(function (el) { el.classList.toggle('is-off', g !== '0' && el.getAttribute('data-g') !== g); });
+  });
+})();

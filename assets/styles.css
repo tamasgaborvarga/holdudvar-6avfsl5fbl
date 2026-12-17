@@ -1781,3 +1781,51 @@ a, button, summary, select, label { touch-action: manipulation; }
   .nav ul a { font-size: 14px; }
 }
 @media (min-width: 781px) and (max-width: 860px) { .nav ul { gap: 6px; } .nav { gap: 6px; } }
+
+/* ---- Környék-térkép (csak széles kijelzőn; a lista számai hozzá tartoznak) ---- */
+.near-map, .near__no { display: none; }
+.near__no { width: 22px; height: 22px; border-radius: 50%; color: #fff; font-size: 12px; line-height: 22px; text-align: center; font-variant-numeric: tabular-nums; }
+.g1 { --pin: #1F5A52; } .g2 { --pin: #8C5414; } .g3 { --pin: #8A3A2E; } .g4 { --pin: #A3446F; } .g5 { --pin: #2D5F8A; } .g6 { --pin: #664A7A; } .g7 { --pin: #4A4D48; }
+.near__no { background: var(--pin); }
+@media (min-width: 1024px) {
+  .near-wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: var(--s5); align-items: start; }
+  .near { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .near__no { display: block; grid-column: 1; grid-row: 1 / span 2; align-self: center; }
+  .near__list a { grid-template-columns: auto minmax(0, 1fr) auto; }
+  .near__list a .near__name, .near__list a .near__addr { grid-column: 2; }
+  .near__list a .near__d { grid-column: 3; }
+  .near__list li.is-on .near__name { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+  .near-map { display: block; position: sticky; top: calc(var(--header-h) + 24px); margin: 0; }
+  .near-map svg { display: block; width: min(100%, calc(100svh - var(--header-h) - 160px)); height: auto; border: 1px solid var(--line); border-radius: var(--r-panel); background: #F8F6F1; }
+  .near-map figcaption { margin-top: 6px; font-size: 12px; color: var(--muted); text-align: right; }
+  .near-map figcaption a { color: inherit; }
+}
+.nm-bg { fill: #F8F6F1; }
+.nm-green { fill: #DFE7D6; }
+.nm-water { fill: #C3D8D9; }
+.nm-canal { fill: none; stroke: #A9C7C9; stroke-width: 1; }
+.nm-minor { fill: none; stroke: #D6D0C4; stroke-width: 1.1; stroke-linecap: round; stroke-linejoin: round; }
+.nm-major { fill: none; stroke: #B9B09F; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.nm-rail { fill: none; stroke: #6E716B; stroke-width: 1.2; stroke-dasharray: 6 3; }
+.nm-label { fill: #4C7375; font: 500 13px var(--sans); letter-spacing: .14em; text-transform: uppercase; }
+.nm-leaders path { stroke: #8C8980; stroke-width: .9; }
+.nm-leaders circle { fill: #8C8980; }
+.nm-home circle { fill: var(--ink); stroke: #F8F6F1; stroke-width: 2; }
+.nm-home circle.nm-moon { fill: #F8F6F1; stroke: none; }
+.nm-home circle + circle.nm-moon + circle { stroke: none; }
+.nm-home text { fill: var(--ink); font: 500 13px var(--sans); paint-order: stroke; stroke: #F8F6F1; stroke-width: 3px; stroke-linejoin: round; }
+.nm-pin { cursor: pointer; }
+.nm-pin circle { fill: var(--pin); stroke: #F8F6F1; stroke-width: 1.6; transition: r .15s var(--ease); }
+.nm-pin text { fill: #fff; font: 500 10.5px var(--sans); text-anchor: middle; font-variant-numeric: tabular-nums; pointer-events: none; }
+.nm-pin .nm-arrow { fill: var(--pin); }
+.nm-pin.is-on circle { r: 13; stroke: var(--ink); stroke-width: 2; }
+.nm-tip rect { fill: var(--ink); }
+.nm-tip text { fill: var(--on-ink); font: 400 13px var(--sans); }
+@media (prefers-reduced-motion: reduce) { .nm-pin circle { transition: none; } }
+.nm-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.nm-chip { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 4px 12px; border: 1px solid var(--line-2); border-radius: 999px; background: transparent; color: var(--ink-2); font: 400 var(--fs-14) var(--sans); cursor: pointer; }
+.nm-chip i { width: 9px; height: 9px; border-radius: 50%; background: var(--pin); }
+.nm-chip:hover { border-color: var(--accent); color: var(--accent); }
+.nm-chip[aria-pressed="true"] { border-color: var(--accent); background: var(--surface); color: var(--accent-strong); }
+.nm-chip:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.near-map svg [data-g].is-off { display: none; }

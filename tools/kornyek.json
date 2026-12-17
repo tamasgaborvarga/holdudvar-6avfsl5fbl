@@ -1,5 +1,5 @@
 {
-  "_forras": "Gyalogos útvonal-távolság a ház elől (Igari út, 47.612856, 20.761123) az OSRM gyalogos profiljával (routing.openstreetmap.de), OpenStreetMap-adatokból, 2026-12-16. Helyek: OSM + a helyek saját honlapja (Kiscipó, AstaPasta) + NNGYK (szabadstrand). Az AstaPasta helye házszámból becsült. Frissítés: py tools/build_kornyek.py 2026-12-17: 5350 Biciklis Megálló Pont (Kistisza út 6.) és Albatrosz kikötő (kajak-kenu) felvéve, a user ajánlása. 2026-12-17: Akció Market (Igari út, a házzal szemben, OSM node 4939179129) felvéve, a user jelzése.",
+  "_forras": "Gyalogos útvonal-távolság a ház elől (Igari út, 47.612856, 20.761123) az OSRM gyalogos profiljával (routing.openstreetmap.de), OpenStreetMap-adatokból, 2026-12-16. Helyek: OSM + a helyek saját honlapja (Kiscipó, AstaPasta) + NNGYK (szabadstrand). Az AstaPasta helye házszámból becsült. Frissítés: py tools/build_kornyek.py 2026-12-17: 5350 Biciklis Megálló Pont (Kistisza út 6.) és Albatrosz kikötő (kajak-kenu) felvéve, a user ajánlása. 2026-12-17: Akció Market (Igari út, a házzal szemben, OSM node 4939179129) felvéve, a user jelzése. 2026-12-17: koordináták (ll) a térképhez Nominatim/OSM-ből; ll_becsult = házszám nincs az OSM-ben, a szomszédos címekből becsülve. 2026-12-17: Cukrászda, fagyi csoport (user: Rozmaring, Karamell; OSM node 2360430468, 3473906107).",
   "groups": [
     {
       "hu": "Bevásárlás",
@@ -10,32 +10,56 @@
           "name": "Akció Market",
           "addr": "Igari út",
           "m": 50,
-          "q": "Akció Market Igari út Tiszafüred"
+          "q": "Akció Market Igari út Tiszafüred",
+          "ll": [
+            47.613303,
+            20.761044
+          ]
         },
         {
           "name": "Coop Szuper",
           "addr": "Fő utca",
-          "m": 556
+          "m": 556,
+          "ll": [
+            47.616331,
+            20.758263
+          ]
         },
         {
           "name": "Tesco",
           "addr": "Madách Imre utca 2.",
-          "m": 1046
+          "m": 1046,
+          "ll": [
+            47.605567,
+            20.759725
+          ]
         },
         {
           "name": "Penny",
           "addr": "Húszöles út",
-          "m": 1764
+          "m": 1764,
+          "ll": [
+            47.621064,
+            20.748453
+          ]
         },
         {
           "name": "Spar",
           "addr": "Ady Endre utca 14.",
-          "m": 1816
+          "m": 1816,
+          "ll": [
+            47.621167,
+            20.74638
+          ]
         },
         {
           "name": "Lidl",
           "addr": "Húszöles út 25.",
-          "m": 2172
+          "m": 2172,
+          "ll": [
+            47.62358,
+            20.746125
+          ]
         }
       ]
     },
@@ -47,14 +71,23 @@
         {
           "name": "Kiscipó Pékség",
           "addr": "Fő utca 20.",
-          "m": 528
+          "m": 528,
+          "ll": [
+            47.6166,
+            20.7589
+          ],
+          "ll_becsult": true
         },
         {
           "name": "BENU Reménység Gyógyszertár",
           "en": "BENU Reménység pharmacy",
           "de": "BENU Reménység Apotheke",
           "addr": "Fő utca 27.",
-          "m": 611
+          "m": 611,
+          "ll": [
+            47.616926,
+            20.758115
+          ]
         },
         {
           "name": "Piac",
@@ -62,12 +95,20 @@
           "de": "Markthalle",
           "addr": "Piac tér 2.",
           "m": 624,
-          "q": "Tiszafüredi piac"
+          "q": "Tiszafüredi piac",
+          "ll": [
+            47.616993,
+            20.760583
+          ]
         },
         {
           "name": "Gyöngy Patika",
           "addr": "Madách Imre utca 2.",
-          "m": 1060
+          "m": 1060,
+          "ll": [
+            47.605801,
+            20.759471
+          ]
         }
       ]
     },
@@ -79,45 +120,109 @@
         {
           "name": "Nemzeti Étterem",
           "addr": "Fő utca 8.",
-          "m": 384
+          "m": 384,
+          "ll": [
+            47.615677,
+            20.760397
+          ]
         },
         {
           "name": "Öreg Halász Étterem",
           "addr": "Húszöles út 80/b",
-          "m": 624
+          "m": 624,
+          "ll": [
+            47.609478,
+            20.755288
+          ]
         },
         {
           "name": "Park Étterem",
           "addr": "Gábor Áron út",
-          "m": 1130
+          "m": 1130,
+          "ll": [
+            47.620864,
+            20.755525
+          ]
         },
         {
           "name": "AstaPasta Pizza & Tésztabár",
           "addr": "Ady Endre utca 16.",
-          "m": 1799
+          "m": 1799,
+          "ll": [
+            47.6214,
+            20.7468
+          ],
+          "ll_becsult": true
         },
         {
           "name": "Mariska Étterem",
           "addr": "Pankotay Jósa György utca 10.",
-          "m": 2266
+          "m": 2266,
+          "ll": [
+            47.626045,
+            20.748025
+          ]
         },
         {
           "name": "5350 Biciklis Megálló Pont",
           "addr": "Kistisza út 6.",
           "m": 2739,
-          "q": "5350 Biciklis megálló pont Tiszafüred"
+          "q": "5350 Biciklis megálló pont Tiszafüred",
+          "ll": [
+            47.624748,
+            20.743091
+          ]
         },
         {
           "name": "Hableány Étterem",
           "addr": "Hunyadi utca 2.",
           "town": "Tiszafüred-Örvény",
-          "m": 4489
+          "m": 4489,
+          "ll": [
+            47.605736,
+            20.717856
+          ]
         },
         {
           "name": "Fehér Amúr Halászcsárda",
           "addr": "Kérész utca 1.",
           "town": "Poroszló",
-          "m": 4542
+          "m": 4542,
+          "ll": [
+            47.641187,
+            20.726273
+          ]
+        }
+      ]
+    },
+    {
+      "hu": "Cukrászda, fagyi",
+      "en": "Cakes and ice cream",
+      "de": "Konditorei und Eis",
+      "items": [
+        {
+          "name": "Rozmaring Cukrászda",
+          "en": "Rozmaring confectionery",
+          "de": "Konditorei Rozmaring",
+          "addr": "Deák Ferenc tér",
+          "m": 714,
+          "ll": [
+            47.617406,
+            20.757191
+          ],
+          "q": "Rozmaring cukrászda Tiszafüred"
+        },
+        {
+          "name": "Karamell Cukrászda",
+          "en": "Karamell confectionery",
+          "de": "Konditorei Karamell",
+          "addr": "Húszöles út",
+          "m": 903,
+          "ll": [
+            47.607889,
+            20.756497
+          ],
+          "q": "Karamell cukrászda Tiszafüred"
         }
       ]
     },
@@ -132,12 +237,20 @@
           "de": "Thermalbad",
           "addr": "Fürdő utca 2.",
           "m": 2036,
-          "q": "Thermal Strand és Gyógyfürdő Tiszafüred"
+          "q": "Thermal Strand és Gyógyfürdő Tiszafüred",
+          "ll": [
+            47.62497,
+            20.749842
+          ]
         },
         {
           "name": "Tisza-tavi Kerékpáros Centrum",
           "addr": "Pankotay Jósa György utca 1.",
-          "m": 2434
+          "m": 2434,
+          "ll": [
+            47.626679,
+            20.747763
+          ]
         },
         {
           "name": "Városi szabadstrand",
@@ -145,14 +258,22 @@
           "de": "Städtischer Seestrand",
           "addr": "Kikötő körút 7.",
           "m": 2842,
-          "q": "Tiszafüredi szabadstrand"
+          "q": "Tiszafüredi szabadstrand",
+          "ll": [
+            47.625234,
+            20.737781
+          ]
         },
         {
           "name": "Mancsos Pancsoló kutyás strand",
           "en": "Mancsos Pancsoló dog beach",
           "de": "Hundestrand Mancsos Pancsoló",
           "addr": "Kikötő körút",
-          "m": 3043
+          "m": 3043,
+          "ll": [
+            47.625851,
+            20.73401
+          ]
         },
         {
           "name": "Albatrosz kikötő – kajak-kenu bérlés",
@@ -160,7 +281,11 @@
           "de": "Albatrosz-Hafen – Kajak- und Kanuverleih",
           "addr": "Kikötő körút",
           "m": 3158,
-          "q": "Albatrosz kikötő Tiszafüred"
+          "q": "Albatrosz kikötő Tiszafüred",
+          "ll": [
+            47.624497,
+            20.731873
+          ]
         }
       ]
     },
@@ -172,39 +297,67 @@
         {
           "name": "Nyúzó Gáspár Fazekas Tájház",
           "addr": "Malom utca 14.",
-          "m": 245
+          "m": 245,
+          "ll": [
+            47.612033,
+            20.764067
+          ]
         },
         {
           "name": "Tariczky Endre Régészeti Kiállítás",
           "addr": "Örvényi út 11.",
-          "m": 839
+          "m": 839,
+          "ll": [
+            47.617253,
+            20.755251
+          ]
         },
         {
           "name": "Kiss Pál Múzeum",
           "addr": "Tariczky sétány 8.",
-          "m": 1696
+          "m": 1696,
+          "ll": [
+            47.622447,
+            20.752344
+          ]
         },
         {
           "name": "Bőrműves Alkotóház",
           "addr": "Ady Endre utca 45.",
-          "m": 2044
+          "m": 2044,
+          "ll": [
+            47.621641,
+            20.744201
+          ]
         },
         {
           "name": "Kérész Központ",
           "addr": "Kistisza út",
-          "m": 2628
+          "m": 2628,
+          "ll": [
+            47.624935,
+            20.744441
+          ]
         },
         {
           "name": "Tiszavirág Ártéri Sétaút",
           "addr": "Mohári utca",
           "town": "Tiszafüred-Örvény",
-          "m": 5246
+          "m": 5246,
+          "ll": [
+            47.612742,
+            20.709634
+          ]
         },
         {
           "name": "Tisza-tavi Ökocentrum",
           "addr": "Kossuth út 41.",
           "town": "Poroszló",
-          "m": 10340
+          "m": 10340,
+          "ll": [
+            47.645521,
+            20.660334
+          ]
         }
       ]
     },
@@ -219,7 +372,11 @@
           "de": "Busbahnhof",
           "addr": "Vasút utca",
           "m": 1769,
-          "q": "Tiszafüred autóbusz-állomás"
+          "q": "Tiszafüred autóbusz-állomás",
+          "ll": [
+            47.627314,
+            20.75682
+          ]
         },
         {
           "name": "Vasútállomás",
@@ -227,7 +384,11 @@
           "de": "Bahnhof",
           "addr": "Vasút utca",
           "m": 1951,
-          "q": "Tiszafüred vasútállomás"
+          "q": "Tiszafüred vasútállomás",
+          "ll": [
+            47.627667,
+            20.755904
+          ]
         }
       ]
     }
