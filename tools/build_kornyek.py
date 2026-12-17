@@ -60,7 +60,7 @@ for g in DATA["groups"]:
         )
     groups.append(
         '        <div class="near__group">\n'
-        f'          <h3>{bi(g["hu"], g["en"], g["de"])}</h3>\n'
+        f'          <h2>{bi(g["hu"], g["en"], g["de"])}</h2>\n'
         '          <ul class="near__list">\n' + "\n".join(rows) + "\n          </ul>\n        </div>"
     )
 
