@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
-"""Környék szakasz: a tools/kornyek.json-ból írja a tools/src/index.html KORNYEK-jelölői közé.
+"""Környék aloldal: a tools/kornyek.json-ból írja a tools/src/_kornyek-tartalom.html-t
+(ebből a tools/build_pages.py készíti a kornyek.html-t).
 
 A német szövegpárokat (angol -> német) a tools/de-strings.json-ba is felveszi.
 Futtatás a build elején: py tools/build_kornyek.py
@@ -11,7 +12,7 @@ import urllib.parse
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-SRC = ROOT / "tools" / "src" / "index.html"
+OUT = ROOT / "tools" / "src" / "_kornyek-tartalom.html"
 DATA = json.loads((ROOT / "tools" / "kornyek.json").read_text(encoding="utf-8"))
 DE_PATH = ROOT / "tools" / "de-strings.json"
 ORIGIN = "47.612856,20.761123"  # a ház előtti pont az Igari úton
@@ -71,26 +72,23 @@ de_pairs["The area"] = "Umgebung"
 de_pairs["5350 Tiszafüred, Igari út 21. Measured on OpenStreetMap data, December 2026."] = \
     "5350 Tiszafüred, Igari út 21. Gemessen auf Basis von OpenStreetMap-Daten, Dezember 2026."
 
-section = f'''<!-- KORNYEK:START (generálja: tools/build_kornyek.py a tools/kornyek.json-ból) -->
-  <section class="section" id="kornyek" aria-labelledby="near-title">
+section = f'''<!-- generálja: tools/build_kornyek.py a tools/kornyek.json-ból, kézzel ne szerkeszd -->
+  <section class="section page-top" id="kornyek" aria-labelledby="near-title">
     <div class="wrap">
       <div class="section__head reveal">
-        <h2 id="near-title"><span lang="hu">Környék</span><span lang="en">The area</span></h2>
+        <h1 id="near-title"><span lang="hu">Környék</span><span lang="en">The area</span></h1>
         <p><span lang="hu">{head_hu}</span><span lang="en">{head_en}</span></p>
       </div>
       <div class="near reveal">
 {chr(10).join(groups)}
       </div>
       <p class="near__note"><span lang="hu">5350 Tiszafüred, Igari út 21. OpenStreetMap-adatok alapján mérve, 2026. december.</span><span lang="en">5350 Tiszafüred, Igari út 21. Measured on OpenStreetMap data, December 2026.</span></p>
+      <p class="page-cta reveal"><a class="btn btn--primary" href="index.html#kalkulator"><span lang="hu">Ajánlatkérés</span><span lang="en">Request a quote</span></a></p>
     </div>
   </section>
-  <!-- KORNYEK:END -->'''
+'''
 
-src = SRC.read_text(encoding="utf-8")
-new, n = re.subn(r"<!-- KORNYEK:START.*?<!-- KORNYEK:END -->", lambda _: section, src, flags=re.S)
-if n != 1:
-    raise SystemExit("Nincs KORNYEK:START/END jelölő a tools/src/index.html-ben")
-SRC.write_text(new, encoding="utf-8")
+OUT.write_text(section, encoding="utf-8")
 
 de = json.loads(DE_PATH.read_text(encoding="utf-8"))
 added = {k: v for k, v in de_pairs.items() if de.get(k) != v}

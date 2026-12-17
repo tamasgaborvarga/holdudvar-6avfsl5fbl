@@ -84,4 +84,25 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://holdudvarvendeghaz.hu/de/gyik.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://holdudvarvendeghaz.hu/gyik.html"/>
   </url>
+  <url>
+    <loc>https://holdudvarvendeghaz.hu/kornyek.html</loc>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://holdudvarvendeghaz.hu/kornyek.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://holdudvarvendeghaz.hu/en/kornyek.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://holdudvarvendeghaz.hu/de/kornyek.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://holdudvarvendeghaz.hu/kornyek.html"/>
+  </url>
+  <url>
+    <loc>https://holdudvarvendeghaz.hu/en/kornyek.html</loc>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://holdudvarvendeghaz.hu/kornyek.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://holdudvarvendeghaz.hu/en/kornyek.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://holdudvarvendeghaz.hu/de/kornyek.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://holdudvarvendeghaz.hu/kornyek.html"/>
+  </url>
+  <url>
+    <loc>https://holdudvarvendeghaz.hu/de/kornyek.html</loc>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://holdudvarvendeghaz.hu/kornyek.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://holdudvarvendeghaz.hu/en/kornyek.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://holdudvarvendeghaz.hu/de/kornyek.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://holdudvarvendeghaz.hu/kornyek.html"/>
+  </url>
 </urlset>

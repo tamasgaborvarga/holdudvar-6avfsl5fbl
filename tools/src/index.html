@@ -55,7 +55,7 @@
         <li><a href="galeria.html"><span lang="hu">Galéria</span><span lang="en">Gallery</span></a></li>
         <li><a href="#arak"><span lang="hu">Árak</span><span lang="en">Prices</span></a></li>
         <li><a href="naptar.html"><span lang="hu">Naptár</span><span lang="en">Calendar</span></a></li>
-        <li><a href="#kornyek"><span lang="hu">Környék</span><span lang="en">Area</span></a></li>
+        <li><a href="kornyek.html"><span lang="hu">Környék</span><span lang="en">Area</span></a></li>
         <li><a href="gyik.html"><span lang="hu">GYIK</span><span lang="en">FAQ</span></a></li>
         <li><a href="#kapcsolat"><span lang="hu">Kapcsolat</span><span lang="en">Contact</span></a></li>
         <li class="nav-tools">
@@ -252,7 +252,7 @@
             <div><dt class="dt-ic"><svg class="ic" aria-hidden="true"><use href="#i-tree"/></svg><span lang="hu">Kert</span><span lang="en">Garden</span></dt><dd><span lang="hu">gondozott pázsit, napozóágyak, kerti zuhany</span><span lang="en">tended lawn, sun loungers, garden shower</span></dd></div>
             <div><dt class="dt-ic"><svg class="ic" aria-hidden="true"><use href="#i-roof"/></svg><span lang="hu">Terasz</span><span lang="en">Terrace</span></dt><dd><span lang="hu">fedett terasz, közös társalgó</span><span lang="en">covered terrace, shared lounge</span></dd></div>
             <div><dt class="dt-ic"><svg class="ic" aria-hidden="true"><use href="#i-flame"/></svg><span lang="hu">Főzés kint</span><span lang="en">Cooking out</span></dt><dd><span lang="hu">grill és bogrács, tűzifával, faszénnel, gyújtóssal</span><span lang="en">grill and cauldron, with firewood, charcoal and kindling</span></dd></div>
-            <div><dt class="dt-ic"><svg class="ic" aria-hidden="true"><use href="#i-parking"/></svg><span lang="hu">Parkolás</span><span lang="en">Parking</span></dt><dd><span lang="hu">ingyenes, kamerával figyelt: 4 autó a ház előtt, 1 a zárt udvaron</span><span lang="en">free, camera-monitored: 4 cars at the front, 1 in the closed yard</span></dd></div>
+            <div><dt class="dt-ic"><svg class="ic" aria-hidden="true"><use href="#i-parking"/></svg><span lang="hu">Parkolás</span><span lang="en">Parking</span></dt><dd><span lang="hu">ingyenes, kamerával figyelt: 4 autó a ház előtt, 1 a&nbsp;zárt&nbsp;udvaron</span><span lang="en">free, camera-monitored: 4 cars at the front, 1 in the closed yard</span></dd></div>
           </dl>
         </div>
       </div>
@@ -300,7 +300,7 @@
       </div>
       </div>
 
-      <!-- ÁRKALKULÁTOR: az adatok a CRM arak.json-ból (jovahagyva: false) — ELLENŐRIZENDŐ -->
+      <!-- ÁRKALKULÁTOR: árak és szabályok élőben a CRM-ből (Supabase public_prices RPC), tartalék: price-fallback JSON -->
       <form class="calc reveal" id="kalkulator" aria-labelledby="calc-title" novalidate>
         <h3 id="calc-title"><span lang="hu">Számolja ki a szállásdíjat</span><span lang="en">Estimate the price of your stay</span></h3>
         <p class="calc__terms"><span lang="hu">Legalább 2&nbsp;éjszaka · 60&nbsp;nappal előtte foglalva −5% · Az&nbsp;idegenforgalmi adó és&nbsp;a&nbsp;kisállat díja a&nbsp;helyszínen fizetendő.</span><span lang="en">Minimum 2&nbsp;nights · 5% off when booked 60&nbsp;days ahead · Tourist tax and&nbsp;pet fee are&nbsp;paid on&nbsp;site.</span></p>
@@ -452,78 +452,6 @@
   </section>
 
   <!-- ============ KÖRNYÉK ============ -->
-  <!-- KORNYEK:START (generálja: tools/build_kornyek.py a tools/kornyek.json-ból) -->
-  <section class="section" id="kornyek" aria-labelledby="near-title">
-    <div class="wrap">
-      <div class="section__head reveal">
-        <h2 id="near-title"><span lang="hu">Környék</span><span lang="en">The area</span></h2>
-        <p><span lang="hu">Minden távolság gyalogos útvonalon mérve, a ház kapujától. A helyre kattintva a Google Térkép megmutatja az útvonalat.</span><span lang="en">All distances are walking routes from our gate. Tap a place to see the route in Google Maps.</span></p>
-      </div>
-      <div class="near reveal">
-        <div class="near__group">
-          <h3><span lang="hu">Bevásárlás</span><span lang="en">Groceries</span></h3>
-          <ul class="near__list">
-            <li><a href="https://www.google.com/maps/dir/?api=1&amp;origin=47.612856%2C20.761123&amp;destination=Coop+Szuper%2C+F%C5%91+utca%2C+Tiszaf%C3%BCred&amp;travelmode=walking" target="_blank" rel="noopener"><span class="near__name">Coop Szuper</span><span class="near__addr">Fő utca</span><span class="near__d">560&nbsp;m</span></a></li>
-            <li><a href="https://www.google.com/maps/dir/?api=1&amp;origin=47.612856%2C20.761123&amp;destination=Tesco%2C+Mad%C3%A1ch+Imre+utca+2.%2C+Tiszaf%C3%BCred&amp;travelmode=walking" target="_blank" rel="noopener"><span class="near__name">Tesco</span><span class="near__addr">Madách Imre utca 2.</span><span class="near__d"><span lang="hu">1,0&nbsp;km</span><span lang="en">1.0&nbsp;km</span></span></a></li>
-            <li><a href="https://www.google.com/maps/dir/?api=1&amp;origin=47.612856%2C20.761123&amp;destination=Penny%2C+H%C3%BAsz%C3%B6les+%C3%BAt%2C+Tiszaf%C3%BCred&amp;travelmode=walking" target="_blank" rel="noopener"><span class="near__name">Penny</span><span class="near__addr">Húszöles út</span><span class="near__d"><span lang="hu">1,8&nbsp;km</span><span lang="en">1.8&nbsp;km</span></span></a></li>
-            <li><a href="https://www.google.com/maps/dir/?api=1&amp;origin=47.612856%2C20.761123&amp;destination=Spar%2C+Ady+Endre+utca+14.%2C+Tiszaf%C3%BCred&amp;travelmode=walking" target="_blank" rel="noopener"><span class="near__name">Spar</span><span class="near__addr">Ady Endre utca 14.</span><span class="near__d"><span lang="hu">1,8&nbsp;km</span><span lang="en">1.8&nbsp;km</span></span></a></li>
-            <li><a href="https://www.google.com/maps/dir/?api=1&amp;origin=47.612856%2C20.761123&amp;destination=Lidl%2C+H%C3%BAsz%C3%B6les+%C3%BAt+25.%2C+Tiszaf%C3%BCred&amp;travelmode=walking" target="_blank" rel="noopener"><span class="near__name">Lidl</span><span class="near__addr">Húszöles út 25.</span><span class="near__d"><span lang="hu">2,2&nbsp;km</span><span lang="en">2.2&nbsp;km</span></span></a></li>
-          </ul>
-        </div>
-        <div class="near__group">
-          <h3><span lang="hu">Pékség, piac, patika</span><span lang="en">Bakery, market, pharmacy</span></h3>
-          <ul class="near__list">
-            <li><a href="https://www.google.com/maps/dir/?api=1&amp;origin=47.612856%2C20.761123&amp;destination=Kiscip%C3%B3+P%C3%A9ks%C3%A9g%2C+F%C5%91+utca+20.%2C+Tiszaf%C3%BCred&amp;travelmode=walking" target="_blank" rel="noopener"><span class="near__name">Kiscipó Pékség</span><span class="near__addr">Fő utca 20.</span><span class="near__d">530&nbsp;m</span></a></li>
-            <li><a href="https://www.google.com/maps/dir/?api=1&amp;origin=47.612856%2C20.761123&amp;destination=BENU+Rem%C3%A9nys%C3%A9g+Gy%C3%B3gyszert%C3%A1r%2C+F%C5%91+utca+27.%2C+Tiszaf%C3%BCred&amp;travelmode=walking" target="_blank" rel="noopener"><span class="near__name"><span lang="hu">BENU Reménység Gyógyszertár</span><span lang="en">BENU Reménység pharmacy</span></span><span class="near__addr">Fő utca 27.</span><span class="near__d">610&nbsp;m</span></a></li>
-            <li><a href="https://www.google.com/maps/dir/?api=1&amp;origin=47.612856%2C20.761123&amp;destination=Tiszaf%C3%BCredi+piac&amp;travelmode=walking" target="_blank" rel="noopener"><span class="near__name"><span lang="hu">Piac</span><span lang="en">Market hall</span></span><span class="near__addr">Piac tér 2.</span><span class="near__d">620&nbsp;m</span></a></li>
-            <li><a href="https://www.google.com/maps/dir/?api=1&amp;origin=47.612856%2C20.761123&amp;destination=Gy%C3%B6ngy+Patika%2C+Mad%C3%A1ch+Imre+utca+2.%2C+Tiszaf%C3%BCred&amp;travelmode=walking" target="_blank" rel="noopener"><span class="near__name">Gyöngy Patika</span><span class="near__addr">Madách Imre utca 2.</span><span class="near__d"><span lang="hu">1,1&nbsp;km</span><span lang="en">1.1&nbsp;km</span></span></a></li>
-          </ul>
-        </div>
-        <div class="near__group">
-          <h3><span lang="hu">Éttermek</span><span lang="en">Restaurants</span></h3>
-          <ul class="near__list">
-            <li><a href="https://www.google.com/maps/dir/?api=1&amp;origin=47.612856%2C20.761123&amp;destination=Nemzeti+%C3%89tterem%2C+F%C5%91+utca+8.%2C+Tiszaf%C3%BCred&amp;travelmode=walking" target="_blank" rel="noopener"><span class="near__name">Nemzeti Étterem</span><span class="near__addr">Fő utca 8.</span><span class="near__d">380&nbsp;m</span></a></li>
-            <li><a href="https://www.google.com/maps/dir/?api=1&amp;origin=47.612856%2C20.761123&amp;destination=%C3%96reg+Hal%C3%A1sz+%C3%89tterem%2C+H%C3%BAsz%C3%B6les+%C3%BAt+80%2Fb%2C+Tiszaf%C3%BCred&amp;travelmode=walking" target="_blank" rel="noopener"><span class="near__name">Öreg Halász Étterem</span><span class="near__addr">Húszöles út 80/b</span><span class="near__d">620&nbsp;m</span></a></li>
-            <li><a href="https://www.google.com/maps/dir/?api=1&amp;origin=47.612856%2C20.761123&amp;destination=Park+%C3%89tterem%2C+G%C3%A1bor+%C3%81ron+%C3%BAt%2C+Tiszaf%C3%BCred&amp;travelmode=walking" target="_blank" rel="noopener"><span class="near__name">Park Étterem</span><span class="near__addr">Gábor Áron út</span><span class="near__d"><span lang="hu">1,1&nbsp;km</span><span lang="en">1.1&nbsp;km</span></span></a></li>
-            <li><a href="https://www.google.com/maps/dir/?api=1&amp;origin=47.612856%2C20.761123&amp;destination=AstaPasta+Pizza+%26+T%C3%A9sztab%C3%A1r%2C+Ady+Endre+utca+16.%2C+Tiszaf%C3%BCred&amp;travelmode=walking" target="_blank" rel="noopener"><span class="near__name">AstaPasta Pizza &amp; Tésztabár</span><span class="near__addr">Ady Endre utca 16.</span><span class="near__d"><span lang="hu">1,8&nbsp;km</span><span lang="en">1.8&nbsp;km</span></span></a></li>
-            <li><a href="https://www.google.com/maps/dir/?api=1&amp;origin=47.612856%2C20.761123&amp;destination=Mariska+%C3%89tterem%2C+Pankotay+J%C3%B3sa+Gy%C3%B6rgy+utca+10.%2C+Tiszaf%C3%BCred&amp;travelmode=walking" target="_blank" rel="noopener"><span class="near__name">Mariska Étterem</span><span class="near__addr">Pankotay Jósa György utca 10.</span><span class="near__d"><span lang="hu">2,3&nbsp;km</span><span lang="en">2.3&nbsp;km</span></span></a></li>
-            <li><a href="https://www.google.com/maps/dir/?api=1&amp;origin=47.612856%2C20.761123&amp;destination=Hable%C3%A1ny+%C3%89tterem%2C+Hunyadi+utca+2.%2C+Tiszaf%C3%BCred-%C3%96rv%C3%A9ny&amp;travelmode=walking" target="_blank" rel="noopener"><span class="near__name">Hableány Étterem</span><span class="near__addr">Tiszafüred-Örvény, Hunyadi utca 2.</span><span class="near__d"><span lang="hu">4,5&nbsp;km</span><span lang="en">4.5&nbsp;km</span></span></a></li>
-            <li><a href="https://www.google.com/maps/dir/?api=1&amp;origin=47.612856%2C20.761123&amp;destination=Feh%C3%A9r+Am%C3%BAr+Hal%C3%A1szcs%C3%A1rda%2C+K%C3%A9r%C3%A9sz+utca+1.%2C+Poroszl%C3%B3&amp;travelmode=walking" target="_blank" rel="noopener"><span class="near__name">Fehér Amúr Halászcsárda</span><span class="near__addr">Poroszló, Kérész utca 1.</span><span class="near__d"><span lang="hu">4,5&nbsp;km</span><span lang="en">4.5&nbsp;km</span></span></a></li>
-          </ul>
-        </div>
-        <div class="near__group">
-          <h3><span lang="hu">Strand, fürdő, bicikli</span><span lang="en">Beach, spa, cycling</span></h3>
-          <ul class="near__list">
-            <li><a href="https://www.google.com/maps/dir/?api=1&amp;origin=47.612856%2C20.761123&amp;destination=Thermal+Strand+%C3%A9s+Gy%C3%B3gyf%C3%BCrd%C5%91+Tiszaf%C3%BCred&amp;travelmode=walking" target="_blank" rel="noopener"><span class="near__name"><span lang="hu">Termálfürdő</span><span lang="en">Thermal spa</span></span><span class="near__addr">Fürdő utca 2.</span><span class="near__d"><span lang="hu">2,0&nbsp;km</span><span lang="en">2.0&nbsp;km</span></span></a></li>
-            <li><a href="https://www.google.com/maps/dir/?api=1&amp;origin=47.612856%2C20.761123&amp;destination=Tisza-tavi+Ker%C3%A9kp%C3%A1ros+Centrum%2C+Pankotay+J%C3%B3sa+Gy%C3%B6rgy+utca+1.%2C+Tiszaf%C3%BCred&amp;travelmode=walking" target="_blank" rel="noopener"><span class="near__name">Tisza-tavi Kerékpáros Centrum</span><span class="near__addr">Pankotay Jósa György utca 1.</span><span class="near__d"><span lang="hu">2,4&nbsp;km</span><span lang="en">2.4&nbsp;km</span></span></a></li>
-            <li><a href="https://www.google.com/maps/dir/?api=1&amp;origin=47.612856%2C20.761123&amp;destination=Tiszaf%C3%BCredi+szabadstrand&amp;travelmode=walking" target="_blank" rel="noopener"><span class="near__name"><span lang="hu">Városi szabadstrand</span><span lang="en">Town lake beach</span></span><span class="near__addr">Kikötő körút 7.</span><span class="near__d"><span lang="hu">2,8&nbsp;km</span><span lang="en">2.8&nbsp;km</span></span></a></li>
-            <li><a href="https://www.google.com/maps/dir/?api=1&amp;origin=47.612856%2C20.761123&amp;destination=Mancsos+Pancsol%C3%B3+kuty%C3%A1s+strand%2C+Kik%C3%B6t%C5%91+k%C3%B6r%C3%BAt%2C+Tiszaf%C3%BCred&amp;travelmode=walking" target="_blank" rel="noopener"><span class="near__name"><span lang="hu">Mancsos Pancsoló kutyás strand</span><span lang="en">Mancsos Pancsoló dog beach</span></span><span class="near__addr">Kikötő körút</span><span class="near__d"><span lang="hu">3,0&nbsp;km</span><span lang="en">3.0&nbsp;km</span></span></a></li>
-          </ul>
-        </div>
-        <div class="near__group">
-          <h3><span lang="hu">Látnivalók</span><span lang="en">Sights</span></h3>
-          <ul class="near__list">
-            <li><a href="https://www.google.com/maps/dir/?api=1&amp;origin=47.612856%2C20.761123&amp;destination=Ny%C3%BAz%C3%B3+G%C3%A1sp%C3%A1r+Fazekas+T%C3%A1jh%C3%A1z%2C+Malom+utca+14.%2C+Tiszaf%C3%BCred&amp;travelmode=walking" target="_blank" rel="noopener"><span class="near__name">Nyúzó Gáspár Fazekas Tájház</span><span class="near__addr">Malom utca 14.</span><span class="near__d">240&nbsp;m</span></a></li>
-            <li><a href="https://www.google.com/maps/dir/?api=1&amp;origin=47.612856%2C20.761123&amp;destination=Tariczky+Endre+R%C3%A9g%C3%A9szeti+Ki%C3%A1ll%C3%ADt%C3%A1s%2C+%C3%96rv%C3%A9nyi+%C3%BAt+11.%2C+Tiszaf%C3%BCred&amp;travelmode=walking" target="_blank" rel="noopener"><span class="near__name">Tariczky Endre Régészeti Kiállítás</span><span class="near__addr">Örvényi út 11.</span><span class="near__d">840&nbsp;m</span></a></li>
-            <li><a href="https://www.google.com/maps/dir/?api=1&amp;origin=47.612856%2C20.761123&amp;destination=Kiss+P%C3%A1l+M%C3%BAzeum%2C+Tariczky+s%C3%A9t%C3%A1ny+8.%2C+Tiszaf%C3%BCred&amp;travelmode=walking" target="_blank" rel="noopener"><span class="near__name">Kiss Pál Múzeum</span><span class="near__addr">Tariczky sétány 8.</span><span class="near__d"><span lang="hu">1,7&nbsp;km</span><span lang="en">1.7&nbsp;km</span></span></a></li>
-            <li><a href="https://www.google.com/maps/dir/?api=1&amp;origin=47.612856%2C20.761123&amp;destination=B%C5%91rm%C5%B1ves+Alkot%C3%B3h%C3%A1z%2C+Ady+Endre+utca+45.%2C+Tiszaf%C3%BCred&amp;travelmode=walking" target="_blank" rel="noopener"><span class="near__name">Bőrműves Alkotóház</span><span class="near__addr">Ady Endre utca 45.</span><span class="near__d"><span lang="hu">2,0&nbsp;km</span><span lang="en">2.0&nbsp;km</span></span></a></li>
-            <li><a href="https://www.google.com/maps/dir/?api=1&amp;origin=47.612856%2C20.761123&amp;destination=K%C3%A9r%C3%A9sz+K%C3%B6zpont%2C+Kistisza+%C3%BAt%2C+Tiszaf%C3%BCred&amp;travelmode=walking" target="_blank" rel="noopener"><span class="near__name">Kérész Központ</span><span class="near__addr">Kistisza út</span><span class="near__d"><span lang="hu">2,6&nbsp;km</span><span lang="en">2.6&nbsp;km</span></span></a></li>
-            <li><a href="https://www.google.com/maps/dir/?api=1&amp;origin=47.612856%2C20.761123&amp;destination=Tiszavir%C3%A1g+%C3%81rt%C3%A9ri+S%C3%A9ta%C3%BAt%2C+Moh%C3%A1ri+utca%2C+Tiszaf%C3%BCred-%C3%96rv%C3%A9ny&amp;travelmode=walking" target="_blank" rel="noopener"><span class="near__name">Tiszavirág Ártéri Sétaút</span><span class="near__addr">Tiszafüred-Örvény, Mohári utca</span><span class="near__d"><span lang="hu">5,2&nbsp;km</span><span lang="en">5.2&nbsp;km</span></span></a></li>
-            <li><a href="https://www.google.com/maps/dir/?api=1&amp;origin=47.612856%2C20.761123&amp;destination=Tisza-tavi+%C3%96kocentrum%2C+Kossuth+%C3%BAt+41.%2C+Poroszl%C3%B3&amp;travelmode=walking" target="_blank" rel="noopener"><span class="near__name">Tisza-tavi Ökocentrum</span><span class="near__addr">Poroszló, Kossuth út 41.</span><span class="near__d"><span lang="hu">10,3&nbsp;km</span><span lang="en">10.3&nbsp;km</span></span></a></li>
-          </ul>
-        </div>
-        <div class="near__group">
-          <h3><span lang="hu">Közlekedés</span><span lang="en">Getting around</span></h3>
-          <ul class="near__list">
-            <li><a href="https://www.google.com/maps/dir/?api=1&amp;origin=47.612856%2C20.761123&amp;destination=Tiszaf%C3%BCred+aut%C3%B3busz-%C3%A1llom%C3%A1s&amp;travelmode=walking" target="_blank" rel="noopener"><span class="near__name"><span lang="hu">Autóbusz-állomás</span><span lang="en">Bus station</span></span><span class="near__addr">Vasút utca</span><span class="near__d"><span lang="hu">1,8&nbsp;km</span><span lang="en">1.8&nbsp;km</span></span></a></li>
-            <li><a href="https://www.google.com/maps/dir/?api=1&amp;origin=47.612856%2C20.761123&amp;destination=Tiszaf%C3%BCred+vas%C3%BAt%C3%A1llom%C3%A1s&amp;travelmode=walking" target="_blank" rel="noopener"><span class="near__name"><span lang="hu">Vasútállomás</span><span lang="en">Railway station</span></span><span class="near__addr">Vasút utca</span><span class="near__d"><span lang="hu">2,0&nbsp;km</span><span lang="en">2.0&nbsp;km</span></span></a></li>
-          </ul>
-        </div>
-      </div>
-      <p class="near__note"><span lang="hu">5350 Tiszafüred, Igari út 21. OpenStreetMap-adatok alapján mérve, 2026. december.</span><span lang="en">5350 Tiszafüred, Igari út 21. Measured on OpenStreetMap data, December 2026.</span></p>
-    </div>
-  </section>
-  <!-- KORNYEK:END -->
 
 
   <!-- ============ GYIK (váltakozó sáv 2) ============ -->
@@ -551,7 +479,7 @@
             <div class="faq__a"><p><span lang="hu">Előzetes egyeztetéssel igen, <span class="nowrap">3&nbsp;000 Ft / éj</span> felárral. Az általuk okozott kár megtérítése a vendég felelőssége.</span><span lang="en">Yes, by prior arrangement, with a surcharge of <span class="nowrap">HUF 3,000 / night.</span> Any damage caused is the guest's responsibility.</span></p></div></details>
           <details id="tavolsagok"><summary><span><span lang="hu">Milyen messze van a strand, a bolt és a vasútállomás?</span><span lang="en">How far are the beach, the shops and the station?</span></span><span class="faq__mark" aria-hidden="true"></span></summary>
             <div class="faq__a">
-              <p><span lang="hu">Tiszafüred csendes részén, az Igari úton vagyunk. Gyalogos útvonalon mérve (minden hely címmel: <a class="inline-link" href="index.html#kornyek">Környék</a>):</span><span lang="en">On a quiet part of Tiszafüred, on Igari út. Walking distances (every place with its address: <a class="inline-link" href="index.html#kornyek">The area</a>):</span></p>
+              <p><span lang="hu">Tiszafüred csendes részén, az Igari úton vagyunk. Gyalogos útvonalon mérve (minden hely címmel: <a class="inline-link" href="kornyek.html">Környék</a>):</span><span lang="en">On a quiet part of Tiszafüred, on Igari út. Walking distances (every place with its address: <a class="inline-link" href="kornyek.html">The area</a>):</span></p>
               <dl class="facts faq__facts">
             <div><dt><span lang="hu">Pékség</span><span lang="en">Bakery</span></dt><dd><span class="nowrap">530 m</span></dd></div>
             <div><dt><span lang="hu">Piac, gyógyszertár</span><span lang="en">Market, pharmacy</span></dt><dd><span class="nowrap">620 m</span> · <span class="nowrap">610 m</span></dd></div>

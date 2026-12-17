@@ -77,6 +77,8 @@ def main():
         "gyik": ("Gyakori kérdések — Holdudvar Vendégház", "FAQ — Holdudvar Guesthouse", False,
                  faq_page(re.sub(r"<(/?)h3>", lambda m: "<" + m.group(1) + "h2>", qs.replace("<details data-kiemelt", "<details")).rstrip())),
     }
+    pages["kornyek"] = ("Környék — Holdudvar Vendégház", "The area — Holdudvar Guesthouse", False,
+                        (SRC / "_kornyek-tartalom.html").read_text(encoding="utf-8").split("\n", 1)[1])
     pages["naptar"] = ("Szabad időpontok — Holdudvar Vendégház", "Availability — Holdudvar Guesthouse", False,
                        (ROOT / "tools" / "_naptar_body.html").read_text(encoding="utf-8"))
     for slug, (thu, ten, lb, body) in pages.items():

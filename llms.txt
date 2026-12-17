@@ -28,7 +28,7 @@
 - Gyalogos útvonalon mérve: Kiscipó Pékség 530 m, piac 620 m, gyógyszertár 610 m, Nemzeti Étterem 380 m
 - Tesco 1,0 km, Penny 1,8 km, Spar 1,8 km, Lidl 2,2 km
 - Autóbusz-állomás 1,8 km, vasútállomás 2,0 km, városi szabadstrand 2,8 km, termálfürdő 2,0 km
-- Minden hely címmel: https://holdudvarvendeghaz.hu/#kornyek
+- Minden hely címmel: https://holdudvarvendeghaz.hu/kornyek.html
 - Jó kiindulópont a Tisza-tóhoz és a Hortobágyhoz
 
 ## Kapcsolat
