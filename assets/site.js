@@ -414,9 +414,9 @@
             '<span class="qapt__t"><span class="qapt__n">' + esc(a.name) + '</span><span class="qapt__cap">' + (m.facts[a.name] ? m.facts[a.name] + '\u00a0· ' : '') + '<span class="qapt__nw">' + m.cap(a.capacity) + '</span></span></span>' +
             '<span class="qapt__tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span></label>' +
           (s.on ? '<div class="qapt__b">' +
-            '<div class="qapt__r"><span>' + m.ad + '</span><div class="qround"><button type="button" data-act="adm" aria-label="' + m.lessAd + '"' + (s.adults <= 1 ? ' disabled' : '') + '>−</button><output>' + s.adults + '</output><button type="button" data-act="adp" aria-label="' + m.moreAd + '"' + (n >= a.capacity ? ' disabled' : '') + '>+</button></div></div>' +
+            '<div class="qapt__r"><span>' + m.ad + '</span><div class="qround"><button type="button" data-act="adm" aria-label="' + m.lessAd + '"' + (s.adults <= 1 || n <= 2 ? ' disabled' : '') + '>−</button><output>' + s.adults + '</output><button type="button" data-act="adp" aria-label="' + m.moreAd + '"' + (n >= a.capacity ? ' disabled' : '') + '>+</button></div></div>' +
             '<div class="qapt__kb"><span>' + m.kids + '</span><div class="qapt__kids">' +
-              s.kids.map(function (age, i) { return '<span class="qkid"><select data-act="kage" data-i="' + i + '" aria-label="' + m.kidAge + '">' + ageOpts(age) + '</select><button type="button" class="qkid__x" data-act="kdel" data-i="' + i + '" aria-label="' + m.delKid + '">×</button></span>'; }).join('') +
+              s.kids.map(function (age, i) { return '<span class="qkid"><select data-act="kage" data-i="' + i + '" aria-label="' + m.kidAge + '">' + ageOpts(age) + '</select><button type="button" class="qkid__x" data-act="kdel" data-i="' + i + '" aria-label="' + m.delKid + '"' + (n <= 2 ? ' disabled' : '') + '>×</button></span>'; }).join('') +
               '<button type="button" class="qadd" data-act="kadd"' + (n >= a.capacity ? ' disabled' : '') + '>' + m.addKid + '</button></div></div>' +
           '</div>' : '') + '</div>';
       }).join('');
@@ -425,10 +425,11 @@
       var b = e.target.closest('button[data-act]'); if (!b) return;
       var box = b.closest('[data-apt]'), apt = box.getAttribute('data-apt'), s = Q.a[apt], act = b.getAttribute('data-act');
       var cap = APTS.filter(function (a) { return a.name === apt; })[0].capacity;
-      if (act === 'adm') s.adults = Math.max(1, s.adults - 1);
+      // legalább 2 vendég apartmanonként (1 főt nem fogadunk)
+      if (act === 'adm') { if (s.adults > 1 && s.adults + s.kids.length > 2) s.adults--; }
       else if (act === 'adp' && s.adults + s.kids.length < cap) s.adults++;
       else if (act === 'kadd' && s.adults + s.kids.length < cap) s.kids.push(8);
-      else if (act === 'kdel') s.kids.splice(+b.getAttribute('data-i'), 1);
+      else if (act === 'kdel') { if (s.adults + s.kids.length > 2) s.kids.splice(+b.getAttribute('data-i'), 1); }
       else return;
       renderApts(); renderCalc();
       var again = aptBox.querySelector('[data-apt="' + apt + '"] [data-act="' + act + '"]:not([disabled])') || aptBox.querySelector('[data-apt="' + apt + '"] input');
