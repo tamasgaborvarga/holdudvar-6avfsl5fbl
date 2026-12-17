@@ -22,14 +22,19 @@ OUT = ROOT / "tools" / "map-data.json"
 CACHE = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "tools" / ".osm-cache"
 
 # a térkép kivágata (lon0, lat0, lon1, lat1) és szélessége a viewBox-ban
-BBOX = (20.724, 47.602, 20.769, 47.632)
-W = 600
+BBOX = (20.676, 47.596, 20.800, 47.648)
+W = 1400
 LAT0 = (BBOX[1] + BBOX[3]) / 2
 KX = math.cos(math.radians(LAT0))
 H = round(W * (BBOX[3] - BBOX[1]) / ((BBOX[2] - BBOX[0]) * KX))
 # letöltés: kicsit nagyobb a kivágatnál, négy darabban (az OSM API korlátja miatt)
-TILES = ["20.718,47.596,20.746,47.616", "20.746,47.596,20.775,47.616",
-         "20.718,47.616,20.746,47.638", "20.746,47.616,20.775,47.638"]
+TILES = ["20.722,47.596,20.750,47.616", "20.750,47.596,20.780,47.616",
+         "20.722,47.616,20.750,47.638", "20.750,47.616,20.780,47.638",
+         "20.698,47.594,20.722,47.622", "20.698,47.622,20.722,47.650",
+         "20.722,47.638,20.752,47.650", "20.752,47.638,20.784,47.650",
+         "20.780,47.594,20.784,47.638", "20.722,47.594,20.780,47.596",
+         "20.676,47.594,20.698,47.622", "20.676,47.622,20.698,47.650",
+         "20.784,47.594,20.800,47.622", "20.784,47.622,20.800,47.650"]
 UA = {"User-Agent": "holdudvar-map-build/1.0"}
 
 
@@ -55,7 +60,7 @@ def load(root):
 
 
 for i, bb in enumerate(TILES):
-    load(get(f"https://api.openstreetmap.org/api/0.6/map?bbox={bb}", CACHE / f"t{i + 1}.osm"))
+    load(get(f"https://api.openstreetmap.org/api/0.6/map?bbox={bb}", CACHE / ("map_" + bb.replace(",", "_") + ".osm")))
 
 
 def is_water(t):
@@ -81,7 +86,7 @@ def coords(nd):
     return [proj(N[n]) for n in nd if n in N]
 
 
-VIEW = box(-4, -4, W + 4, H + 4)
+VIEW = box(0, 0, W, H)
 
 
 def mp_from_relation(m):
@@ -135,7 +140,7 @@ def ring(cs):
     return "M" + "L".join(f"{fmt(x)} {fmt(y)}" for x, y in pts[:-1]) + "Z"
 
 
-def area_d(geoms, tol=0.7):
+def area_d(geoms, tol=0.35):
     g = unary_union(geoms).intersection(VIEW).simplify(tol)
     polys = getattr(g, "geoms", [g])
     out = []
@@ -146,7 +151,7 @@ def area_d(geoms, tol=0.7):
     return "".join(out)
 
 
-def line_d(geoms, tol=0.6):
+def line_d(geoms, tol=0.3):
     g = unary_union(geoms).intersection(VIEW)
     g = linemerge(g) if g.geom_type == "MultiLineString" else g
     g = g.simplify(tol)
@@ -161,7 +166,7 @@ def line_d(geoms, tol=0.6):
 data = {
     "_forras": "© OpenStreetMap-közreműködők (ODbL). Készítette: tools/fetch_map_data.py",
     "bbox": BBOX, "w": W, "h": H,
-    "water": area_d(water), "green": area_d(green, 1.0), "canal": line_d(canal),
+    "water": area_d(water), "green": area_d(green, 0.6), "canal": line_d(canal),
     "major": line_d(major), "minor": line_d(minor), "rail": line_d(rail),
 }
 OUT.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")

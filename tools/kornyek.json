@@ -176,7 +176,7 @@
         {
           "name": "Hableány Étterem",
           "addr": "Hunyadi utca 2.",
-          "town": "Tiszafüred-Örvény",
+          "town": "Tiszaörvény",
           "m": 4489,
           "ll": [
             47.605736,
@@ -388,7 +388,7 @@
         {
           "name": "Tiszavirág Ártéri Sétaút",
           "addr": "Mohári utca",
-          "town": "Tiszafüred-Örvény",
+          "town": "Tiszaörvény",
           "m": 5246,
           "ll": [
             47.612742,

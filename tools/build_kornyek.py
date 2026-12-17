@@ -20,6 +20,21 @@ ORIGIN = "47.612856,20.761123"  # a ház előtti pont az Igari úton
 HOME = (47.612856, 20.761123)
 MAP = json.loads((ROOT / "tools" / "map-data.json").read_text(encoding="utf-8"))
 
+ICONS = {  # 16x16-os vonalas ikonok csoportonként (a csoport magyar neve szerint)
+    "Bevásárlás": "M3.5 5.5h9l-.8 8.5H4.3z M6 5.5V4.5a2 2 0 0 1 4 0v1",
+    "Pékség, piac, patika": "M2.5 9a5.5 4 0 0 1 11 0v4h-11z M5.5 6.2v2.3 M8 5.4v2.8 M10.5 6.2v2.3",
+    "Éttermek": "M4.5 2v12 M3 2v3.5a1.5 1.5 0 0 0 3 0V2 M11.5 14V2c-1.8 1-2.8 3.2-2.8 6h2.8",
+    "Cukrászda, fagyi": "M4.3 6.8a3.7 3.7 0 0 1 7.4 0z M4.6 6.8 8 14.2l3.4-7.4",
+    "Strand, fürdő, bicikli": "M1.5 6.2c1.6-1.4 3.2-1.4 4.8 0s3.2 1.4 4.8 0 2.6-1.3 3.4-.5 M1.5 10.8c1.6-1.4 3.2-1.4 4.8 0s3.2 1.4 4.8 0 2.6-1.3 3.4-.5",
+    "Látnivalók": "M2 6.2 8 2.5l6 3.7z M3.8 6.2v6 M6.6 6.2v6 M9.4 6.2v6 M12.2 6.2v6 M2 13.6h12",
+    "Közlekedés": "M3.5 2.5h9v9h-9z M3.5 8h9 M5 14v-2.5 M11 14v-2.5 M5.5 5h5",
+}
+
+
+def icon(gname, cls="nm-ic"):
+    return f'<svg class="{cls}" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="{ICONS[gname]}"/></svg>'
+
+
 de_pairs = {}
 
 
@@ -61,7 +76,7 @@ for gi, g in enumerate(DATA["groups"], 1):
             addr = f'{html.escape(it["town"])}, {addr}'
         rows.append(
             f'            <li data-n="{n}"><a href="{route_url(it)}" target="_blank" rel="noopener">'
-            f'<span class="near__no g{gi}" aria-hidden="true">{n}</span>'
+            f'<span class="near__no g{gi}" aria-hidden="true">{icon(g["hu"])}</span>'
             f'<span class="near__name">{name}</span>'
             f'<span class="near__addr">{addr}</span>'
             f'<span class="near__d">{dist(it["m"])}</span></a></li>'
@@ -72,6 +87,15 @@ for gi, g in enumerate(DATA["groups"], 1):
         '          <ul class="near__list">\n' + "\n".join(rows) + "\n          </ul>\n        </div>"
     )
 
+PLACES = [  # helynév-feliratok a térképen: (szöveg, lat, lon, osztály, igazítás)
+    ("Tiszafüred", 47.6225, 20.7720, "nm-town", "middle"),
+    ("Tiszaörvény", 47.6000, 20.7160, "nm-town", "middle"),
+    ("← Poroszló", 47.6400, 20.6790, "nm-town", "start"),
+    ("Tisza-tó", 47.6205, 20.7185, "nm-water-label", "middle"),
+    ("Tisza", 47.6458, 20.7450, "nm-water-label", "middle"),
+]
+
+
 def build_map():
     lon0, lat0, lon1, lat1 = MAP["bbox"]
     W, H = MAP["w"], MAP["h"]
@@ -79,78 +103,64 @@ def build_map():
     def proj(ll):
         return ((ll[1] - lon0) / (lon1 - lon0) * W, (lat1 - ll[0]) / (lat1 - lat0) * H)
 
+    f = lambda v: f"{v:.1f}".rstrip("0").rstrip(".")
     hx, hy = proj(HOME)
-    R, PAD = 10, 26
-    pts = []
+    PAD = 22
+    mk, xs, ys = [], [hx], [hy]
     for num, gi, it in pins:
         x, y = proj(it["ll"])
-        far = not (PAD <= x <= W - PAD and PAD <= y <= H - PAD)
-        if far:  # a kivágaton kívüli hely: a szélre, a ház felőli irányba
+        arrow = ""
+        if not (PAD <= x <= W - PAD and PAD <= y <= H - PAD):  # a kivágaton kívül: a szélre, a ház felőli irányba
             dx, dy = x - hx, y - hy
             t = min(((W - PAD - hx) / dx) if dx > 0 else ((PAD - hx) / dx) if dx < 0 else 9e9,
                     ((H - PAD - hy) / dy) if dy > 0 else ((PAD - hy) / dy) if dy < 0 else 9e9)
+            ang = math.degrees(math.atan2(dy, dx))
             x, y = hx + dx * t, hy + dy * t
-        pts.append({"n": num, "g": gi, "it": it, "x0": x, "y0": y, "x": x, "y": y, "far": far,
-                    "ang": math.degrees(math.atan2(y - hy, x - hx))})
-    # egymásra csúszó pöttyök szétrendezése (a ház helye fix)
-    MIN = 2 * R + 1.5
-    for _ in range(500):
-        moved = False
-        for i, a in enumerate(pts):
-            dx, dy = a["x"] - hx, a["y"] - hy  # a ház jelölője fix akadály
-            d = math.hypot(dx, dy) or 0.01
-            if d < R + 15:
-                a["x"] += dx / d * (R + 15 - d)
-                a["y"] += dy / d * (R + 15 - d)
-                moved = True
-            for b in pts[i + 1:]:
-                dx, dy = b["x"] - a["x"], b["y"] - a["y"]
-                d = math.hypot(dx, dy)
-                if d < MIN:
-                    if d < 0.01:
-                        dx, dy, d = 0.6, 0.8, 1.0
-                    push = (MIN - d) / 2 + 0.05
-                    a["x"] -= dx / d * push
-                    a["y"] -= dy / d * push
-                    b["x"] += dx / d * push
-                    b["y"] += dy / d * push
-                    moved = True
-        for a in pts:
-            a["x"] = min(max(a["x"], R + 2), W - R - 2)
-            a["y"] = min(max(a["y"], R + 2), H - R - 2)
-        if not moved:
-            break
-    f = lambda v: f"{v:.1f}".rstrip("0").rstrip(".")
-    lead, mk = [], []
-    for p in pts:
-        if not p["far"] and math.hypot(p["x"] - p["x0"], p["y"] - p["y0"]) > 3:
-            lead.append(f'<g class="g{p["g"]}" data-g="{p["g"]}"><path d="M{f(p["x0"])} {f(p["y0"])}L{f(p["x"])} {f(p["y"])}"/><circle cx="{f(p["x0"])}" cy="{f(p["y0"])}" r="2"/></g>')
-        arrow = ""
-        if p["far"]:
-            arrow = f'<path class="nm-arrow" transform="rotate({f(p["ang"])})" d="M12 -5L19 0L12 5Z"/>'
-        mk.append(f'<a class="nm-pin g{p["g"]}" data-g="{p["g"]}" data-n="{p["n"]}" href="{route_url(p["it"])}" target="_blank" rel="noopener" tabindex="-1" '
-                  f'transform="translate({f(p["x"])} {f(p["y"])})">{arrow}<circle r="{R}"/><text dy=".35em">{p["n"]}</text></a>')
+            arrow = f'<path class="nm-arrow" transform="rotate({f(ang)})" d="M12 -5L19 0L12 5Z"/>'
+        elif it["m"] < 3500:
+            xs.append(x)
+            ys.append(y)
+        mk.append(f'<a class="nm-pin g{gi}" data-g="{gi}" data-n="{num}" data-x="{f(x)}" data-y="{f(y)}" '
+                  f'href="{route_url(it)}" target="_blank" rel="noopener" tabindex="-1" transform="translate({f(x)} {f(y)})">'
+                  f'<g class="nm-s">{arrow}<circle r="11"/><path class="nm-glyph" transform="translate(-6.5 -6.5) scale(.8125)" d="{ICONS[DATA["groups"][gi - 1]["hu"]]}"/></g></a>')
+    m0 = 40  # a kezdő nézet: a város helyei, kis ráhagyással
+    ib = (max(min(xs) - m0, 0), max(min(ys) - m0, 0), min(max(xs) + m0, W), min(max(ys) + m0, H))
+    labels = []
+    for text, la, lo, cls, anchor in PLACES:
+        x, y = proj((la, lo))
+        labels.append(f'<g transform="translate({f(x)} {f(y)})"><text class="nm-s {cls}" text-anchor="{anchor}">{html.escape(text)}</text></g>')
     m = MAP
     chips = [f'<button type="button" class="nm-chip" data-g="0" aria-pressed="true">{bi("Mind", "All", "Alle")}</button>']
     for gi, g in enumerate(DATA["groups"], 1):
-        chips.append(f'<button type="button" class="nm-chip g{gi}" data-g="{gi}" aria-pressed="false"><i aria-hidden="true"></i>{bi(g["hu"], g["en"], g["de"])}</button>')
+        chips.append(f'<button type="button" class="nm-chip g{gi}" data-g="{gi}" aria-pressed="false">{icon(g["hu"])}{bi(g["hu"], g["en"], g["de"])}</button>')
+    de_pairs["Filter the map"] = "Karte filtern"
+    de_pairs["Zoom in"] = "Vergrößern"
+    de_pairs["Zoom out"] = "Verkleinern"
+    de_pairs["Show the whole town"] = "Ganze Stadt anzeigen"
     return f'''      <figure class="near-map">
         <div class="nm-chips" role="group" aria-label="Szűrés a térképen" data-en-aria="Filter the map">{"".join(chips)}</div>
-        <svg viewBox="0 0 {W} {H}" aria-hidden="true" focusable="false">
-          <rect class="nm-bg" width="{W}" height="{H}"/>
-          <path class="nm-green" d="{m["green"]}"/>
-          <path class="nm-water" d="{m["water"]}"/>
-          <path class="nm-canal" d="{m["canal"]}"/>
-          <path class="nm-minor" d="{m["minor"]}"/>
-          <path class="nm-major" d="{m["major"]}"/>
-          <path class="nm-rail" d="{m["rail"]}"/>
-          <text class="nm-label" x="40" y="90">Tisza-tó</text>
-          <g class="nm-leaders">{"".join(lead)}</g>
-          <g class="nm-home" transform="translate({f(hx)} {f(hy)})"><circle r="13"/><circle class="nm-moon" r="6.5"/><circle r="5.5" cx="3" cy="-2.5"/><text x="18" dy=".35em">Holdudvar</text></g>
-          <g class="nm-pins">{"".join(mk)}</g>
-          <g class="nm-tip" hidden><rect rx="6" height="28"/><text y="19"></text></g>
-        </svg>
-        <figcaption>© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener" tabindex="-1">OpenStreetMap</a></figcaption>
+        <div class="nm-frame">
+          <svg viewBox="{" ".join(f(v) for v in (ib[0], ib[1], ib[2] - ib[0], ib[3] - ib[1]))}" data-full="0 0 {W} {H}" data-ib="{" ".join(f(v) for v in ib)}" data-home="{f(hx)} {f(hy)}" aria-hidden="true" focusable="false">
+            <rect class="nm-bg" x="-2000" y="-2000" width="{W + 4000}" height="{H + 4000}"/>
+            <path class="nm-green" d="{m["green"]}"/>
+            <path class="nm-water" d="{m["water"]}"/>
+            <path class="nm-canal" d="{m["canal"]}"/>
+            <path class="nm-minor" d="{m["minor"]}"/>
+            <path class="nm-major" d="{m["major"]}"/>
+            <path class="nm-rail" d="{m["rail"]}"/>
+            <g class="nm-labels">{"".join(labels)}</g>
+            <g class="nm-leaders"></g>
+            <g class="nm-home" transform="translate({f(hx)} {f(hy)})"><g class="nm-s"><circle r="13"/><circle class="nm-moon" r="6.5"/><circle class="nm-cut" r="5.5" cx="3" cy="-2.5"/><text x="18" dy=".35em">Holdudvar</text></g></g>
+            <g class="nm-pins">{"".join(mk)}</g>
+            <g class="nm-tip" hidden><g class="nm-s"><rect rx="6" height="28"/><text x="10" y="19"></text></g></g>
+          </svg>
+          <div class="nm-ctl">
+            <button type="button" data-z="in" aria-label="Nagyítás" data-en-aria="Zoom in">+</button>
+            <button type="button" data-z="out" aria-label="Kicsinyítés" data-en-aria="Zoom out">−</button>
+            <button type="button" data-z="reset" aria-label="Az egész város" data-en-aria="Show the whole town"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4"/></svg></button>
+          </div>
+        </div>
+        <figcaption><span lang="hu">Nagyítás: + gomb, dupla kattintás vagy Ctrl + görgetés. Húzással mozgatható.</span><span lang="en">Zoom with +, a double click or Ctrl + scroll. Drag to move.</span> · © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a></figcaption>
       </figure>'''
 
 
@@ -159,6 +169,7 @@ head_en = "Distance from the house. Tap a place to see the route in Google Maps.
 head_de = "Entfernung vom Haus. Tippen Sie auf einen Ort, um die Route in Google Maps zu sehen."
 de_pairs[head_en] = head_de
 de_pairs["The area"] = "Umgebung"
+de_pairs["Zoom with +, a double click or Ctrl + scroll. Drag to move."] = "Vergrößern mit +, Doppelklick oder Strg + Scrollen. Zum Verschieben ziehen."
 de_pairs["5350 Tiszafüred, Igari út 21. Measured on OpenStreetMap data, December 2026."] = \
     "5350 Tiszafüred, Igari út 21. Gemessen auf Basis von OpenStreetMap-Daten, Dezember 2026."
 
@@ -169,11 +180,9 @@ section = f'''<!-- generálja: tools/build_kornyek.py a tools/kornyek.json-ból,
         <h1 id="near-title"><span lang="hu">Környék</span><span lang="en">The area</span></h1>
         <p><span lang="hu">{head_hu}</span><span lang="en">{head_en}</span></p>
       </div>
-      <div class="near-wrap">
+{build_map()}
       <div class="near reveal">
 {chr(10).join(groups)}
-      </div>
-{build_map()}
       </div>
       <p class="near__note"><span lang="hu">5350 Tiszafüred, Igari út 21. OpenStreetMap-adatok alapján mérve, 2026. december.</span><span lang="en">5350 Tiszafüred, Igari út 21. Measured on OpenStreetMap data, December 2026.</span></p>
       <p class="page-cta reveal"><a class="btn btn--primary" href="index.html#kalkulator"><span lang="hu">Ajánlatkérés</span><span lang="en">Request a quote</span></a></p>
