@@ -282,7 +282,7 @@
   /* ---- árkalkulátor: a CRM árai és szabályai (Supabase public_prices), ugyanaz a számítás, mint a CRM Árak fülén ----
      Árak: apartmanonkénti ársávok 2 főre (privát csatorna). A további vendégek felára az alapár %-a; gyerekek életkor szerint.
      Végösszeg apartmanonként LEFELÉ 1 000 Ft-ra kerekítve (a vendég javára), így a 20% előleg is kerek összeg.
-     A Szállás.hu ár csak a „közvetlenül olcsóbb” százalékhoz kell, a szám nem jelenik meg. */
+     A Szállás.hu-árat (SZLIVE) a „közvetlenül olcsóbb” megtakarításhoz használjuk. */
   var calc = document.getElementById('calc');
   var renderCalc = function () {};
   if (calc && document.getElementById('price-fallback')) {
@@ -290,6 +290,19 @@
     var PCFG = null; try { PCFG = JSON.parse(document.getElementById('price-config').textContent); } catch (e) {}
     var DEF = { base: 2, adultPct: 50, freeTo: 2, midTo: 5, midPct: 50, highPct: 100, ifa: 500, ifaAge: 18, pet: 3000, e1d: 60, e1p: 5, e2d: 60, e2p: 0, adultApt: { 'Holdfény': 40 } };
     var R = DEF, RATES = [], APTS = [];
+    // A Szállás.hu valós ára (Ft/éj, IFA nélkül, felnőttek száma szerint, egész évben egységes),
+    // a nyilvános oldalról leolvasva 2026-12-17. Ha a Szállás.hu-n változik az ár, itt is frissíteni kell.
+    // A gyerekeket nem számoljuk bele (nem ismert, ott hogyan árazzák), így a megtakarítás inkább kevesebb, mint több.
+    var SZLIVE = {
+      'Telihold': { 1: 26000, 2: 32000, 3: 39000, 4: 48000 },
+      'Félhold': { 1: 32000, 2: 32000, 3: 39000, 4: 44000 },
+      'Holdfény': { 1: 48000, 2: 48000, 3: 48000, 4: 56000, 5: 60000, 6: 66000 }
+    };
+    var szPrice = function (apt, s, nights) {
+      var t = SZLIVE[apt], n = Math.max(1, s.adults);
+      if (!t || !t[n]) return { missing: [1], total: NaN };
+      return { missing: [], total: t[n] * nights.length };
+    };
     var cIn = document.getElementById('c-arrive'), cOut = document.getElementById('c-depart');
     var aptBox = document.getElementById('c-apts'), out = document.getElementById('c-out');
     var nOut = document.getElementById('c-nights'), petOut = document.getElementById('c-pets');
@@ -456,7 +469,7 @@
       var over = list.filter(function (x) { return x.ad + x.kids.length > x.cap; });
       if (over.length) return fail(m.over(over[0].name, over[0].ad + over[0].kids.length, over[0].cap), 1);
       last.nights = nights.length;
-      var res = list.map(function (x) { var s = { adults: x.ad, kids: x.kids }; return { x: x, p: priceApt(x.name, s, 'privat', nights), sz: priceApt(x.name, s, 'szallas_hu', nights) }; });
+      var res = list.map(function (x) { var s = { adults: x.ad, kids: x.kids }; return { x: x, p: priceApt(x.name, s, 'privat', nights), sz: szPrice(x.name, s, nights) }; });
       var miss = res.filter(function (r) { return r.p.missing.length; });
       if (miss.length) {
         var closed = miss[0].p.missing.some(function (d) { var mo = +d.slice(5, 7); return mo < 4 || mo > 10; });
@@ -482,7 +495,7 @@
         last.sums[r.x.name] = fin; total += fin;
       });
       last.total = total; last.early = ePct;
-      // Szállás.hu ugyanerre (a CRM Szállás.hu ársávjaiból, kb. ezresre kerekítve); csak ha drágább, mint nálunk
+      // Szállás.hu ugyanerre (a valós Szállás.hu-árból, SZLIVE, kb. ezresre kerekítve); csak ha drágább, mint nálunk
       var szT = isFinite(rawSz) ? Math.round(rawSz * (ePct && R.eSz ? 1 - ePct / 100 : 1) / 1000) * 1000 : 0;
       var save = szT > total ? szT - total : 0;
       last.saving = save; last.sz = szT;
