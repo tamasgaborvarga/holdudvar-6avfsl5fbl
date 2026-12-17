@@ -8,6 +8,13 @@
 
   function store(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
   function lang() { var l = root.getAttribute('data-lang'); return l === 'en' || l === 'de' ? l : 'hu'; }
+  // last minute: ma (teszthez ?lmtoday=ÉÉÉÉ-HH-NN), az ablak vége = a jövő hét vasárnapja; júl–aug nincs last minute
+  var LM_SKIP = [7, 8];
+  function lmToday() {
+    var q = /[?&]lmtoday=(\d{4})-(\d\d)-(\d\d)/.exec(location.search);
+    var t = q ? new Date(+q[1], +q[2] - 1, +q[3]) : new Date(); t.setHours(0, 0, 0, 0); return t;
+  }
+  function lmEnd(t0) { var e = new Date(t0); e.setDate(e.getDate() + (7 - e.getDay()) % 7 + 7); return e; }
 
   /* ---- nyelv ---- */
   function applyLang(l) {
@@ -331,7 +338,7 @@
         order: 'A távozás az érkezés utáni nap vagy később legyen.', past: 'Az érkezés nem lehet múltbeli nap.',
         min: function (n) { return 'Legalább ' + n + ' éjszakára fogadunk vendégeket.'; }, over: function (a, n, c) { return a + ': ' + n + ' vendég, a férőhely ' + c + ' fő.'; },
         closed: 'Április 1. és október 31. között vagyunk nyitva.', offer: 'Erre az időszakra az árat ajánlatban küldjük el.',
-        szWas: 'Szállás.hu-n ugyanez listaáron:', cheaper: function (v) { return 'Ön ' + v + '-ot spórol'; }, direct: 'közvetlenül nálunk', freeN: function (n) { return 'Mintha ' + (n === 1 ? 'egy' : n) + ' éjszakát ingyen kapna'; }, msgSz: 'Szállás.hu-n ugyanez listaáron: ', free: 'szabad', busy: 'erre az időszakra foglalt', earlyC: function (p) { return 'Korai foglalás −' + p + '%'; }, grand: 'Végösszeg', facts: { 'Telihold': 'Saját terasz, privát bejárat', 'Félhold': 'Franciaágy és 2 különálló heverő', 'Holdfény': '2 hálószoba, tágas nappali' }, sum: 'Összesen' },
+        szWas: 'Szállás.hu-n ugyanez listaáron:', cheaper: function (v) { return 'Ön ' + v + '-ot spórol'; }, direct: 'közvetlenül nálunk', freeN: function (n) { return 'Mintha ' + (n === 1 ? 'egy' : n) + ' éjszakát ingyen kapna'; }, msgSz: 'Szállás.hu-n ugyanez listaáron: ', free: 'szabad', busy: 'erre az időszakra foglalt', earlyC: function (p) { return 'Korai foglalás −' + p + '%'; }, lm: function (p) { return 'last minute kedvezmény (−' + p + '%)'; }, lmC: function (p) { return 'Last minute −' + p + '%'; }, grand: 'Végösszeg', facts: { 'Telihold': 'Saját terasz, privát bejárat', 'Félhold': 'Franciaágy és 2 különálló heverő', 'Holdfény': '2 hálószoba, tágas nappali' }, sum: 'Összesen' },
       en: { ad: 'Adults', kids: 'Children', addKid: '+ Child', yrs: ' yrs', cap: function (n) { return 'up to ' + n + ' guests'; },
         lessAd: 'Fewer adults', moreAd: 'More adults', delKid: 'Remove child', kidAge: 'Age of child',
         price: 'Your price when booking direct', night: ' nights', guest: ' guests',
@@ -346,7 +353,7 @@
         order: 'Departure must be at least one day after arrival.', past: 'Arrival cannot be in the past.',
         min: function (n) { return 'The minimum stay is ' + n + ' nights.'; }, over: function (a, n, c) { return a + ': ' + n + ' guests, it sleeps ' + c + '.'; },
         closed: 'We are open from 1 April to 31 October.', offer: 'For these dates we send the price in an offer.',
-        szWas: 'Same stay on Szállás.hu at list price:', cheaper: function (v) { return 'You save ' + v; }, direct: 'booking direct with us', freeN: function (n) { return n === 1 ? 'Like getting one night free' : 'Like getting ' + n + ' nights free'; }, msgSz: 'Same stay on Szállás.hu at list price: ', free: 'available', busy: 'booked on these dates', earlyC: function (p) { return 'Early booking −' + p + '%'; }, grand: 'Total price', facts: { 'Telihold': 'Own terrace, private entrance', 'Félhold': 'Double bed and two single beds', 'Holdfény': '2 bedrooms, spacious living room' }, sum: 'Total' },
+        szWas: 'Same stay on Szállás.hu at list price:', cheaper: function (v) { return 'You save ' + v; }, direct: 'booking direct with us', freeN: function (n) { return n === 1 ? 'Like getting one night free' : 'Like getting ' + n + ' nights free'; }, msgSz: 'Same stay on Szállás.hu at list price: ', free: 'available', busy: 'booked on these dates', earlyC: function (p) { return 'Early booking −' + p + '%'; }, lm: function (p) { return 'last minute discount (−' + p + '%)'; }, lmC: function (p) { return 'Last minute −' + p + '%'; }, grand: 'Total price', facts: { 'Telihold': 'Own terrace, private entrance', 'Félhold': 'Double bed and two single beds', 'Holdfény': '2 bedrooms, spacious living room' }, sum: 'Total' },
       de: { ad: 'Erwachsene', kids: 'Kinder', addKid: '+ Kind', yrs: ' Jahre', cap: function (n) { return 'max. ' + n + ' Pers.'; },
         lessAd: 'Weniger Erwachsene', moreAd: 'Mehr Erwachsene', delKid: 'Kind entfernen', kidAge: 'Alter des Kindes',
         price: 'Ihr Preis bei Direktbuchung', night: ' Nächte', guest: ' Gäste',
@@ -361,7 +368,7 @@
         order: 'Die Abreise muss mindestens einen Tag nach der Anreise liegen.', past: 'Die Anreise kann nicht in der Vergangenheit liegen.',
         min: function (n) { return 'Der Mindestaufenthalt beträgt ' + n + ' Nächte.'; }, over: function (a, n, c) { return a + ': ' + n + ' Gäste, Platz für ' + c + '.'; },
         closed: 'Wir haben vom 1. April bis 31. Oktober geöffnet.', offer: 'Für diesen Zeitraum senden wir den Preis in einem Angebot.',
-        szWas: 'Derselbe Aufenthalt auf Szállás.hu zum Listenpreis:', cheaper: function (v) { return 'Sie sparen ' + v; }, direct: 'bei Direktbuchung', freeN: function (n) { return n === 1 ? 'Als bekämen Sie eine Nacht geschenkt' : 'Als bekämen Sie ' + n + ' Nächte geschenkt'; }, msgSz: 'Derselbe Aufenthalt auf Szállás.hu zum Listenpreis: ', free: 'frei', busy: 'in diesem Zeitraum belegt', earlyC: function (p) { return 'Frühbucher −' + p + '\u00a0%'; }, grand: 'Gesamtpreis', facts: { 'Telihold': 'Eigene Terrasse, privater Eingang', 'Félhold': 'Doppelbett und zwei Einzelbetten', 'Holdfény': '2 Schlafzimmer, großes Wohnzimmer' }, sum: 'Summe' }
+        szWas: 'Derselbe Aufenthalt auf Szállás.hu zum Listenpreis:', cheaper: function (v) { return 'Sie sparen ' + v; }, direct: 'bei Direktbuchung', freeN: function (n) { return n === 1 ? 'Als bekämen Sie eine Nacht geschenkt' : 'Als bekämen Sie ' + n + ' Nächte geschenkt'; }, msgSz: 'Derselbe Aufenthalt auf Szállás.hu zum Listenpreis: ', free: 'frei', busy: 'in diesem Zeitraum belegt', earlyC: function (p) { return 'Frühbucher −' + p + '\u00a0%'; }, lm: function (p) { return 'Last-Minute-Rabatt (−' + p + '\u00a0%)'; }, lmC: function (p) { return 'Last Minute −' + p + '\u00a0%'; }, grand: 'Gesamtpreis', facts: { 'Telihold': 'Eigene Terrasse, privater Eingang', 'Félhold': 'Doppelbett und zwei Einzelbetten', 'Holdfény': '2 Schlafzimmer, großes Wohnzimmer' }, sum: 'Summe' }
     };
     var ICK = '<svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>';
 
@@ -465,7 +472,7 @@
       if (!list.length) return fail(m.none, 1);
       if (!cIn.value || !cOut.value) return fail(m.pick, 1);
       if (cOut.value <= cIn.value) return fail(m.order, 1);
-      var t0 = new Date(); t0.setHours(0, 0, 0, 0);
+      var t0 = lmToday();
       if (parse(cIn.value) < t0) return fail(m.past, 1);
       var over = list.filter(function (x) { return x.ad + x.kids.length > x.cap; });
       if (over.length) return fail(m.over(over[0].name, over[0].ad + over[0].kids.length, over[0].cap), 1);
@@ -481,6 +488,9 @@
       // korai foglalási kedvezmény: a mai naptól az érkezésig eltelt napok alapján (CRM-mel azonos)
       var lead = Math.round((parse(cIn.value) - t0) / DAY);
       var ePct = lead >= R.e1d && R.e1p > 0 ? R.e1p : (lead >= R.e2d && R.e2p > 0 ? R.e2p : 0);
+      // last minute: érkezés legkésőbb a jövő hét vasárnapján, júl–aug kivételével (a szabályt az oldal nem írja ki)
+      var lmPct = !ePct && R.lmp > 0 && parse(cIn.value) <= lmEnd(t0) && nights.every(function (d) { return LM_SKIP.indexOf(+d.slice(5, 7)) < 0; }) ? +R.lmp : 0;
+      var dPct = ePct || lmPct;
       var total = 0, rawP = 0, rawSz = 0, rows = '', guests = 0;
       res.forEach(function (r) {
         var p = r.p, sub = p.total;
@@ -489,8 +499,8 @@
         rows += '<tr class="qgrp"><th colspan="2">' + esc(r.x.name) + ' <span>' + esc(who(r.x)) + ' · ' + m.nN(nights.length) + '</span></th></tr>';
         p.order.forEach(function (k) { var l = p.lines[k]; rows += row(esc(l.label) + '<small>' + m.nN(l.n) + '</small>', l.sum ? fmt(l.sum) : '0'); });
         // végösszeg lefelé kerek ezresre; korai kedvezménynél a kerekítés a kedvezménybe olvad (egy kerek sor)
-        var fin = Math.floor((sub - (ePct ? sub * ePct / 100 : 0)) / 1000) * 1000;
-        if (ePct) rows += row(m.early(ePct), fmt(fin - sub), 'is-minus');
+        var fin = Math.floor((sub - (dPct ? sub * dPct / 100 : 0)) / 1000) * 1000;
+        if (dPct) rows += row(ePct ? m.early(ePct) : m.lm(lmPct), fmt(fin - sub), 'is-minus');
         else if (sub - fin >= 1) rows += row(m.round, fmt(fin - sub), 'is-minus');
         rows += row(esc(r.x.name) + ' ' + m.total, fmt(fin), 'qsub');
         last.sums[r.x.name] = fin; total += fin;
@@ -512,6 +522,7 @@
       if (ons) ons += '<li class="qons__t"><span>' + m.sum + '</span><span></span><b>' + fmt(ifaT + petT) + '</b></li>';
       var chips = BUSY ? list.map(function (x) { var b = busyFor(x.name, cIn.value, cOut.value); return '<span class="qchip ' + (b ? 'is-busy' : 'is-free') + '"><b>' + esc(x.name) + '</b> ' + (b ? m.busy : m.free) + '</span>'; }).join('') : '';
       if (ePct) chips += '<span class="qchip is-info"><b>' + m.earlyC(ePct) + '</b></span>';
+      if (lmPct) chips += '<span class="qchip is-info"><b>' + m.lmC(lmPct) + '</b></span>';
       out.innerHTML =
         '<div class="qleft">' + (chips ? '<div class="qchips">' + chips + '</div>' : '') +
         '<div class="qres">' +
@@ -603,6 +614,15 @@
     });
     cOut.addEventListener('change', renderCalc);
     renderApts(); renderCalc();
+    var prefill = function (apt, a, d) {
+      if (!Q.a[apt] || !/^\d{4}-\d\d-\d\d$/.test(a) || !/^\d{4}-\d\d-\d\d$/.test(d) || d <= a) return false;
+      APTS.forEach(function (x) { Q.a[x.name].on = x.name === apt; });
+      Q.a[apt].adults = 2; Q.a[apt].kids = [];
+      cIn.value = a; cOut.value = d; var y = parse(a); y.setDate(y.getDate() + 1); cOut.min = iso(y);
+      renderApts(); renderCalc(); return true;
+    };
+    window.holdudvarPrefill = prefill;
+    (function () { var q = new URLSearchParams(location.search); if (q.get('apt')) prefill(q.get('apt'), q.get('arr') || '', q.get('dep') || ''); })();
     new MutationObserver(function () { renderApts(); renderCalc(); }).observe(root, { attributes: true, attributeFilter: ['data-lang'] });
     document.querySelectorAll('a[data-apt]').forEach(function (l) {
       l.addEventListener('click', function () {
@@ -861,6 +881,117 @@
     if (el && el.tagName === 'DETAILS') { el.open = true; setTimeout(function () { el.scrollIntoView({ block: 'start' }); }, 50); }
   };
   openHash(); window.addEventListener('hashchange', openHash);
+  /* ---- Last minute: szabad időpontok a jövő hét végéig (júl–aug kivételével), kedvezményes áron ----
+     Magától áll össze a CRM nyilvános árából (public_prices) és foglaltságából (public_availability).
+     Ha nincs ilyen időpont (szezonon kívül, telt ház), sem a fejléc-gomb, sem a sáv nem jelenik meg. */
+  (function () {
+    var CFG = { url: 'https://kjakdcqnntsmfjexxjmv.supabase.co', key: 'sb_publishable_0axSE8uZjF9ZYWioi_o_uA_3SjiZWT8', tenant: '764e2e8e-ca89-532d-a211-e6f586dc092c' };
+    if (!window.fetch || !window.Promise) return;
+    var sec = document.getElementById('lastminute'), listEl = sec && sec.querySelector('[data-lm-list]');
+    var onIndex = !!document.getElementById('kalkulator');
+    var post = function (fn) {
+      return fetch(CFG.url + '/rest/v1/rpc/' + fn, { method: 'POST', headers: { apikey: CFG.key, Authorization: 'Bearer ' + CFG.key, 'Content-Type': 'application/json' }, body: JSON.stringify({ p_tenant: CFG.tenant }) })
+        .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); });
+    };
+    var p2 = function (n) { return String(n).padStart(2, '0'); };
+    var isoD = function (d) { return d.getFullYear() + '-' + p2(d.getMonth() + 1) + '-' + p2(d.getDate()); };
+    var addD = function (d, n) { var x = new Date(d); x.setDate(x.getDate() + n); return x; };
+    var T = {
+      hu: { btn: 'Last minute', book: 'Lefoglalom', n: function (n) { return n + ' éj, 2 főre'; }, from2: 'már 2 éjtől', between: ' között',
+        days: ['vasárnap', 'hétfő', 'kedd', 'szerda', 'csütörtök', 'péntek', 'szombat'], mon: ['jan.', 'febr.', 'márc.', 'ápr.', 'máj.', 'jún.', 'júl.', 'aug.', 'szept.', 'okt.', 'nov.', 'dec.'] },
+      en: { btn: 'Last minute', book: 'Book now', n: function (n) { return n + ' nights, 2 guests'; }, from2: 'from 2 nights', between: '',
+        days: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], mon: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'] },
+      de: { btn: 'Last Minute', book: 'Jetzt buchen', n: function (n) { return n + ' Nächte, 2 Personen'; }, from2: 'ab 2 Nächten', between: '',
+        days: ['Sonntag', 'Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag'], mon: ['Jan.', 'Feb.', 'März', 'Apr.', 'Mai', 'Juni', 'Juli', 'Aug.', 'Sept.', 'Okt.', 'Nov.', 'Dez.'] }
+    };
+    var money = function (n) {
+      var L = lang(), t = String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, L === 'en' ? ',' : L === 'de' ? '.' : '\u00a0');
+      return L === 'en' ? 'HUF\u00a0' + t : L === 'de' ? t + '\u00a0HUF' : t + '\u00a0Ft';
+    };
+    var span = function (a, b) { // a = érkezés, b = távozás napja
+      var L = lang(), M = T[L].mon, same = a.getMonth() === b.getMonth();
+      if (L === 'en') return same ? a.getDate() + '–' + b.getDate() + ' ' + M[a.getMonth()] : a.getDate() + ' ' + M[a.getMonth()] + ' – ' + b.getDate() + ' ' + M[b.getMonth()];
+      if (L === 'de') return same ? a.getDate() + '.–' + b.getDate() + '. ' + M[a.getMonth()] : a.getDate() + '. ' + M[a.getMonth()] + ' – ' + b.getDate() + '. ' + M[b.getMonth()];
+      return same ? M[a.getMonth()] + ' ' + a.getDate() + '–' + b.getDate() + '.' : M[a.getMonth()] + ' ' + a.getDate() + '. – ' + M[b.getMonth()] + ' ' + b.getDate() + '.';
+    };
+    var slots = [], runs = [], pct = 0;
+    function build(prices, busy) {
+      pct = +((prices.rules || {}).lmp) || 0;
+      slots = []; runs = [];
+      if (pct <= 0) return;
+      var t0 = lmToday(); if (!/[?&]lmtoday=/.test(location.search) && new Date().getHours() >= 18) t0 = addD(t0, 1);
+      var end = lmEnd(lmToday());
+      (prices.apartments || []).forEach(function (a) {
+        var band = function (d) { var k = isoD(d); var r = null; (prices.rates || []).forEach(function (b) { if (b.apartment === a.name && b.channel === 'privat' && String(b.from).slice(0, 10) <= k && k <= String(b.to).slice(0, 10)) r = b; }); return r; };
+        var isBusy = function (d) { var k = isoD(d); return (busy || []).some(function (b) { return b.apartment === a.name && b.arrival <= k && k < b.departure; }); };
+        var run = [];
+        var flush = function () {
+          if (run.length) {
+            var minN = Math.max.apply(null, run.map(function (x) { return +x.b.minNights || 1; }));
+            if (run.length >= Math.max(2, minN)) {
+              runs.push({ apt: a.name, a: isoD(run[0].d), end: isoD(addD(run[run.length - 1].d, 1)), minN: Math.max(2, minN) });
+              var long = run.length > 4, n = long ? Math.max(2, minN) : run.length, sum = 0;
+              for (var i = 0; i < n; i++) sum += +run[i].b.price;
+              slots.push({ apt: a.name, a: run[0].d, d: addD(run[0].d, n), runEnd: addD(run[run.length - 1].d, 1), long: long, n: n,
+                full: sum, price: Math.floor(sum * (1 - pct / 100) / 1000) * 1000 });
+            }
+          }
+          run = [];
+        };
+        for (var d = new Date(t0); d <= end; d = addD(d, 1)) {
+          var b = band(d);
+          if (b && LM_SKIP.indexOf(d.getMonth() + 1) < 0 && !isBusy(d)) run.push({ d: new Date(d), b: b }); else flush();
+        }
+        flush();
+      });
+      slots.sort(function (x, y) { return x.a - y.a; });
+      slots = slots.slice(0, 6);
+    }
+    function href(s) {
+      var q = 'apt=' + encodeURIComponent(s.apt) + '&arr=' + isoD(s.a) + '&dep=' + isoD(s.d);
+      var t = /[?&](lmtoday=[\d-]+)/.exec(location.search); if (t) q += '&' + t[1];
+      return 'index.html?' + q + '#kalkulator';
+    }
+    function render() {
+      var m = T[lang()];
+      var btn = document.querySelector('.lm-btn');
+      if (!slots.length) { if (btn) btn.remove(); if (sec) sec.hidden = true; return; }
+      if (!btn) {
+        var tools = document.querySelector('.site-header .tools'); if (!tools) return;
+        btn = document.createElement('a'); btn.className = 'lm-btn';
+        tools.insertBefore(btn, tools.firstChild);
+      }
+      btn.href = sec ? '#lastminute' : 'index.html#lastminute';
+      btn.innerHTML = '<span class="lm-btn__dot" aria-hidden="true"></span>' + m.btn;
+      if (!sec || !listEl) return;
+      listEl.innerHTML = slots.map(function (s, i) {
+        var w = s.long ? m.from2 : m.days[s.a.getDay()] + '–' + m.days[s.d.getDay()];
+        return '<article class="lm-card">' +
+          '<p class="lm-card__apt">' + s.apt + '</p>' +
+          '<p class="lm-card__date">' + span(s.a, s.long ? s.runEnd : s.d) + (s.long ? m.between : '') + '</p>' +
+          '<p class="lm-card__meta">' + w + ' · ' + m.n(s.n) + '</p>' +
+          '<p class="lm-card__price"><s>' + money(s.full) + '</s><span>' + money(s.price) + '</span></p>' +
+          '<a class="btn btn--primary lm-card__go" href="' + href(s) + '" data-lm="' + i + '">' + m.book + '</a>' +
+        '</article>';
+      }).join('');
+      sec.hidden = false;
+    }
+    if (listEl) listEl.addEventListener('click', function (e) {
+      var a = e.target.closest('[data-lm]'); if (!a || !onIndex || !window.holdudvarPrefill) return;
+      var s = slots[+a.getAttribute('data-lm')];
+      if (window.holdudvarPrefill(s.apt, isoD(s.a), isoD(s.d))) { e.preventDefault(); document.getElementById('kalkulator').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); }
+    });
+    Promise.all([post('public_prices'), post('public_availability')])
+      .then(function (r) {
+        build(r[0] || {}, Array.isArray(r[1]) ? r[1] : []); render();
+        // a naptár oldal (availability.js) ebből jelöli a last minute napokat
+        window.holdudvarLM = { pct: pct, runs: runs, href: function (apt, a, d) { return href({ apt: apt, a: new Date(a + 'T00:00:00'), d: new Date(d + 'T00:00:00') }); } };
+        document.dispatchEvent(new Event('holdudvar:lm'));
+      })
+      .catch(function () {});
+    new MutationObserver(render).observe(root, { attributes: true, attributeFilter: ['data-lang'] });
+  })();
+
 })();
 
 

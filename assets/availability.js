@@ -16,9 +16,9 @@
   var root = document.documentElement;
   var DAY = 86400000;
   var T = {
-    hu: { closed: function (y) { return 'Zárva tartunk. Nyitás: ' + y + '. április 1.'; }, booked: 'Foglalt', free: 'Szabad', wd: ['H', 'K', 'Sze', 'Cs', 'P', 'Szo', 'V'], loc: 'hu-HU' },
-    en: { closed: function (y) { return 'Closed for the season. Reopening on 1 April ' + y + '.'; }, booked: 'Booked', free: 'Free', wd: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'], loc: 'en-GB' },
-    de: { closed: function (y) { return 'Saisonpause. Wir öffnen wieder am 1. April ' + y + '.'; }, booked: 'Belegt', free: 'Frei', wd: ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'], loc: 'de-DE' }
+    hu: { closed: function (y) { return 'Zárva tartunk. Nyitás: ' + y + '. április 1.'; }, booked: 'Foglalt', free: 'Szabad', lm: 'last minute', lmA: function (a, d, p) { return a + ', ' + d + ': last minute, −' + p + '%, foglalás'; }, wd: ['H', 'K', 'Sze', 'Cs', 'P', 'Szo', 'V'], loc: 'hu-HU' },
+    en: { closed: function (y) { return 'Closed for the season. Reopening on 1 April ' + y + '.'; }, booked: 'Booked', free: 'Free', lm: 'last minute', lmA: function (a, d, p) { return a + ', ' + d + ': last minute, −' + p + '%, book'; }, wd: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'], loc: 'en-GB' },
+    de: { closed: function (y) { return 'Saisonpause. Wir öffnen wieder am 1. April ' + y + '.'; }, booked: 'Belegt', free: 'Frei', lm: 'Last Minute', lmA: function (a, d, p) { return a + ', ' + d + ': Last Minute, −' + p + ' %, buchen'; }, wd: ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'], loc: 'de-DE' }
   };
   function lang() { var l = root.getAttribute('data-lang') || root.lang; return l === 'en' || l === 'de' ? l : 'hu'; }
   function dayNum(y, m, d) { return Math.round(Date.UTC(y, m, d) / DAY); }
@@ -33,7 +33,20 @@
   var OPEN_FROM = 3, OPEN_TO = 9;
   function isClosed(m) { return m < OPEN_FROM || m > OPEN_TO; }
 
-  var apts = [], booked = {};
+  var apts = [], booked = {}, lm = null;
+  function isoOf(dn) { var x = new Date(dn * DAY); return x.getUTCFullYear() + '-' + pad(x.getUTCMonth() + 1) + '-' + pad(x.getUTCDate()); }
+  function lmRun(name, dn) {
+    if (!lm || !lm.pct) return null;
+    for (var i = 0; i < lm.runs.length; i++) { var r = lm.runs[i]; if (r.apt === name && parse(r.a) <= dn && dn < parse(r.end)) return r; }
+    return null;
+  }
+  function lmLink(name, dn, r) {
+    var a = dn, e = parse(r.end);
+    if (a + r.minN > e) a = e - r.minN;   // a futam végén a 2 éj visszafelé fér el
+    return lm.href(name, isoOf(a), isoOf(a + r.minN));
+  }
+  document.addEventListener('holdudvar:lm', function () { lm = window.holdudvarLM || null; if (scroller) render(); });
+  if (window.holdudvarLM) lm = window.holdudvarLM;
   var keyEl = document.createElement('p'); keyEl.className = 'avail__key'; monthsEl.before(keyEl);
   var scroller = null, headH = 0, mrows = [];
 
@@ -84,6 +97,8 @@
         apts.forEach(function (name) {
           var bk = booked[name] || {}, b = !!bk[dn];
           var pb = b && d > 1 && dn - 1 >= today && !!bk[dn - 1], nb = b && d < nd && !!bk[dn + 1];   // egy foglalás = egy összefüggő sáv
+          var lr = !b && lmRun(name, dn);
+          if (lr) { html += '<td class="is-free is-lm"><a href="' + esc(lmLink(name, dn, lr)) + '" aria-label="' + esc(L.lmA(name, dayLabel(m, d, y), lm.pct)) + '">−' + lm.pct + '%</a></td>'; return; }
           html += '<td class="' + (b ? 'is-booked ' + (pb && nb ? 'run-mid' : pb ? 'run-end' : nb ? 'run-start' : 'run-one') : 'is-free') + '"><span class="sr-only">' + (b ? L.booked : L.free) + '</span></td>';
         });
         html += '</tr>';
@@ -97,7 +112,8 @@
     var keep = scroller ? scroller.scrollTop : 0;
     var L = T[lang()];
     keyEl.innerHTML = '<span class="avail__sw avail__sw--free"></span>' + L.free.toLowerCase() +
-      '<span class="avail__sw avail__sw--booked"></span>' + L.booked.toLowerCase();
+      '<span class="avail__sw avail__sw--booked"></span>' + L.booked.toLowerCase() +
+      (lm && lm.pct && lm.runs.length ? '<span class="avail__sw avail__sw--lm"></span>' + L.lm + ' −' + lm.pct + '%' : '');
     monthsEl.textContent = '';
     scroller = document.createElement('div'); scroller.className = 'avail__month avail__scroll';
     scroller.tabIndex = 0;
