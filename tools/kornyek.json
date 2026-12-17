@@ -1,63 +1,228 @@
 {
-  "_forras": "Gyalogos útvonal-távolság a ház elől (Igari út, 47.612856, 20.761123) az OSRM gyalogos profiljával (routing.openstreetmap.de), OpenStreetMap-adatokból, 2026-12-16. Helyek: OSM + a helyek saját honlapja (Kiscipó, AstaPasta) + NNGYK (szabadstrand). Az AstaPasta helye házszámból becsült. Frissítés: py tools/build_kornyek.py",
+  "_forras": "Gyalogos útvonal-távolság a ház elől (Igari út, 47.612856, 20.761123) az OSRM gyalogos profiljával (routing.openstreetmap.de), OpenStreetMap-adatokból, 2026-12-16. Helyek: OSM + a helyek saját honlapja (Kiscipó, AstaPasta) + NNGYK (szabadstrand). Az AstaPasta helye házszámból becsült. Frissítés: py tools/build_kornyek.py 2026-12-17: 5350 Biciklis Megálló Pont (Kistisza út 6.) és Albatrosz kikötő (kajak-kenu) felvéve, a user ajánlása.",
   "groups": [
     {
-      "hu": "Bevásárlás", "en": "Groceries", "de": "Einkaufen",
+      "hu": "Bevásárlás",
+      "en": "Groceries",
+      "de": "Einkaufen",
       "items": [
-        {"name": "Coop Szuper", "addr": "Fő utca", "m": 556},
-        {"name": "Tesco", "addr": "Madách Imre utca 2.", "m": 1046},
-        {"name": "Penny", "addr": "Húszöles út", "m": 1764},
-        {"name": "Spar", "addr": "Ady Endre utca 14.", "m": 1816},
-        {"name": "Lidl", "addr": "Húszöles út 25.", "m": 2172}
+        {
+          "name": "Coop Szuper",
+          "addr": "Fő utca",
+          "m": 556
+        },
+        {
+          "name": "Tesco",
+          "addr": "Madách Imre utca 2.",
+          "m": 1046
+        },
+        {
+          "name": "Penny",
+          "addr": "Húszöles út",
+          "m": 1764
+        },
+        {
+          "name": "Spar",
+          "addr": "Ady Endre utca 14.",
+          "m": 1816
+        },
+        {
+          "name": "Lidl",
+          "addr": "Húszöles út 25.",
+          "m": 2172
+        }
       ]
     },
     {
-      "hu": "Pékség, piac, patika", "en": "Bakery, market, pharmacy", "de": "Bäckerei, Markt, Apotheke",
+      "hu": "Pékség, piac, patika",
+      "en": "Bakery, market, pharmacy",
+      "de": "Bäckerei, Markt, Apotheke",
       "items": [
-        {"name": "Kiscipó Pékség", "addr": "Fő utca 20.", "m": 528},
-        {"name": "BENU Reménység Gyógyszertár", "en": "BENU Reménység pharmacy", "de": "BENU Reménység Apotheke", "addr": "Fő utca 27.", "m": 611},
-        {"name": "Piac", "en": "Market hall", "de": "Markthalle", "addr": "Piac tér 2.", "m": 624, "q": "Tiszafüredi piac"},
-        {"name": "Gyöngy Patika", "addr": "Madách Imre utca 2.", "m": 1060}
+        {
+          "name": "Kiscipó Pékség",
+          "addr": "Fő utca 20.",
+          "m": 528
+        },
+        {
+          "name": "BENU Reménység Gyógyszertár",
+          "en": "BENU Reménység pharmacy",
+          "de": "BENU Reménység Apotheke",
+          "addr": "Fő utca 27.",
+          "m": 611
+        },
+        {
+          "name": "Piac",
+          "en": "Market hall",
+          "de": "Markthalle",
+          "addr": "Piac tér 2.",
+          "m": 624,
+          "q": "Tiszafüredi piac"
+        },
+        {
+          "name": "Gyöngy Patika",
+          "addr": "Madách Imre utca 2.",
+          "m": 1060
+        }
       ]
     },
     {
-      "hu": "Éttermek", "en": "Restaurants", "de": "Restaurants",
+      "hu": "Éttermek",
+      "en": "Restaurants",
+      "de": "Restaurants",
       "items": [
-        {"name": "Nemzeti Étterem", "addr": "Fő utca 8.", "m": 384},
-        {"name": "Öreg Halász Étterem", "addr": "Húszöles út 80/b", "m": 624},
-        {"name": "Park Étterem", "addr": "Gábor Áron út", "m": 1130},
-        {"name": "AstaPasta Pizza & Tésztabár", "addr": "Ady Endre utca 16.", "m": 1799},
-        {"name": "Mariska Étterem", "addr": "Pankotay Jósa György utca 10.", "m": 2266},
-        {"name": "Hableány Étterem", "addr": "Hunyadi utca 2.", "town": "Tiszafüred-Örvény", "m": 4489},
-        {"name": "Fehér Amúr Halászcsárda", "addr": "Kérész utca 1.", "town": "Poroszló", "m": 4542}
+        {
+          "name": "Nemzeti Étterem",
+          "addr": "Fő utca 8.",
+          "m": 384
+        },
+        {
+          "name": "Öreg Halász Étterem",
+          "addr": "Húszöles út 80/b",
+          "m": 624
+        },
+        {
+          "name": "Park Étterem",
+          "addr": "Gábor Áron út",
+          "m": 1130
+        },
+        {
+          "name": "AstaPasta Pizza & Tésztabár",
+          "addr": "Ady Endre utca 16.",
+          "m": 1799
+        },
+        {
+          "name": "Mariska Étterem",
+          "addr": "Pankotay Jósa György utca 10.",
+          "m": 2266
+        },
+        {
+          "name": "5350 Biciklis Megálló Pont",
+          "addr": "Kistisza út 6.",
+          "m": 2739,
+          "q": "5350 Biciklis megálló pont Tiszafüred"
+        },
+        {
+          "name": "Hableány Étterem",
+          "addr": "Hunyadi utca 2.",
+          "town": "Tiszafüred-Örvény",
+          "m": 4489
+        },
+        {
+          "name": "Fehér Amúr Halászcsárda",
+          "addr": "Kérész utca 1.",
+          "town": "Poroszló",
+          "m": 4542
+        }
       ]
     },
     {
-      "hu": "Strand, fürdő, bicikli", "en": "Beach, spa, cycling", "de": "Strand, Bad, Radfahren",
+      "hu": "Strand, fürdő, bicikli",
+      "en": "Beach, spa, cycling",
+      "de": "Strand, Bad, Radfahren",
       "items": [
-        {"name": "Termálfürdő", "en": "Thermal spa", "de": "Thermalbad", "addr": "Fürdő utca 2.", "m": 2036, "q": "Thermal Strand és Gyógyfürdő Tiszafüred"},
-        {"name": "Tisza-tavi Kerékpáros Centrum", "addr": "Pankotay Jósa György utca 1.", "m": 2434},
-        {"name": "Városi szabadstrand", "en": "Town lake beach", "de": "Städtischer Seestrand", "addr": "Kikötő körút 7.", "m": 2842, "q": "Tiszafüredi szabadstrand"},
-        {"name": "Mancsos Pancsoló kutyás strand", "en": "Mancsos Pancsoló dog beach", "de": "Hundestrand Mancsos Pancsoló", "addr": "Kikötő körút", "m": 3043}
+        {
+          "name": "Termálfürdő",
+          "en": "Thermal spa",
+          "de": "Thermalbad",
+          "addr": "Fürdő utca 2.",
+          "m": 2036,
+          "q": "Thermal Strand és Gyógyfürdő Tiszafüred"
+        },
+        {
+          "name": "Tisza-tavi Kerékpáros Centrum",
+          "addr": "Pankotay Jósa György utca 1.",
+          "m": 2434
+        },
+        {
+          "name": "Városi szabadstrand",
+          "en": "Town lake beach",
+          "de": "Städtischer Seestrand",
+          "addr": "Kikötő körút 7.",
+          "m": 2842,
+          "q": "Tiszafüredi szabadstrand"
+        },
+        {
+          "name": "Mancsos Pancsoló kutyás strand",
+          "en": "Mancsos Pancsoló dog beach",
+          "de": "Hundestrand Mancsos Pancsoló",
+          "addr": "Kikötő körút",
+          "m": 3043
+        },
+        {
+          "name": "Albatrosz kikötő – kajak-kenu bérlés",
+          "en": "Albatrosz marina – kayak and canoe rental",
+          "de": "Albatrosz-Hafen – Kajak- und Kanuverleih",
+          "addr": "Kikötő körút",
+          "m": 3158,
+          "q": "Albatrosz kikötő Tiszafüred"
+        }
       ]
     },
     {
-      "hu": "Látnivalók", "en": "Sights", "de": "Sehenswürdigkeiten",
+      "hu": "Látnivalók",
+      "en": "Sights",
+      "de": "Sehenswürdigkeiten",
       "items": [
-        {"name": "Nyúzó Gáspár Fazekas Tájház", "addr": "Malom utca 14.", "m": 245},
-        {"name": "Tariczky Endre Régészeti Kiállítás", "addr": "Örvényi út 11.", "m": 839},
-        {"name": "Kiss Pál Múzeum", "addr": "Tariczky sétány 8.", "m": 1696},
-        {"name": "Bőrműves Alkotóház", "addr": "Ady Endre utca 45.", "m": 2044},
-        {"name": "Kérész Központ", "addr": "Kistisza út", "m": 2628},
-        {"name": "Tiszavirág Ártéri Sétaút", "addr": "Mohári utca", "town": "Tiszafüred-Örvény", "m": 5246},
-        {"name": "Tisza-tavi Ökocentrum", "addr": "Kossuth út 41.", "town": "Poroszló", "m": 10340}
+        {
+          "name": "Nyúzó Gáspár Fazekas Tájház",
+          "addr": "Malom utca 14.",
+          "m": 245
+        },
+        {
+          "name": "Tariczky Endre Régészeti Kiállítás",
+          "addr": "Örvényi út 11.",
+          "m": 839
+        },
+        {
+          "name": "Kiss Pál Múzeum",
+          "addr": "Tariczky sétány 8.",
+          "m": 1696
+        },
+        {
+          "name": "Bőrműves Alkotóház",
+          "addr": "Ady Endre utca 45.",
+          "m": 2044
+        },
+        {
+          "name": "Kérész Központ",
+          "addr": "Kistisza út",
+          "m": 2628
+        },
+        {
+          "name": "Tiszavirág Ártéri Sétaút",
+          "addr": "Mohári utca",
+          "town": "Tiszafüred-Örvény",
+          "m": 5246
+        },
+        {
+          "name": "Tisza-tavi Ökocentrum",
+          "addr": "Kossuth út 41.",
+          "town": "Poroszló",
+          "m": 10340
+        }
       ]
     },
     {
-      "hu": "Közlekedés", "en": "Getting around", "de": "Verkehr",
+      "hu": "Közlekedés",
+      "en": "Getting around",
+      "de": "Verkehr",
       "items": [
-        {"name": "Autóbusz-állomás", "en": "Bus station", "de": "Busbahnhof", "addr": "Vasút utca", "m": 1769, "q": "Tiszafüred autóbusz-állomás"},
-        {"name": "Vasútállomás", "en": "Railway station", "de": "Bahnhof", "addr": "Vasút utca", "m": 1951, "q": "Tiszafüred vasútállomás"}
+        {
+          "name": "Autóbusz-állomás",
+          "en": "Bus station",
+          "de": "Busbahnhof",
+          "addr": "Vasút utca",
+          "m": 1769,
+          "q": "Tiszafüred autóbusz-állomás"
+        },
+        {
+          "name": "Vasútállomás",
+          "en": "Railway station",
+          "de": "Bahnhof",
+          "addr": "Vasút utca",
+          "m": 1951,
+          "q": "Tiszafüred vasútállomás"
+        }
       ]
     }
   ]
