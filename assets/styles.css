@@ -1887,8 +1887,6 @@ a, button, summary, select, label { touch-action: manipulation; }
 /* Last minute: sötétzöld sáv, fotós kártyák — a kezdőlapon kiemelt blokk */
 .lm { background: transparent; }
 .lm__head { display: flex; align-items: end; justify-content: space-between; gap: var(--s3); flex-wrap: wrap; margin-bottom: var(--s4); }
-.lm__eyebrow { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 var(--s1); font: 500 var(--fs-14) var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
-.lm__eyebrow .lm-btn__dot { background: var(--accent); }
 .lm__head h2 { font-size: var(--fs-56); letter-spacing: -0.03em; line-height: 1; margin: 0; color: var(--ink); }
 .lm__head p { margin: 0; max-width: 36ch; color: var(--muted); font-size: var(--fs-18); }
 .lm__list { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; }
