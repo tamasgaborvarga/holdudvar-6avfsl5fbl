@@ -860,6 +860,8 @@
   function on(n) {
     var p = pin(n), l = li(n);
     if (!p || !l) return;
+    l.classList.add('is-on');
+    if (p.classList.contains('is-off')) return;
     p.classList.add('is-on'); p.parentNode.appendChild(p); l.classList.add('is-on');
     var m = /translate\(([-\d.]+)[ ,]+([-\d.]+)\)/.exec(p.getAttribute('transform'));
     var x = +m[1], y = +m[2];

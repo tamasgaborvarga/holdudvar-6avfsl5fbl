@@ -1,5 +1,5 @@
 {
-  "_forras": "Gyalogos útvonal-távolság a ház elől (Igari út, 47.612856, 20.761123) az OSRM gyalogos profiljával (routing.openstreetmap.de), OpenStreetMap-adatokból, 2026-12-16. Helyek: OSM + a helyek saját honlapja (Kiscipó, AstaPasta) + NNGYK (szabadstrand). Az AstaPasta helye házszámból becsült. Frissítés: py tools/build_kornyek.py 2026-12-17: 5350 Biciklis Megálló Pont (Kistisza út 6.) és Albatrosz kikötő (kajak-kenu) felvéve, a user ajánlása. 2026-12-17: Akció Market (Igari út, a házzal szemben, OSM node 4939179129) felvéve, a user jelzése. 2026-12-17: koordináták (ll) a térképhez Nominatim/OSM-ből; ll_becsult = házszám nincs az OSM-ben, a szomszédos címekből becsülve. 2026-12-17: Cukrászda, fagyi csoport (user: Rozmaring, Karamell; OSM node 2360430468, 3473906107).",
+  "_forras": "Gyalogos útvonal-távolság a ház elől (Igari út, 47.612856, 20.761123) az OSRM gyalogos profiljával (routing.openstreetmap.de), OpenStreetMap-adatokból, 2026-12-16. Helyek: OSM + a helyek saját honlapja (Kiscipó, AstaPasta) + NNGYK (szabadstrand). Az AstaPasta helye házszámból becsült. Frissítés: py tools/build_kornyek.py 2026-12-17: 5350 Biciklis Megálló Pont (Kistisza út 6.) és Albatrosz kikötő (kajak-kenu) felvéve, a user ajánlása. 2026-12-17: Akció Market (Igari út, a házzal szemben, OSM node 4939179129) felvéve, a user jelzése. 2026-12-17: koordináták (ll) a térképhez Nominatim/OSM-ből; ll_becsult = házszám nincs az OSM-ben, a szomszédos címekből becsülve. 2026-12-17: Cukrászda, fagyi csoport (user: Rozmaring, Karamell; OSM node 2360430468, 3473906107). 2026-12-17: Flamingó, Jázmin, Grillázs, DesszertHáz (OSM, user megerősítette).",
   "groups": [
     {
       "hu": "Bevásárlás",
@@ -223,6 +223,52 @@
             20.756497
           ],
           "q": "Karamell cukrászda Tiszafüred"
+        },
+        {
+          "name": "Flamingó Fagyizó",
+          "en": "Flamingó ice cream",
+          "de": "Eisdiele Flamingó",
+          "addr": "Fő utca",
+          "m": 510,
+          "ll": [
+            47.616326,
+            20.759081
+          ],
+          "q": "Flamingó fagyizó Tiszafüred"
+        },
+        {
+          "name": "Jázmin Fagyizó",
+          "en": "Jázmin ice cream",
+          "de": "Eisdiele Jázmin",
+          "addr": "Ady Endre utca",
+          "m": 1345,
+          "ll": [
+            47.622063,
+            20.753659
+          ],
+          "q": "Jázmin fagyizó Tiszafüred"
+        },
+        {
+          "name": "Grillázs Cukrászda és Kávéház",
+          "en": "Grillázs confectionery and café",
+          "de": "Konditorei und Café Grillázs",
+          "addr": "Ady Endre utca",
+          "m": 1938,
+          "ll": [
+            47.621209,
+            20.745613
+          ],
+          "q": "Grillázs cukrászda Tiszafüred"
+        },
+        {
+          "name": "DesszertHáz",
+          "addr": "Ady Endre utca",
+          "m": 1977,
+          "ll": [
+            47.621184,
+            20.74509
+          ],
+          "q": "DesszertHáz Tiszafüred"
         }
       ]
     },
