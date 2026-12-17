@@ -933,9 +933,13 @@
     else { fit(ib); apply(); }
   });
   svg.addEventListener('dblclick', function (e) { e.preventDefault(); var p = local(e); zoomAt(2, p[0], p[1]); });
+  // görgő: nagyítás; ha már nem lehet tovább nagyítani/kicsinyíteni, az oldal görög tovább
   svg.addEventListener('wheel', function (e) {
-    if (!(e.ctrlKey || e.metaKey)) return;
-    e.preventDefault(); var p = local(e); zoomAt(e.deltaY < 0 ? 1.25 : 0.8, p[0], p[1]);
+    if (!ready || !e.deltaY) return;
+    var d = e.deltaY * (e.deltaMode === 1 ? 33 : e.deltaMode === 2 ? 400 : 1);
+    var f = Math.exp(-Math.max(-300, Math.min(300, d)) * 0.002);
+    if ((f > 1 && k <= kmin * 1.0001) || (f < 1 && k >= kmax * 0.9999)) return;
+    e.preventDefault(); var p = local(e); zoomAt(f, p[0], p[1]);
   }, { passive: false });
 
   var drag = null, dragged = false;
