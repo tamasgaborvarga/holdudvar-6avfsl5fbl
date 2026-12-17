@@ -915,7 +915,7 @@
       return same ? M[a.getMonth()] + ' ' + a.getDate() + '–' + b.getDate() + '.' : M[a.getMonth()] + ' ' + a.getDate() + '. – ' + M[b.getMonth()] + ' ' + b.getDate() + '.';
     };
     var slots = [], runs = [], pct = 0;
-    var LM_IMG = { 'Telihold': 'telihold-terasz', 'Félhold': 'felhold-nappali', 'Holdfény': 'holdfeny-nappali' };
+    var LM_IMG = { 'Telihold': ['telihold-terasz', 'telihold-nappali'], 'Félhold': ['felhold-nappali', 'felhold-etkezo'], 'Holdfény': ['holdfeny-nappali', 'holdfeny-nappali2'] };
     var imgBase = (function () { var sc = document.querySelector('script[src*="site.js"]'); try { return new URL('img/', sc.src).href; } catch (e) { return 'assets/img/'; } })();
     function build(prices, busy) {
       pct = +((prices.rules || {}).lmp) || 0;
@@ -967,9 +967,10 @@
       btn.href = sec ? '#lastminute' : 'index.html#lastminute';
       btn.innerHTML = '<span class="lm-btn__dot" aria-hidden="true"></span>' + m.btn;
       if (!sec || !listEl) return;
+      var seen = {};
       listEl.innerHTML = slots.map(function (s, i) {
         var w = s.long ? m.from2 : m.days[s.a.getDay()] + '–' + m.days[s.d.getDay()];
-        var img = LM_IMG[s.apt];
+        var k = seen[s.apt] = (seen[s.apt] || 0) + 1, pics = LM_IMG[s.apt], img = pics && pics[(k - 1) % pics.length];
         return '<a class="lm-card" href="' + href(s) + '" data-lm="' + i + '">' +
           '<span class="lm-card__media">' + (img ? '<img src="' + imgBase + img + '-800.webp" srcset="' + imgBase + img + '-480.webp 480w, ' + imgBase + img + '-800.webp 800w" sizes="(max-width: 720px) 80vw, 400px" alt="" loading="lazy" decoding="async">' : '') +
             '<span class="lm-card__badge">−' + pct + '%</span></span>' +
