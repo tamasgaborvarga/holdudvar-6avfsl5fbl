@@ -178,7 +178,7 @@ def build_map():
             <button type="button" data-z="reset" aria-label="Az egész város" data-en-aria="Show the whole town"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4"/></svg></button>
           </div>
         </div>
-        <figcaption><span lang="hu">Nagyítás görgővel, a + gombbal vagy dupla kattintással. Húzással mozgatható. A körök légvonalban mutatják a távolságot.</span><span lang="en">Zoom with the scroll wheel, the + button or a double click. Drag to move. The circles show straight-line distance.</span> · © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a></figcaption>
+        <figcaption><span class="nm-help-mouse"><span lang="hu">Nagyítás görgővel, a + gombbal vagy dupla kattintással. Húzással mozgatható.</span><span lang="en">Zoom with the scroll wheel, the + button or a double click. Drag to move.</span></span><span class="nm-help-touch"><span lang="hu">Nagyítás két ujjal vagy a + gombbal. Nagyítva húzással mozgatható.</span><span lang="en">Zoom with two fingers or the + button. When zoomed in, drag to move.</span></span> <span lang="hu">A körök légvonalban mutatják a távolságot.</span><span lang="en">The circles show straight-line distance.</span> · © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a></figcaption>
       </figure>'''
 
 
@@ -187,6 +187,8 @@ head_en = "Distance from the house. Tap a place to see the route in Google Maps.
 head_de = "Entfernung vom Haus. Tippen Sie auf einen Ort, um die Route in Google Maps zu sehen."
 de_pairs[head_en] = head_de
 de_pairs["The area"] = "Umgebung"
+de_pairs["Zoom with two fingers or the + button. When zoomed in, drag to move."] = "Vergrößern mit zwei Fingern oder der Taste +. Vergrößert zum Verschieben ziehen."
+de_pairs["The circles show straight-line distance."] = "Die Kreise zeigen die Luftlinie."
 de_pairs["Zoom with the scroll wheel, the + button or a double click. Drag to move."] = "Vergrößern mit dem Mausrad, der Taste + oder per Doppelklick. Zum Verschieben ziehen."
 de_pairs["5350 Tiszafüred, Igari út 21. Measured on OpenStreetMap data, December 2026."] = \
     "5350 Tiszafüred, Igari út 21. Gemessen auf Basis von OpenStreetMap-Daten, Dezember 2026."

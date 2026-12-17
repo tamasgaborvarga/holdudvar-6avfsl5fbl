@@ -873,11 +873,15 @@
   var pins = [].slice.call(svg.querySelectorAll('.nm-pin'));
   var leaders = svg.querySelector('.nm-leaders');
   var tip = svg.querySelector('.nm-tip'), tipText = tip.querySelector('text'), tipRect = tip.querySelector('rect');
-  var cx, cy, k, kmax, kmin, cw = 0, ch = 0, ready = false;
+  var cx, cy, k, k0, kmax, kmin, cw = 0, ch = 0, ready = false;
   pins.forEach(function (p) { p._x0 = +p.getAttribute('data-x'); p._y0 = +p.getAttribute('data-y'); });
 
   function measure() { var r = svg.getBoundingClientRect(); cw = r.width; ch = r.height; return cw > 0 && ch > 0; }
-  function fit(b) { k = Math.min(Math.max((b[2] - b[0]) / cw, (b[3] - b[1]) / ch), kmax); cx = (b[0] + b[2]) / 2; cy = (b[1] + b[3]) / 2; }
+  function fit(b) {
+    k = Math.min(Math.max((b[2] - b[0]) / cw, (b[3] - b[1]) / ch), kmax); cx = (b[0] + b[2]) / 2; cy = (b[1] + b[3]) / 2;
+    // keskeny kijelzőn nem fér ki minden: a ház (és felirata) maradjon a képben, a jobb szélétől legalább 30%-ra
+    cx = Math.max(cx, home[0] - 0.2 * cw * k);
+  }
   function limits() { kmax = Math.min(full[2] / cw, full[3] / ch); kmin = kmax / 14; }
   function clampView() {
     k = Math.min(Math.max(k, kmin), kmax);
@@ -889,6 +893,7 @@
   function apply() {
     clampView();
     svg.setAttribute('viewBox', [cx - cw * k / 2, cy - ch * k / 2, cw * k, ch * k].join(' '));
+    svg.classList.toggle('is-zoom', k < Math.min(k0, kmax) * 0.999); // csak a felhasználó nagyítása után fogja meg az érintést
     if (k !== lastK) {
       lastK = k;
       svg.querySelectorAll('.nm-s').forEach(function (e) { e.setAttribute('transform', 'scale(' + k + ')'); });
@@ -927,7 +932,7 @@
   }
   function init() {
     if (ready || !measure()) return;
-    ready = true; limits(); fit(ib); apply();
+    ready = true; limits(); fit(ib); k0 = k; apply();
   }
   function zoomAt(f, px, py) {
     if (!ready) return;
@@ -955,26 +960,45 @@
     e.preventDefault(); var p = local(e); zoomAt(f, p[0], p[1]);
   }, { passive: false });
 
-  var drag = null, dragged = false;
+  var drag = null, dragged = false, touches = {}, pinch = null;
+  function pinchState() {
+    var t = Object.keys(touches).map(function (id) { return touches[id]; });
+    var r = svg.getBoundingClientRect();
+    return { d: Math.hypot(t[0].x - t[1].x, t[0].y - t[1].y) || 1, x: (t[0].x + t[1].x) / 2 - r.left, y: (t[0].y + t[1].y) / 2 - r.top };
+  }
   svg.addEventListener('pointerdown', function (e) {
-    if (e.button !== 0 || !ready) return;
+    if (e.pointerType === 'touch') {
+      touches[e.pointerId] = { x: e.clientX, y: e.clientY };
+      if (Object.keys(touches).length === 2 && ready) { pinch = pinchState(); drag = null; dragged = true; return; }
+    }
+    if (e.button !== 0 || !ready || pinch) return;
     drag = { x: e.clientX, y: e.clientY, cx: cx, cy: cy, id: e.pointerId }; dragged = false;
   });
   svg.addEventListener('pointermove', function (e) {
+    if (touches[e.pointerId]) { touches[e.pointerId].x = e.clientX; touches[e.pointerId].y = e.clientY; }
+    if (pinch && Object.keys(touches).length === 2) {
+      var s = pinchState();
+      zoomAt(s.d / pinch.d, s.x, s.y);
+      cx -= (s.x - pinch.x) * k; cy -= (s.y - pinch.y) * k; apply();
+      pinch = s; return;
+    }
     if (!drag) return;
     var dx = e.clientX - drag.x, dy = e.clientY - drag.y;
     if (!dragged && Math.abs(dx) + Math.abs(dy) < 5) return;
     if (!dragged) { dragged = true; svg.setPointerCapture(drag.id); svg.classList.add('is-drag'); }
     cx = drag.cx - dx * k; cy = drag.cy - dy * k; apply();
   });
-  function endDrag() { drag = null; svg.classList.remove('is-drag'); }
+  function endDrag(e) {
+    if (e && touches[e.pointerId]) { delete touches[e.pointerId]; if (Object.keys(touches).length < 2) pinch = null; }
+    drag = null; svg.classList.remove('is-drag');
+  }
   svg.addEventListener('pointerup', endDrag);
   svg.addEventListener('pointercancel', endDrag);
   svg.addEventListener('click', function (e) { if (dragged) { e.preventDefault(); e.stopPropagation(); dragged = false; } }, true);
 
   window.addEventListener('resize', function () {
     if (!ready) { init(); return; }
-    if (measure()) { limits(); lastK = null; apply(); }
+    if (measure()) { limits(); var kk = k; fit(ib); k0 = k; k = kk; lastK = null; apply(); }
   });
 
   // tooltip

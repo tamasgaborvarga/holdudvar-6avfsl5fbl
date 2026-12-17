@@ -1782,18 +1782,16 @@ a, button, summary, select, label { touch-action: manipulation; }
 }
 @media (min-width: 781px) and (max-width: 860px) { .nav ul { gap: 6px; } .nav { gap: 6px; } }
 
-/* ---- Környék-térkép (csak széles kijelzőn; a lista ikonjai hozzá tartoznak) ---- */
-.near-map, .near__no { display: none; }
+/* ---- Környék-térkép (minden kijelzőn; telefonon alacsonyabb, a kártya alul) ---- */
+.near-map { display: block; margin: 0 0 var(--s6); }
 .g1 { --pin: #1F5A52; } .g2 { --pin: #8C5414; } .g3 { --pin: #8A3A2E; } .g4 { --pin: #A3446F; } .g5 { --pin: #2D5F8A; } .g6 { --pin: #664A7A; } .g7 { --pin: #4A4D48; }
 .nm-ic { width: 16px; height: 16px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-.near__no { width: 26px; height: 26px; border-radius: 50%; background: var(--pin); color: #fff; }
+.near__no { display: block; width: 26px; height: 26px; border-radius: 50%; background: var(--pin); color: #fff; grid-column: 1; grid-row: 1 / span 2; align-self: center; }
+.near__list a { grid-template-columns: auto minmax(0, 1fr) auto; }
+.near__list a .near__name, .near__list a .near__addr { grid-column: 2; }
+.near__list a .near__d { grid-column: 3; }
 .near__no .nm-ic { display: block; width: 14px; height: 14px; margin: 6px; stroke-width: 1.8; }
 @media (min-width: 1024px) {
-  .near-map { display: block; margin: 0 0 var(--s6); }
-  .near__no { display: block; grid-column: 1; grid-row: 1 / span 2; align-self: center; }
-  .near__list a { grid-template-columns: auto minmax(0, 1fr) auto; }
-  .near__list a .near__name, .near__list a .near__addr { grid-column: 2; }
-  .near__list a .near__d { grid-column: 3; }
   .near__list li.is-on .near__name { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
 }
 .nm-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
@@ -1852,3 +1850,15 @@ a, button, summary, select, label { touch-action: manipulation; }
 .nm-pin:focus { outline: none; }
 .nm-card__x:focus-visible, .nm-card__go:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .near__group[hidden] { display: none; }
+.nm-help-touch { display: none; }
+@media (hover: none) { .nm-help-touch { display: inline; } .nm-help-mouse { display: none; } }
+/* érintés: kicsinyítve az oldal görgethető a térképen át, nagyítva a térkép mozog */
+.nm-frame > svg { touch-action: pan-y; }
+.nm-frame > svg.is-zoom { touch-action: none; }
+@media (max-width: 1023px) {
+  .nm-frame > svg { height: clamp(340px, 58svh, 480px); }
+  .nm-chips { flex-wrap: nowrap; overflow-x: auto; margin-inline: calc(-1 * var(--gut)); padding: 0 var(--gut) 4px; scrollbar-width: none; }
+  .nm-chips::-webkit-scrollbar { display: none; }
+  .nm-chip { flex: none; }
+  .nm-card { left: 8px !important; right: 8px; top: auto !important; bottom: 8px; width: auto; }
+}
