@@ -22,9 +22,9 @@ MAP = json.loads((ROOT / "tools" / "map-data.json").read_text(encoding="utf-8"))
 
 ICONS = {  # 16x16-os vonalas ikonok csoportonként (a csoport magyar neve szerint)
     "Bevásárlás": "M3.5 5.5h9l-.8 8.5H4.3z M6 5.5V4.5a2 2 0 0 1 4 0v1",
-    "Pékség, piac, patika": "M2.5 9a5.5 4 0 0 1 11 0v4h-11z M5.5 6.2v2.3 M8 5.4v2.8 M10.5 6.2v2.3",
+    "Pékség, piac, patika": "M2.5 8a5.5 4 0 0 1 11 0v4h-11z M5.6 6.4v1.6 M8 5.7v2.3 M10.4 6.4v1.6",
     "Éttermek": "M4.5 2v12 M3 2v3.5a1.5 1.5 0 0 0 3 0V2 M11.5 14V2c-1.8 1-2.8 3.2-2.8 6h2.8",
-    "Cukrászda, fagyi": "M4.3 6.8a3.7 3.7 0 0 1 7.4 0z M4.6 6.8 8 14.2l3.4-7.4",
+    "Cukrászda, fagyi": "M4.3 6.2a3.7 3.7 0 0 1 7.4 0z M4.6 6.2 8 13.6l3.4-7.4",
     "Strand, fürdő, bicikli": "M1.5 6.2c1.6-1.4 3.2-1.4 4.8 0s3.2 1.4 4.8 0 2.6-1.3 3.4-.5 M1.5 10.8c1.6-1.4 3.2-1.4 4.8 0s3.2 1.4 4.8 0 2.6-1.3 3.4-.5",
     "Látnivalók": "M2 6.2 8 2.5l6 3.7z M3.8 6.2v6 M6.6 6.2v6 M9.4 6.2v6 M12.2 6.2v6 M2 13.6h12",
     "Közlekedés": "M3.5 2.5h9v9h-9z M3.5 8h9 M5 14v-2.5 M11 14v-2.5 M5.5 5h5",
@@ -82,7 +82,7 @@ for gi, g in enumerate(DATA["groups"], 1):
             f'<span class="near__d">{dist(it["m"])}</span></a></li>'
         )
     groups.append(
-        '        <div class="near__group">\n'
+        f'        <div class="near__group" data-g="{gi}">\n'
         f'          <h2>{bi(g["hu"], g["en"], g["de"])}</h2>\n'
         '          <ul class="near__list">\n' + "\n".join(rows) + "\n          </ul>\n        </div>"
     )
@@ -129,6 +129,13 @@ def build_map():
     for text, la, lo, cls, anchor in PLACES:
         x, y = proj((la, lo))
         labels.append(f'<g transform="translate({f(x)} {f(y)})"><text class="nm-s {cls}" text-anchor="{anchor}">{html.escape(text)}</text></g>')
+    # távolságkörök a ház körül (légvonalban)
+    upm = W / ((lon1 - lon0) * 111320 * math.cos(math.radians((lat0 + lat1) / 2)))  # térképegység / méter
+    rings = []
+    for meters, label in ((500, "500 m"), (1000, "1 km"), (2000, "2 km")):
+        rr = meters * upm
+        rings.append(f'<circle cx="{f(hx)}" cy="{f(hy)}" r="{f(rr)}"/>'
+                     f'<g transform="translate({f(hx)} {f(hy - rr)})"><text class="nm-s nm-ring-label" dy=".35em">{label}</text></g>')
     m = MAP
     chips = [f'<button type="button" class="nm-chip" data-g="0" aria-pressed="true">{bi("Mind", "All", "Alle")}</button>']
     for gi, g in enumerate(DATA["groups"], 1):
@@ -137,6 +144,10 @@ def build_map():
     de_pairs["Zoom in"] = "Vergrößern"
     de_pairs["Zoom out"] = "Verkleinern"
     de_pairs["Show the whole town"] = "Ganze Stadt anzeigen"
+    de_pairs["Close"] = "Schließen"
+    de_pairs["Route in Google Maps"] = "Route in Google Maps"
+    de_pairs["Zoom with the scroll wheel, the + button or a double click. Drag to move. The circles show straight-line distance."] = \
+        "Vergrößern mit dem Mausrad, der Taste + oder per Doppelklick. Zum Verschieben ziehen. Die Kreise zeigen die Luftlinie."
     return f'''      <figure class="near-map">
         <div class="nm-chips" role="group" aria-label="Szűrés a térképen" data-en-aria="Filter the map">{"".join(chips)}</div>
         <div class="nm-frame">
@@ -148,19 +159,26 @@ def build_map():
             <path class="nm-minor" d="{m["minor"]}"/>
             <path class="nm-major" d="{m["major"]}"/>
             <path class="nm-rail" d="{m["rail"]}"/>
+            <g class="nm-rings">{"".join(rings)}</g>
             <g class="nm-labels">{"".join(labels)}</g>
             <g class="nm-leaders"></g>
             <g class="nm-home" transform="translate({f(hx)} {f(hy)})"><g class="nm-s"><circle r="13"/><circle class="nm-moon" r="6.5"/><circle class="nm-cut" r="5.5" cx="3" cy="-2.5"/><text x="18" dy=".35em">Holdudvar</text></g></g>
             <g class="nm-pins">{"".join(mk)}</g>
             <g class="nm-tip" hidden><g class="nm-s"><rect rx="6" height="28"/><text x="10" y="19"></text></g></g>
           </svg>
+          <div class="nm-card" hidden>
+            <button type="button" class="nm-card__x" aria-label="Bezárás" data-en-aria="Close">×</button>
+            <p class="nm-card__name"></p>
+            <p class="nm-card__addr"><span class="nm-card__a"></span> · <span class="nm-card__d"></span></p>
+            <a class="nm-card__go" href="#" target="_blank" rel="noopener"><span lang="hu">Útvonal a Google Térképen</span><span lang="en">Route in Google Maps</span></a>
+          </div>
           <div class="nm-ctl">
             <button type="button" data-z="in" aria-label="Nagyítás" data-en-aria="Zoom in">+</button>
             <button type="button" data-z="out" aria-label="Kicsinyítés" data-en-aria="Zoom out">−</button>
             <button type="button" data-z="reset" aria-label="Az egész város" data-en-aria="Show the whole town"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4"/></svg></button>
           </div>
         </div>
-        <figcaption><span lang="hu">Nagyítás görgővel, a + gombbal vagy dupla kattintással. Húzással mozgatható.</span><span lang="en">Zoom with the scroll wheel, the + button or a double click. Drag to move.</span> · © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a></figcaption>
+        <figcaption><span lang="hu">Nagyítás görgővel, a + gombbal vagy dupla kattintással. Húzással mozgatható. A körök légvonalban mutatják a távolságot.</span><span lang="en">Zoom with the scroll wheel, the + button or a double click. Drag to move. The circles show straight-line distance.</span> · © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a></figcaption>
       </figure>'''
 
 

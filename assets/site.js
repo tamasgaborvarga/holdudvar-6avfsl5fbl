@@ -881,7 +881,7 @@
       svg.querySelectorAll('.nm-s').forEach(function (e) { e.setAttribute('transform', 'scale(' + k + ')'); });
       layout();
     }
-    hideTip();
+    hideTip(); hideCard();
   }
   // egymásra csúszó pöttyök szétrendezése a képernyőn (a ház fix)
   function layout() {
@@ -973,7 +973,7 @@
     if (!p || !l) return;
     l.classList.add('is-on');
     if (p.classList.contains('is-off') || !ready) return;
-    p.classList.add('is-on'); p.parentNode.appendChild(p);
+    p.classList.add('is-on'); if (p.parentNode.lastElementChild !== p) p.parentNode.appendChild(p);
     tipText.textContent = l.querySelector('.near__name').innerText.trim();
     tip.removeAttribute('hidden');
     var w = tipText.getComputedTextLength() + 20;
@@ -1002,6 +1002,36 @@
     el.addEventListener('mouseleave', function () { off(n); });
   });
 
+  // kártya kattintásra (a pötty linkje helyett)
+  var card = fig.querySelector('.nm-card'), cardFor = null;
+  function hideCard() { if (card) { card.setAttribute('hidden', ''); cardFor = null; } }
+  function showCard(n) {
+    var p = pin(n), l = li(n);
+    if (!p || !l) return;
+    var a = l.querySelector('a');
+    card.querySelector('.nm-card__name').textContent = l.querySelector('.near__name').innerText.trim();
+    card.querySelector('.nm-card__a').textContent = l.querySelector('.near__addr').innerText.trim();
+    card.querySelector('.nm-card__d').textContent = l.querySelector('.near__d').innerText.trim();
+    card.querySelector('.nm-card__go').href = a.href;
+    card.removeAttribute('hidden'); cardFor = n; hideTip();
+    var px = (p._x - (cx - cw * k / 2)) / k, py = (p._y - (cy - ch * k / 2)) / k;
+    var w = card.offsetWidth, h = card.offsetHeight;
+    var left = Math.min(Math.max(px - w / 2, 8), cw - w - 8);
+    var top = py - h - 20 >= 8 ? py - h - 20 : Math.min(py + 20, ch - h - 8);
+    card.style.left = left + 'px'; card.style.top = top + 'px';
+  }
+  pins.forEach(function (el) {
+    el.addEventListener('click', function (e) {
+      if (dragged) return;
+      e.preventDefault();
+      var n = el.getAttribute('data-n');
+      if (cardFor === n) hideCard(); else showCard(n);
+    });
+  });
+  card.querySelector('.nm-card__x').addEventListener('click', hideCard);
+  svg.addEventListener('click', function (e) { if (!e.target.closest('.nm-pin') && !dragged) hideCard(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') hideCard(); });
+
   // szűrés csoportra
   var box = fig.querySelector('.nm-chips');
   box.addEventListener('click', function (e) {
@@ -1009,6 +1039,10 @@
     var g = b.getAttribute('data-g');
     box.querySelectorAll('.nm-chip').forEach(function (c) { c.setAttribute('aria-pressed', c === b ? 'true' : 'false'); });
     pins.forEach(function (el) { el.classList.toggle('is-off', g !== '0' && el.getAttribute('data-g') !== g); });
+    document.querySelectorAll('.near__group[data-g]').forEach(function (el) {
+      if (g === '0' || el.getAttribute('data-g') === g) el.removeAttribute('hidden'); else el.setAttribute('hidden', '');
+    });
+    hideCard();
     if (ready) layout();
   });
 
