@@ -897,11 +897,11 @@
     var isoD = function (d) { return d.getFullYear() + '-' + p2(d.getMonth() + 1) + '-' + p2(d.getDate()); };
     var addD = function (d, n) { var x = new Date(d); x.setDate(x.getDate() + n); return x; };
     var T = {
-      hu: { btn: 'Last minute', book: 'Lefoglalom', n: function (n) { return n + ' éj, 2 főre'; }, from2: 'már 2 éjtől', between: ' között',
+      hu: { btn: 'Last minute', book: 'Lefoglalom', n: function (n) { return n + ' éj, 2 főre'; }, from2: 'már 2 éjtől', between: ' között', save: function (x) { return 'Ön ' + x + '-ot spórol'; },
         days: ['vasárnap', 'hétfő', 'kedd', 'szerda', 'csütörtök', 'péntek', 'szombat'], mon: ['jan.', 'febr.', 'márc.', 'ápr.', 'máj.', 'jún.', 'júl.', 'aug.', 'szept.', 'okt.', 'nov.', 'dec.'] },
-      en: { btn: 'Last minute', book: 'Book now', n: function (n) { return n + ' nights, 2 guests'; }, from2: 'from 2 nights', between: '',
+      en: { btn: 'Last minute', book: 'Book now', n: function (n) { return n + ' nights, 2 guests'; }, from2: 'from 2 nights', between: '', save: function (x) { return 'You save ' + x; },
         days: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], mon: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'] },
-      de: { btn: 'Last Minute', book: 'Jetzt buchen', n: function (n) { return n + ' Nächte, 2 Personen'; }, from2: 'ab 2 Nächten', between: '',
+      de: { btn: 'Last Minute', book: 'Jetzt buchen', n: function (n) { return n + ' Nächte, 2 Personen'; }, from2: 'ab 2 Nächten', between: '', save: function (x) { return 'Sie sparen ' + x; },
         days: ['Sonntag', 'Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag'], mon: ['Jan.', 'Feb.', 'März', 'Apr.', 'Mai', 'Juni', 'Juli', 'Aug.', 'Sept.', 'Okt.', 'Nov.', 'Dez.'] }
     };
     var money = function (n) {
@@ -915,10 +915,13 @@
       return same ? M[a.getMonth()] + ' ' + a.getDate() + '–' + b.getDate() + '.' : M[a.getMonth()] + ' ' + a.getDate() + '. – ' + M[b.getMonth()] + ' ' + b.getDate() + '.';
     };
     var slots = [], runs = [], pct = 0;
+    var LM_IMG = { 'Telihold': 'telihold-terasz', 'Félhold': 'felhold-nappali', 'Holdfény': 'holdfeny-nappali' };
+    var imgBase = (function () { var sc = document.querySelector('script[src*="site.js"]'); try { return new URL('img/', sc.src).href; } catch (e) { return 'assets/img/'; } })();
     function build(prices, busy) {
       pct = +((prices.rules || {}).lmp) || 0;
       slots = []; runs = [];
       if (pct <= 0) return;
+      var mo = lmToday().getMonth() + 1; if (!/[?&]lmtoday=/.test(location.search) && (mo < 4 || mo > 10)) return;
       var t0 = lmToday(); if (!/[?&]lmtoday=/.test(location.search) && new Date().getHours() >= 18) t0 = addD(t0, 1);
       var end = lmEnd(lmToday());
       (prices.apartments || []).forEach(function (a) {
@@ -966,13 +969,19 @@
       if (!sec || !listEl) return;
       listEl.innerHTML = slots.map(function (s, i) {
         var w = s.long ? m.from2 : m.days[s.a.getDay()] + '–' + m.days[s.d.getDay()];
-        return '<article class="lm-card">' +
-          '<p class="lm-card__apt">' + s.apt + '</p>' +
-          '<p class="lm-card__date">' + span(s.a, s.long ? s.runEnd : s.d) + (s.long ? m.between : '') + '</p>' +
-          '<p class="lm-card__meta">' + w + ' · ' + m.n(s.n) + '</p>' +
-          '<p class="lm-card__price"><s>' + money(s.full) + '</s><span>' + money(s.price) + '</span></p>' +
-          '<a class="btn btn--primary lm-card__go" href="' + href(s) + '" data-lm="' + i + '">' + m.book + '</a>' +
-        '</article>';
+        var img = LM_IMG[s.apt];
+        return '<a class="lm-card" href="' + href(s) + '" data-lm="' + i + '">' +
+          '<span class="lm-card__media">' + (img ? '<img src="' + imgBase + img + '-800.webp" srcset="' + imgBase + img + '-480.webp 480w, ' + imgBase + img + '-800.webp 800w" sizes="(max-width: 720px) 80vw, 400px" alt="" loading="lazy" decoding="async">' : '') +
+            '<span class="lm-card__badge">−' + pct + '%</span></span>' +
+          '<span class="lm-card__body">' +
+            '<span class="lm-card__apt">' + s.apt + '</span>' +
+            '<span class="lm-card__date">' + span(s.a, s.long ? s.runEnd : s.d) + (s.long ? m.between : '') + '</span>' +
+            '<span class="lm-card__meta">' + w + ' · ' + m.n(s.n) + '</span>' +
+            '<span class="lm-card__price"><span class="lm-card__now">' + money(s.price) + '</span><s>' + money(s.full) + '</s></span>' +
+            '<span class="lm-card__save">' + m.save(money(Math.round(s.full - s.price))) + '</span>' +
+            '<span class="btn btn--primary btn--solid lm-card__go">' + m.book + '<svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>' +
+          '</span>' +
+        '</a>';
       }).join('');
       sec.hidden = false;
     }
