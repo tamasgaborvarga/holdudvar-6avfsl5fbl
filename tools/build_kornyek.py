@@ -64,9 +64,9 @@ for g in DATA["groups"]:
         '          <ul class="near__list">\n' + "\n".join(rows) + "\n          </ul>\n        </div>"
     )
 
-head_hu = "Távolságok a ház kapujától, útvonalon mérve. A helyre kattintva a Google Térkép megmutatja az útvonalat."
-head_en = "Distances from our gate, measured along the route. Tap a place to see the route in Google Maps."
-head_de = "Entfernungen ab unserem Tor, entlang der Strecke gemessen. Tippen Sie auf einen Ort, um die Route in Google Maps zu sehen."
+head_hu = "Távolság a háztól. Egy helyre kattintva a Google Térkép megmutatja az útvonalat."
+head_en = "Distance from the house. Tap a place to see the route in Google Maps."
+head_de = "Entfernung vom Haus. Tippen Sie auf einen Ort, um die Route in Google Maps zu sehen."
 de_pairs[head_en] = head_de
 de_pairs["The area"] = "Umgebung"
 de_pairs["5350 Tiszafüred, Igari út 21. Measured on OpenStreetMap data, December 2026."] = \
