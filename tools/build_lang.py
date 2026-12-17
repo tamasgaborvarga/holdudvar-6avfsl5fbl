@@ -64,9 +64,9 @@ def de_attrs(html):
 
 PAGES = {
     "index": {
-        "title": {"hu": "Holdudvar Vendégház – szállás Tiszafüreden",
-                  "en": "Holdudvar Guesthouse – accommodation in Tiszafüred",
-                  "de": "Holdudvar Gästehaus – Unterkunft in Tiszafüred"},
+        "title": {"hu": "Holdudvar Vendégház – szállás Tiszafüreden, a Tisza-tónál",
+                  "en": "Holdudvar Guesthouse – accommodation in Tiszafüred at Lake Tisza",
+                  "de": "Holdudvar Gästehaus – Unterkunft in Tiszafüred am Theiß-See"},
         "desc": {"hu": "Három önálló apartman pároknak, családoknak és baráti társaságoknak Tiszafüreden, a Tisza-tónál. Gondozott kert, fedett terasz, ingyenes parkolás. Közvetlen ajánlatkérés.",
                  "en": "Three self-contained apartments for couples, families and groups of friends in Tiszafüred at Lake Tisza. Tended garden, covered terrace, free parking. Direct quote requests.",
                  "de": "Drei abgeschlossene Apartments für Paare, Familien und Freundesgruppen in Tiszafüred am Theiß-See. Gepflegter Garten, überdachte Terrasse, kostenloses Parken. Direkte Angebotsanfrage."},
