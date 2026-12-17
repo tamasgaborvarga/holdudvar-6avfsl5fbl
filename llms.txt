@@ -19,7 +19,7 @@
 ## Árak és feltételek
 - Szállásdíj: 19 000 Ft/éjtől (2 fő). A pontos ár a weboldal kalkulátorában számolható ki: https://holdudvarvendeghaz.hu/#kalkulator
 - Legrövidebb foglalás: 2 éjszaka. Legalább 60 nappal érkezés előtt foglalva 5% kedvezmény.
-- Közvetlen foglalással olcsóbb, mint a Szállás.hu-n.
+- Közvetlen foglalással a legtöbb időpontra olcsóbb, mint a Szállás.hu-n.
 - Idegenforgalmi adó: 500 Ft/fő/éj 18 év felett, a helyszínen fizetendő.
 - Előleg: a szállásdíj 20%-a, 5 napon belül. Fizetés: készpénz, átutalás, OTP SZÉP-kártya.
 - Érkezés 15 órától, távozás 10 óráig.
