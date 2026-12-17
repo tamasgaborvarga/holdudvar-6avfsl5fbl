@@ -193,6 +193,38 @@ de_pairs["Zoom with the scroll wheel, the + button or a double click. Drag to mo
 de_pairs["5350 Tiszafüred, Igari út 21. Measured on OpenStreetMap data, December 2026."] = \
     "5350 Tiszafüred, Igari út 21. Gemessen auf Basis von OpenStreetMap-Daten, Dezember 2026."
 
+# Tavasszal és ősszel – források (2026-12-17):
+#  tiszavirágzás: HNP természetőr, infostart.hu 2018-06-08 (a Tisza-tónál jellemzően június 15. körül; évente változik, pár hétig tart)
+#  kerékpáros kör: Tisza-tavi Ökocentrum biciklis kalandtérkép (kis kör 65 km, aszfaltozott gáton); infostart.hu 2020-06-20 (67 km-es kerékpárút körbeért)
+#  madárvonulás: programturizmus.hu (madárvonulás szept. 1 – okt. 31, madárrezervátum szakvezetéssel, csónakkal); origo.hu 2020-09 (őszi daruvonulás)
+SEASONS = [
+    ("Tiszavirágzás", "Mayfly swarming",
+     "A tiszavirág rajzása a Tisza-tó környékén általában június közepén van, és csak pár hétig tart. A pontos időpont évről évre változik.",
+     "The Tisza mayfly swarms around Lake Tisza usually in mid-June and lasts only a few weeks. The exact dates vary from year to year.",
+     "Tisza-Blüte", "Die Tisza-Eintagsfliege schwärmt am Theiß-See meist Mitte Juni, nur wenige Wochen lang. Der genaue Zeitpunkt ändert sich von Jahr zu Jahr."),
+    ("Kerékpárral a tó körül", "Cycling around the lake",
+     "A Tisza-tavat kb. 65 km-es kerékpáros kör kerüli meg, nagyrészt aszfaltozott gáton és kerékpárúton. Tavasszal és ősszel, a nyári hőség nélkül a legkellemesebb.",
+     "A cycle loop of about 65 km goes around Lake Tisza, mostly on paved dykes and cycle paths. It is most pleasant in spring and autumn, without the summer heat.",
+     "Mit dem Rad um den See", "Ein etwa 65 km langer Radrundweg führt um den Theiß-See, größtenteils auf asphaltierten Dämmen und Radwegen. Am angenehmsten ist er im Frühling und Herbst, ohne die Sommerhitze."),
+    ("Madárvonulás", "Bird migration",
+     "Szeptemberben és októberben a Tisza-tónál a vonuló madarak, köztük a darvak is megfigyelhetők. A tó madárrezervátuma szigorúan védett, csónakkal, szakvezetéssel látogatható.",
+     "In September and October you can watch migrating birds at Lake Tisza, cranes among them. The lake’s bird reserve is strictly protected and can be visited by boat with a guide.",
+     "Vogelzug", "Im September und Oktober lassen sich am Theiß-See Zugvögel beobachten, darunter Kraniche. Das Vogelschutzgebiet des Sees ist streng geschützt und nur per Boot mit Führung zu besuchen."),
+]
+season_items = []
+for hu_h, en_h, hu_p, en_p, de_h, de_p in SEASONS:
+    de_pairs[en_h] = de_h; de_pairs[en_p] = de_p
+    season_items.append(f'''          <li><h3><span lang="hu">{hu_h}</span><span lang="en">{en_h}</span></h3><p><span lang="hu">{hu_p}</span><span lang="en">{en_p}</span></p></li>''')
+de_pairs["Outside high season"] = "Außerhalb der Hauptsaison"
+de_pairs["We are open from April to October. There is plenty to come for outside the summer months too."] = "Wir haben von April bis Oktober geöffnet. Auch außerhalb der Sommermonate gibt es viel zu entdecken."
+seasons_html = f'''      <div class="seasons reveal" id="evszakok">
+        <h2><span lang="hu">Főszezonon kívül</span><span lang="en">Outside high season</span></h2>
+        <p class="seasons__lead"><span lang="hu">Áprilistól októberig vagyunk nyitva. A nyári hónapokon kívül is van miért jönni.</span><span lang="en">We are open from April to October. There is plenty to come for outside the summer months too.</span></p>
+        <ul class="seasons__list">
+{chr(10).join(season_items)}
+        </ul>
+      </div>'''
+
 section = f'''<!-- generálja: tools/build_kornyek.py a tools/kornyek.json-ból, kézzel ne szerkeszd -->
   <section class="section page-top" id="kornyek" aria-labelledby="near-title">
     <div class="wrap">
@@ -205,6 +237,7 @@ section = f'''<!-- generálja: tools/build_kornyek.py a tools/kornyek.json-ból,
 {chr(10).join(groups)}
       </div>
       <p class="near__note"><span lang="hu">5350 Tiszafüred, Igari út 21. OpenStreetMap-adatok alapján mérve, 2026. december.</span><span lang="en">5350 Tiszafüred, Igari út 21. Measured on OpenStreetMap data, December 2026.</span></p>
+{seasons_html}
       <p class="page-cta reveal"><a class="btn btn--primary" href="index.html#kalkulator"><span lang="hu">Ajánlatkérés</span><span lang="en">Request a quote</span></a></p>
     </div>
   </section>
