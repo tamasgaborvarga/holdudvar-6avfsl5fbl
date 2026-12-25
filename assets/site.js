@@ -288,7 +288,7 @@
 
   /* ---- árkalkulátor: a CRM árai és szabályai (Supabase public_prices), ugyanaz a számítás, mint a CRM Árak fülén ----
      Árak: apartmanonkénti ársávok 2 főre (privát csatorna). A további vendégek felára az alapár %-a; gyerekek életkor szerint.
-     Végösszeg apartmanonként LEFELÉ 1 000 Ft-ra kerekítve (a vendég javára), így a 20% előleg is kerek összeg.
+     Végösszeg apartmanonként LEFELÉ 1 000 Ft-ra kerekítve (a vendég javára), így a 20% foglaló is kerek összeg.
      A Szállás.hu-árat (SZLIVE) a „közvetlenül olcsóbb” megtakarításhoz használjuk. */
   var calc = document.getElementById('calc');
   var renderCalc = function () {};
@@ -332,7 +332,7 @@
         save: function (p) { return 'Közvetlen foglalással kb. ' + p + '%-kal kevesebbet fizet, mint ugyanerre a Szállás.hu-n.'; },
         earlyB: function (p, d) { return 'Most foglalva ' + p + '% korai foglalási kedvezményt kap (érkezés előtt legalább ' + d + ' nappal).'; },
         direct: 'Közvetlenül velünk egyeztet, közvetítő nélkül.',
-        dep: function (v) { return 'Foglaláskor 20% előleg: ' + v + ', a többit a helyszínen fizeti.'; },
+        dep: function (v) { return 'Foglaláskor 20% foglaló: ' + v + ', a többit a helyszínen fizeti.'; },
         onsite: 'Külön, a helyszínen fizetendő', ifa: 'Idegenforgalmi adó', ifaW: function (p, n, v) { return p + ' fő × ' + n + ' éj × ' + v; }, pet: 'Kisállat', petW: function (p, n, v) { return p + ' × ' + n + ' éj × ' + v; },
         loading: 'Árak betöltése…', none: 'Válasszon legalább egy apartmant.', pick: 'Válassza ki az érkezés és a távozás napját.',
         order: 'A távozás az érkezés utáni nap vagy később legyen.', past: 'Az érkezés nem lehet múltbeli nap.',
@@ -673,7 +673,8 @@
   var MSG = {
     hu: {
       ok: 'Köszönjük, megkaptuk az érdeklődését. Hamarosan válaszolunk a megadott e-mail-címre.',
-      okAuto: 'Köszönjük! A kért időpont jelenleg szabad. A részleteket és az előleg utalási adatait elküldtük a megadott e-mail-címre.',
+      okHold: 'Köszönjük! Az időpontot 5 napig fenntartjuk Önnek. A részleteket és a foglaló utalási adatait elküldtük a megadott e-mail-címre.',
+      okAuto: 'Köszönjük! A kért időpont jelenleg szabad. A részleteket és a foglaló utalási adatait elküldtük a megadott e-mail-címre.',
       sending: 'Küldés…',
       name: 'Kérjük, adja meg a nevét.',
       email: 'Kérjük, adjon meg egy érvényes e-mail-címet.',
@@ -685,6 +686,7 @@
     },
     de: {
       ok: 'Vielen Dank, wir haben Ihre Anfrage erhalten. Wir antworten Ihnen in Kürze an die angegebene E-Mail-Adresse.',
+      okHold: 'Vielen Dank! Wir halten den Zeitraum 5 Tage für Sie frei. Die Details und die Angaben zur Anzahlung haben wir an Ihre E-Mail-Adresse gesendet.',
       okAuto: 'Vielen Dank! Ihr Zeitraum ist derzeit frei. Die Details und die Angaben zur Anzahlung haben wir an Ihre E-Mail-Adresse gesendet.',
       sending: 'Wird gesendet…',
       name: 'Bitte geben Sie Ihren Namen ein.',
@@ -697,6 +699,7 @@
     },
     en: {
       ok: 'Thank you, we have received your request. We will reply to the e-mail address you gave us shortly.',
+      okHold: 'Thank you! We are holding your dates for 5 days. We have sent the details and the deposit payment information to your e-mail address.',
       okAuto: 'Thank you! Your dates are currently available. We have sent the details and the deposit payment information to your e-mail address.',
       sending: 'Sending…',
       name: 'Please enter your name.',
@@ -796,7 +799,7 @@
         .then(function (r) { return r.json(); })
         .then(function (d) {
           if (!d || !d.ok) throw new Error((d && d.error) || 'fail');
-          st.textContent = d.auto ? m.okAuto : m.ok; st.classList.add('is-ok');
+          st.textContent = d.hold ? m.okHold : d.auto ? m.okAuto : m.ok; st.classList.add('is-ok');
           if (fb) fb.hidden = true;
         })
         .catch(function () { viaMail(); })
