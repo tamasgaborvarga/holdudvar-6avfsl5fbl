@@ -1922,3 +1922,10 @@ a, button, summary, select, label { touch-action: manipulation; }
 .avail__grid td.is-lm a:hover { background: var(--accent); color: var(--on-accent); }
 .avail__grid td.is-lm a:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
 .avail__sw--lm { background: #CFE3DC; border: 1px solid var(--accent); }
+
+/* Környék: strand, fürdő, kutyás strand */
+.strand { display: grid; gap: var(--s5) var(--gap); }
+.strand__side { display: grid; gap: var(--s5); align-content: start; }
+.strand__note { margin-top: 0; }
+.strand .seasons__lead { margin-bottom: var(--s3); }
+@media (min-width: 900px) { .strand { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .strand__note { grid-column: 1 / -1; } }

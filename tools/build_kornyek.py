@@ -12,6 +12,8 @@ import re
 import urllib.parse
 from pathlib import Path
 
+from build_strand import de as STRAND_DE, html as STRAND
+
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "tools" / "src" / "_kornyek-tartalom.html"
 DATA = json.loads((ROOT / "tools" / "kornyek.json").read_text(encoding="utf-8"))
@@ -35,7 +37,7 @@ def icon(gname, cls="nm-ic"):
     return f'<svg class="{cls}" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="{ICONS[gname]}"/></svg>'
 
 
-de_pairs = {}
+de_pairs = dict(STRAND_DE)
 
 
 def bi(hu, en, de):
@@ -237,6 +239,7 @@ section = f'''<!-- generálja: tools/build_kornyek.py a tools/kornyek.json-ból,
 {chr(10).join(groups)}
       </div>
       <p class="near__note"><span lang="hu">5350 Tiszafüred, Igari út 21. OpenStreetMap-adatok alapján mérve, 2026. december.</span><span lang="en">5350 Tiszafüred, Igari út 21. Measured on OpenStreetMap data, December 2026.</span></p>
+{STRAND}
 {seasons_html}
       <p class="page-cta reveal"><a class="btn btn--primary" href="index.html#kalkulator"><span lang="hu">Ajánlatkérés</span><span lang="en">Request a quote</span></a></p>
     </div>
@@ -249,5 +252,5 @@ de = json.loads(DE_PATH.read_text(encoding="utf-8"))
 added = {k: v for k, v in de_pairs.items() if de.get(k) != v}
 if added:
     de.update(added)
-    DE_PATH.write_text(json.dumps(de, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    DE_PATH.write_text(json.dumps(de, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 print(f"Környék: {sum(len(g['items']) for g in DATA['groups'])} hely, {len(added)} új német szövegpár")

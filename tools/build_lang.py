@@ -100,12 +100,12 @@ PAGES = {
         "sitemap": True,
     },
     "kornyek": {
-        "title": {"hu": "Környék – Holdudvar Vendégház, Tiszafüred",
-                  "en": "The area – Holdudvar Guesthouse, Tiszafüred",
-                  "de": "Umgebung – Holdudvar Gästehaus, Tiszafüred"},
-        "desc": {"hu": "Strand, bolt, étterem, vasútállomás és programok a Holdudvar Vendégház környékén, távolsággal az Igari úti háztól, Tiszafüreden.",
-                 "en": "Beach, shops, restaurants, the railway station and things to do near Holdudvar Guesthouse, with distances from the house in Tiszafüred.",
-                 "de": "Strand, Geschäfte, Restaurants, Bahnhof und Ausflugsziele rund um das Holdudvar Gästehaus, mit Entfernungen ab dem Haus in Tiszafüred."},
+        "title": {"hu": "Tiszafüred látnivalók, éttermek, strand – Holdudvar Vendégház",
+                  "en": "Tiszafüred: sights, restaurants, beach – Holdudvar Guesthouse",
+                  "de": "Tiszafüred: Sehenswertes, Restaurants, Strand – Holdudvar Gästehaus"},
+        "desc": {"hu": "Tiszafüredi szabadstrand (belépő, nyitvatartás), termálfürdő, éttermek, boltok és látnivalók térképen, távolsággal a Holdudvar Vendégháztól.",
+                 "en": "Tiszafüred lake beach (fees, opening times), thermal spa, restaurants, shops and sights on a map, with distances from Holdudvar Guesthouse.",
+                 "de": "Seestrand Tiszafüred (Eintritt, Öffnungszeiten), Thermalbad, Restaurants, Geschäfte und Sehenswertes auf der Karte, mit Entfernungen vom Holdudvar Gästehaus."},
         "sitemap": True,
     },
     "impresszum": {
