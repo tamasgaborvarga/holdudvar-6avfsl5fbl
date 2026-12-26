@@ -673,7 +673,7 @@
   var MSG = {
     hu: {
       ok: 'Köszönjük, megkaptuk az érdeklődését. Hamarosan válaszolunk a megadott e-mail-címre.',
-      okHold: 'Köszönjük! Az időpontot 5 napig fenntartjuk Önnek. A részleteket és a foglaló utalási adatait elküldtük a megadott e-mail-címre.',
+      okHold: 'Köszönjük! Az időpontot fenntartjuk Önnek, a határidőt a levélben találja. A részleteket és a foglaló utalási adatait elküldtük a megadott e-mail-címre.',
       okAuto: 'Köszönjük! A kért időpont jelenleg szabad. A részleteket és a foglaló utalási adatait elküldtük a megadott e-mail-címre.',
       sending: 'Küldés…',
       name: 'Kérjük, adja meg a nevét.',
@@ -686,7 +686,7 @@
     },
     de: {
       ok: 'Vielen Dank, wir haben Ihre Anfrage erhalten. Wir antworten Ihnen in Kürze an die angegebene E-Mail-Adresse.',
-      okHold: 'Vielen Dank! Wir halten den Zeitraum 5 Tage für Sie frei. Die Details und die Angaben zur Anzahlung haben wir an Ihre E-Mail-Adresse gesendet.',
+      okHold: 'Vielen Dank! Wir halten den Zeitraum für Sie frei, die Frist finden Sie in der E-Mail. Die Details und die Angaben zur Anzahlung haben wir an Ihre E-Mail-Adresse gesendet.',
       okAuto: 'Vielen Dank! Ihr Zeitraum ist derzeit frei. Die Details und die Angaben zur Anzahlung haben wir an Ihre E-Mail-Adresse gesendet.',
       sending: 'Wird gesendet…',
       name: 'Bitte geben Sie Ihren Namen ein.',
@@ -699,7 +699,7 @@
     },
     en: {
       ok: 'Thank you, we have received your request. We will reply to the e-mail address you gave us shortly.',
-      okHold: 'Thank you! We are holding your dates for 5 days. We have sent the details and the deposit payment information to your e-mail address.',
+      okHold: 'Thank you! We are holding your dates for you; the deadline is in the e-mail. We have sent the details and the deposit payment information to your e-mail address.',
       okAuto: 'Thank you! Your dates are currently available. We have sent the details and the deposit payment information to your e-mail address.',
       sending: 'Sending…',
       name: 'Please enter your name.',
