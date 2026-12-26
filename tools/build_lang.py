@@ -264,7 +264,7 @@ def jsonld(lang):
                             "addressLocality": "Tiszafüred", "addressRegion": "Jász-Nagykun-Szolnok", "addressCountry": "HU"},
                 "hasMap": "https://www.google.com/maps?cid=471041154290204105",
                 "geo": {"@type": "GeoCoordinates", "latitude": 47.612856, "longitude": 20.761123},
-                "priceRange": T("19 000 Ft/éjtől", "from HUF 19,000 per night", "ab 19.000 HUF pro Nacht"),
+                "priceRange": T("25 200 Ft/éjtől", "from HUF 25,200 per night", "ab 25.200 HUF pro Nacht"),
                 "checkinTime": "15:00",
                 "checkoutTime": "10:00",
                 "petsAllowed": True,
@@ -275,7 +275,7 @@ def jsonld(lang):
                 "amenityFeature": [{"@type": "LocationFeatureSpecification", "name": T(h, e, g), "value": True} for h, e, g in am],
                 "containsPlace": [
                     {"@type": "Apartment", "name": n, "url": f"{home}#{frag}", "description": T(hu, en_, de_),
-                     "occupancy": {"@type": "QuantitativeValue", "minValue": 2 if mx == 4 else 4, "maxValue": mx}}
+                     "occupancy": {"@type": "QuantitativeValue", "minValue": 2, "maxValue": mx}}
                     for n, frag, mx, hu, en_, de_ in apts
                 ],
                 "sameAs": ["https://www.facebook.com/holdudvarvendeghaz", "https://www.instagram.com/holdudvarvendeghaz",

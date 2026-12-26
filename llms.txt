@@ -6,7 +6,7 @@
 ## Apartmanok
 - Telihold: 2–4 fő. Önálló kisház, privát bejárat, saját terasz.
 - Félhold: 2–4 fő. Önálló apartman a főépületben, saját teraszrész, franciaágy és 2 különálló heverő.
-- Holdfény: 4–6 fő. Két külön hálószoba, tágas nappali, saját konyha.
+- Holdfény: 2–6 fő. Két külön hálószoba, tágas nappali, saját konyha.
 - A három apartman együtt legfeljebb 14 főt fogad.
 - Mindhárom apartmanban: saját konyha, klíma, zuhanyzós fürdőszoba, TV, wifi.
 
@@ -17,11 +17,11 @@
 - Háziállat előzetes egyeztetéssel, 3 000 Ft/éj felárral
 
 ## Árak és feltételek
-- Szállásdíj: 19 000 Ft/éjtől (2 fő). A pontos ár a weboldal kalkulátorában számolható ki: https://holdudvarvendeghaz.hu/#kalkulator
+- Szállásdíj: 25 200 Ft/éjtől (2 fő). A pontos ár a weboldal kalkulátorában számolható ki: https://holdudvarvendeghaz.hu/#kalkulator
 - Legrövidebb foglalás: 2 éjszaka. Legalább 60 nappal érkezés előtt foglalva 5% kedvezmény.
 - A legjobb ár közvetlen foglalással: a közvetlen ár olcsóbb, mint a Szállás.hu-n; a kalkulátor mutatja a megtakarítást.
 - Idegenforgalmi adó: 500 Ft/fő/éj 18 év felett, a helyszínen fizetendő.
-- Foglaló: a szállásdíj 20%-a, 5 napon belül. Fizetés: készpénz, átutalás, OTP SZÉP-kártya.
+- Foglaló: a szállásdíj 20%-a, 5 napon belül (ha az érkezésig 14 napnál kevesebb van hátra, 2 napon belül). Fizetés: készpénz, átutalás, OTP SZÉP-kártya.
 - Érkezés 15 órától, távozás 10 óráig.
 
 ## Környék
