@@ -103,7 +103,7 @@ PAGES = {
         "title": {"hu": "Tiszafüred látnivalók, éttermek, strand – Holdudvar Vendégház",
                   "en": "Tiszafüred: sights, restaurants, beach – Holdudvar Guesthouse",
                   "de": "Tiszafüred: Sehenswertes, Restaurants, Strand – Holdudvar Gästehaus"},
-        "desc": {"hu": "Tiszafüredi szabadstrand (belépő, nyitvatartás), termálfürdő, éttermek, boltok és látnivalók térképen, távolsággal a Holdudvar Vendégháztól.",
+        "desc": {"hu": "Tiszafüredi Szabadvízi Strand (belépő, nyitvatartás), termálfürdő, éttermek, boltok és látnivalók térképen, távolsággal a Holdudvar Vendégháztól.",
                  "en": "Tiszafüred lake beach (fees, opening times), thermal spa, restaurants, shops and sights on a map, with distances from Holdudvar Guesthouse.",
                  "de": "Seestrand Tiszafüred (Eintritt, Öffnungszeiten), Thermalbad, Restaurants, Geschäfte und Sehenswertes auf der Karte, mit Entfernungen vom Holdudvar Gästehaus."},
         "sitemap": True,

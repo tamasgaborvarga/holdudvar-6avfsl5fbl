@@ -44,11 +44,11 @@ def block(id_, h, p, rows):
         </div>'''
 
 
-beach = block("szabadstrand", bi("Tiszafüredi szabadstrand", "Tiszafüred lake beach", "Seestrand Tiszafüred"),
+beach = block("szabadstrand", bi("Tiszafüredi Szabadvízi Strand", "Tiszafüred lake beach", "Seestrand Tiszafüred"),
     bi("Füves, homokos part a&nbsp;Tisza-tónál, stégekkel, játszótérrel és büfékkel. A&nbsp;szezonban belépődíjas.",
        "A grassy, sandy shore on Lake Tisza with piers, a&nbsp;playground and snack bars. There is an entrance fee in&nbsp;season.",
        "Wiesen- und Sandufer am Theiß-See mit Stegen, Spielplatz und Imbissständen. In der Saison kostet der Strand Eintritt."),
-    [dist("Városi szabadstrand"),
+    [dist("Tiszafüredi Szabadvízi Strand"),
      (bi("Szezon, 2026", "2026 season", "Saison 2026"),
       bi("június 12. – szeptember 13., naponta 8:00–20:00", "12 June – 13 September, daily 8:00–20:00", "12. Juni – 13. September, täglich 8:00–20:00")),
      (bi("Belépő, 2026", "2026 entrance fee", "Eintritt 2026"),
@@ -69,7 +69,7 @@ spa = block("termalfurdo", bi("Termálfürdő", "Thermal spa", "Thermalbad"),
       bi('Indulás előtt érdemes rákérdezni a nyitásra: <a class="inline-link nowrap" href="tel:+36202679144">+36 20 267 9144</a>', 'Please check whether it is open before you go: <a class="inline-link nowrap" href="tel:+36202679144">+36 20 267 9144</a>', 'Bitte erkundigen Sie sich vorab, ob das Bad geöffnet ist: <a class="inline-link nowrap" href="tel:+36202679144">+36 20 267 9144</a>'))])
 
 dog = block("kutyas-strand", bi("Kutyás strand", "Dog beach", "Hundestrand"),
-    bi("A Mancsos Pancsoló a&nbsp;szabadstrand közelében van. 2026-ban ingyenes volt.",
+    bi("A Mancsos Pancsoló a&nbsp;Szabadvízi Strand közelében van. 2026-ban ingyenes volt.",
        "Mancsos Pancsoló is close to the&nbsp;lake beach. It was free of charge in&nbsp;2026.",
        "Der Mancsos Pancsoló liegt in der Nähe des Seestrands. 2026 war der Eintritt frei."),
     [dist("Mancsos Pancsoló kutyás strand"),
