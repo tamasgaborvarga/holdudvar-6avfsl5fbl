@@ -264,7 +264,7 @@ def jsonld(lang):
                             "addressLocality": "Tiszafüred", "addressRegion": "Jász-Nagykun-Szolnok", "addressCountry": "HU"},
                 "hasMap": "https://www.google.com/maps?cid=471041154290204105",
                 "geo": {"@type": "GeoCoordinates", "latitude": 47.612856, "longitude": 20.761123},
-                "priceRange": T("25 200 Ft/éjtől", "from HUF 25,200 per night", "ab 25.200 HUF pro Nacht"),
+                "priceRange": T("25 000 Ft/éjtől", "from HUF 25,000 per night", "ab 25.000 HUF pro Nacht"),
                 "checkinTime": "15:00",
                 "checkoutTime": "10:00",
                 "petsAllowed": True,
