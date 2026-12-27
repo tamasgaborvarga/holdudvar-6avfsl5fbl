@@ -304,7 +304,7 @@
     var SZLIVE = {
       'Telihold': { alap: { 2: 28000, 3: 33000, 4: 40000 }, nyar: { 2: 30000, 3: 36000, 4: 40000 } },
       'Félhold': { alap: { 2: 28000, 3: 33000, 4: 40000 }, nyar: { 2: 30000, 3: 36000, 4: 40000 } },
-      'Holdfény': { alap: { 2: 40000, 3: 45000, 4: 48000, 5: 52000, 6: 57000 }, nyar: { 2: 42000, 3: 45000, 4: 48000, 5: 55000, 6: 60000 } }
+      'Holdfény': { alap: { 2: 40000, 3: 45000, 4: 48000, 5: 50000, 6: 57000 }, nyar: { 2: 42000, 3: 45000, 4: 48000, 5: 55000, 6: 60000 } }
     };
     var szPrice = function (apt, s, nights) {
       var t = SZLIVE[apt], n = Math.max(2, s.adults), sum = 0;
@@ -396,6 +396,8 @@
       s.kids.slice().sort(function (x, y) { return y - x; }).forEach(function (age) { if (age > R.freeTo) l.push({ k: 'c', age: age }); });
       return l;
     };
+    // létszámonkénti fix ár: rules.occ[csatorna][apartman][a 2 fős alapár] = [3 fő, 4 fő, …]; null = a százalékos felár él
+    var occStep = function (ch, apt, price, i) { var t = (((R.occ || {})[ch] || {})[apt] || {})[price], k = i - R.base; return t && k >= 0 && t[k] > 0 ? t[k] - (k ? t[k - 1] : price) : null; };
     var suppPct = function (p, apt) { var ap = adultPctFor(apt); return p.k === 'a' ? ap / 100 : (p.age <= R.midTo ? R.midPct : R.highPct) / 100 * ap / 100; };
     var nightsOf = function (a, b) { var o = [], d = parse(a), e = parse(b); while (d < e) { o.push(iso(d)); d.setDate(d.getDate() + 1); } return o; };
     // egy apartman díja egy csatornán (a CRM priceApt-jával azonos)
@@ -409,7 +411,8 @@
         put('b', m.base(R.base), b.price); total += b.price;
         ps.forEach(function (p, i) {
           if (i < R.base) return;
-          var amt = ch === 'privat' ? Math.round(b.price * suppPct(p, apt) / 100) * 100 : Math.round(b.price * suppPct(p, apt)); total += amt; // saját áron kerek százas
+          var fix = occStep(ch, apt, b.price, i), part = p.k === 'a' ? 1 : (p.age <= R.midTo ? R.midPct : R.highPct) / 100;
+          var amt = fix !== null ? Math.round(fix * part / 100) * 100 : ch === 'privat' ? Math.round(b.price * suppPct(p, apt) / 100) * 100 : Math.round(b.price * suppPct(p, apt)); total += amt; // saját áron kerek százas
           put('x' + i, p.k === 'a' ? m.xAd : m.kid(p.age), amt);
         });
       });
