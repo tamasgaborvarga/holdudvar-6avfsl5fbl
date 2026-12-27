@@ -297,18 +297,24 @@
     var PCFG = null; try { PCFG = JSON.parse(document.getElementById('price-config').textContent); } catch (e) {}
     var DEF = { base: 2, adultPct: 50, freeTo: 2, midTo: 5, midPct: 50, highPct: 100, ifa: 500, ifaAge: 18, pet: 3000, e1d: 60, e1p: 5, e2d: 60, e2p: 0, adultApt: { 'Holdfény': 40 } };
     var R = DEF, RATES = [], APTS = [];
-    // A Szállás.hu valós ára (Ft/éj, IFA nélkül, felnőttek száma szerint, egész évben egységes),
-    // a nyilvános oldalról leolvasva 2026-12-17. Ha a Szállás.hu-n változik az ár, itt is frissíteni kell.
+    // A Szállás.hu valós ára 2027. április 1. – október 31. között (Ft/éj, IFA nélkül, felnőttek száma szerint),
+    // a Szállás.hu adminjában beállítva 2026-12-27. Ha a Szállás.hu-n változik az ár, itt is frissíteni kell.
+    // alap = április–június és szeptember–október, nyar = július–augusztus. Egy főt ott sem fogadunk.
     // A gyerekeket nem számoljuk bele (nem ismert, ott hogyan árazzák), így a megtakarítás inkább kevesebb, mint több.
     var SZLIVE = {
-      'Telihold': { 1: 26000, 2: 32000, 3: 39000, 4: 48000 },
-      'Félhold': { 1: 32000, 2: 32000, 3: 39000, 4: 44000 },
-      'Holdfény': { 1: 48000, 2: 48000, 3: 48000, 4: 56000, 5: 60000, 6: 66000 }
+      'Telihold': { alap: { 2: 28000, 3: 36000, 4: 42000 }, nyar: { 2: 30000, 3: 39000, 4: 45000 } },
+      'Félhold': { alap: { 2: 28000, 3: 33000, 4: 40000 }, nyar: { 2: 30000, 3: 36000, 4: 42000 } },
+      'Holdfény': { alap: { 2: 40000, 3: 45000, 4: 48000, 5: 52000, 6: 57000 }, nyar: { 2: 45000, 3: 51000, 4: 54000, 5: 59000, 6: 63000 } }
     };
     var szPrice = function (apt, s, nights) {
-      var t = SZLIVE[apt], n = Math.max(1, s.adults);
-      if (!t || !t[n]) return { missing: [1], total: NaN };
-      return { missing: [], total: t[n] * nights.length };
+      var t = SZLIVE[apt], n = Math.max(2, s.adults), sum = 0;
+      if (!t || !t.alap[n]) return { missing: [1], total: NaN };
+      for (var i = 0; i < nights.length; i++) {
+        var d = nights[i];
+        if (d < '2027-04-01' || d > '2027-10-31') return { missing: [d], total: NaN };
+        sum += (d >= '2027-07-01' && d <= '2027-08-31' ? t.nyar : t.alap)[n];
+      }
+      return { missing: [], total: sum };
     };
     var cIn = document.getElementById('c-arrive'), cOut = document.getElementById('c-depart');
     var aptBox = document.getElementById('c-apts'), out = document.getElementById('c-out');
