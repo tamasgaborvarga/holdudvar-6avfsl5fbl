@@ -302,9 +302,9 @@
     // alap = április–június és szeptember–október, nyar = július–augusztus. Egy főt ott sem fogadunk.
     // A gyerekeket nem számoljuk bele (nem ismert, ott hogyan árazzák), így a megtakarítás inkább kevesebb, mint több.
     var SZLIVE = {
-      'Telihold': { alap: { 2: 28000, 3: 36000, 4: 42000 }, nyar: { 2: 30000, 3: 39000, 4: 45000 } },
-      'Félhold': { alap: { 2: 28000, 3: 33000, 4: 40000 }, nyar: { 2: 30000, 3: 36000, 4: 42000 } },
-      'Holdfény': { alap: { 2: 40000, 3: 45000, 4: 48000, 5: 52000, 6: 57000 }, nyar: { 2: 45000, 3: 51000, 4: 54000, 5: 59000, 6: 63000 } }
+      'Telihold': { alap: { 2: 28000, 3: 33000, 4: 40000 }, nyar: { 2: 30000, 3: 36000, 4: 40000 } },
+      'Félhold': { alap: { 2: 28000, 3: 33000, 4: 40000 }, nyar: { 2: 30000, 3: 36000, 4: 40000 } },
+      'Holdfény': { alap: { 2: 40000, 3: 45000, 4: 48000, 5: 52000, 6: 57000 }, nyar: { 2: 42000, 3: 45000, 4: 48000, 5: 55000, 6: 60000 } }
     };
     var szPrice = function (apt, s, nights) {
       var t = SZLIVE[apt], n = Math.max(2, s.adults), sum = 0;
