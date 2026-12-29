@@ -338,7 +338,7 @@
         save: function (p) { return 'Közvetlen foglalással kb. ' + p + '%-kal kevesebbet fizet, mint ugyanerre a Szállás.hu-n.'; },
         earlyB: function (p, d) { return 'Most foglalva ' + p + '% korai foglalási kedvezményt kap (érkezés előtt legalább ' + d + ' nappal).'; },
         direct: 'Közvetlenül velünk egyeztet, közvetítő nélkül.',
-        dep: function (v) { return 'Foglaláskor 20% foglaló: ' + v + ', a többit a helyszínen fizeti.'; },
+        dep: function (v) { return 'Foglaláskor 20% foglaló: ' + v + ', a többit a helyszínen fizeti.'; }, pay: 'Fizethet készpénzzel, átutalással vagy OTP SZÉP-kártyával.',
         onsite: 'Külön, a helyszínen fizetendő', ifa: 'Idegenforgalmi adó', ifaW: function (p, n, v) { return p + ' fő × ' + n + ' éj × ' + v; }, pet: 'Kisállat', petW: function (p, n, v) { return p + ' × ' + n + ' éj × ' + v; },
         loading: 'Árak betöltése…', none: 'Válasszon legalább egy apartmant.', pick: 'Válassza ki az érkezés és a távozás napját.',
         order: 'A távozás az érkezés utáni nap vagy később legyen.', past: 'Az érkezés nem lehet múltbeli nap.',
@@ -354,7 +354,7 @@
         save: function (p) { return 'Booking direct, you pay about ' + p + '% less than for the same stay on Szállás.hu.'; },
         earlyB: function (p, d) { return 'Book now and get ' + p + '% early booking discount (at least ' + d + ' days before arrival).'; },
         direct: 'You arrange everything directly with us, no middleman.',
-        dep: function (v) { return '20% deposit when booking: ' + v + ', the rest is paid on site.'; },
+        dep: function (v) { return '20% deposit when booking: ' + v + ', the rest is paid on site.'; }, pay: 'Pay by cash, bank transfer or OTP SZÉP card.',
         onsite: 'Paid separately on site', ifa: 'Tourist tax', ifaW: function (p, n, v) { return p + ' × ' + n + ' nights × ' + v; }, pet: 'Pets', petW: function (p, n, v) { return p + ' × ' + n + ' nights × ' + v; },
         loading: 'Loading prices…', none: 'Choose at least one apartment.', pick: 'Choose your arrival and departure dates.',
         order: 'Departure must be at least one day after arrival.', past: 'Arrival cannot be in the past.',
@@ -370,7 +370,7 @@
         save: function (p) { return 'Bei Direktbuchung zahlen Sie etwa ' + p + ' % weniger als für denselben Aufenthalt auf Szállás.hu.'; },
         earlyB: function (p, d) { return 'Jetzt buchen und ' + p + ' % Frühbucherrabatt erhalten (mindestens ' + d + ' Tage vor Anreise).'; },
         direct: 'Sie vereinbaren alles direkt mit uns, ohne Vermittler.',
-        dep: function (v) { return '20 % Anzahlung bei Buchung: ' + v + ', der Rest wird vor Ort bezahlt.'; },
+        dep: function (v) { return '20 % Anzahlung bei Buchung: ' + v + ', der Rest wird vor Ort bezahlt.'; }, pay: 'Zahlung bar, per Überweisung oder mit der OTP SZÉP-Karte.',
         onsite: 'Separat vor Ort zu zahlen', ifa: 'Ortstaxe', ifaW: function (p, n, v) { return p + ' × ' + n + ' Nächte × ' + v; }, pet: 'Haustiere', petW: function (p, n, v) { return p + ' × ' + n + ' Nächte × ' + v; },
         loading: 'Preise werden geladen…', none: 'Bitte wählen Sie mindestens ein Apartment.', pick: 'Bitte wählen Sie An- und Abreisetag.',
         order: 'Die Abreise muss mindestens einen Tag nach der Anreise liegen.', past: 'Die Anreise kann nicht in der Vergangenheit liegen.',
@@ -606,7 +606,7 @@
       var freeN = save && nights.length ? Math.floor(save / (total / nights.length)) : 0;
       var ben = [];
       if (ePct) ben.push(m.earlyB(ePct, ePct === R.e1p ? R.e1d : R.e2d));
-      ben.push(m.dep(fmt(Math.round(total * 0.2))));
+      ben.push(m.dep(fmt(Math.round(total * 0.2))), m.pay);
       var ifaP = 0; list.forEach(function (x) { ifaP += x.ad + x.kids.filter(function (a) { return a >= R.ifaAge; }).length; });
       var ifaT = ifaP * nights.length * R.ifa, petT = Q.pets * nights.length * R.pet, ons = '';
       if (R.ifa && ifaP) ons += '<li><span>' + m.ifa + '</span><span>' + m.ifaW(ifaP, nights.length, fmt(R.ifa)) + '</span><b>' + fmt(ifaT) + '</b></li>';
