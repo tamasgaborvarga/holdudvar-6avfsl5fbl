@@ -13,6 +13,7 @@ import urllib.parse
 from pathlib import Path
 
 from build_strand import de as STRAND_DE, html as STRAND
+from build_programok import html as PROGRAMOK
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "tools" / "src" / "_kornyek-tartalom.html"
@@ -189,6 +190,7 @@ head_en = "Distance from the house. Tap a place to see the route in Google Maps.
 head_de = "Entfernung vom Haus. Tippen Sie auf einen Ort, um die Route in Google Maps zu sehen."
 de_pairs[head_en] = head_de
 de_pairs["The area"] = "Umgebung"
+de_pairs["Things to see and do in Tiszafüred"] = "Sehenswertes und Aktivitäten in Tiszafüred"
 de_pairs["Zoom with two fingers or the + button. When zoomed in, drag to move."] = "Vergrößern mit zwei Fingern oder der Taste +. Vergrößert zum Verschieben ziehen."
 de_pairs["The circles show straight-line distance."] = "Die Kreise zeigen die Luftlinie."
 de_pairs["Zoom with the scroll wheel, the + button or a double click. Drag to move."] = "Vergrößern mit dem Mausrad, der Taste + oder per Doppelklick. Zum Verschieben ziehen."
@@ -231,7 +233,7 @@ section = f'''<!-- generálja: tools/build_kornyek.py a tools/kornyek.json-ból,
   <section class="section page-top" id="kornyek" aria-labelledby="near-title">
     <div class="wrap">
       <div class="section__head reveal">
-        <h1 id="near-title"><span lang="hu">Környék</span><span lang="en">The area</span></h1>
+        <h1 id="near-title"><span lang="hu">Tiszafüredi látnivalók és programok</span><span lang="en">Things to see and do in Tiszafüred</span></h1>
         <p><span lang="hu">{head_hu}</span><span lang="en">{head_en}</span></p>
       </div>
 {build_map()}
@@ -240,6 +242,7 @@ section = f'''<!-- generálja: tools/build_kornyek.py a tools/kornyek.json-ból,
       </div>
       <p class="near__note"><span lang="hu">5350 Tiszafüred, Igari út 21. OpenStreetMap-adatok alapján mérve, 2026. december.</span><span lang="en">5350 Tiszafüred, Igari út 21. Measured on OpenStreetMap data, December 2026.</span></p>
 {STRAND}
+{PROGRAMOK}
 {seasons_html}
       <p class="page-cta reveal"><a class="btn btn--primary" href="index.html#kalkulator"><span lang="hu">Ajánlatkérés</span><span lang="en">Request a quote</span></a></p>
     </div>
