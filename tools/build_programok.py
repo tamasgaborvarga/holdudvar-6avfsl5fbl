@@ -80,7 +80,4 @@ html = f'''      <div class="seasons strand reveal" id="programok">
 {fish}
 {rain}
         </div>
-        <p class="near__note strand__note">{bi("Az adatokat 2026. december 31-én ellenőriztük, 2027-ben változhatnak. Források: albatroszkikoto.hu, albatroszcsonaktura.hu, sporthorgasz.eu, vasivizeken.hu, tiszataviokocentrum.hu, <span class=\"nowrap\">kisspalmuzeum.hu</span>.",
-               "Checked on 31 December 2026; details may change in 2027. Sources: albatroszkikoto.hu, albatroszcsonaktura.hu, sporthorgasz.eu, vasivizeken.hu, tiszataviokocentrum.hu, <span class=\"nowrap\">kisspalmuzeum.hu</span>.",
-               "Stand: 31. Dezember 2026, Änderungen 2027 möglich. Quellen: albatroszkikoto.hu, albatroszcsonaktura.hu, sporthorgasz.eu, vasivizeken.hu, tiszataviokocentrum.hu, <span class=\"nowrap\">kisspalmuzeum.hu</span>.")}</p>
       </div>'''
