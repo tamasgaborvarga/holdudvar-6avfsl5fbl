@@ -1992,3 +1992,23 @@ a, button, summary, select, label { touch-action: manipulation; }
   .calcbar b { font-size: var(--fs-18); white-space: nowrap; }
   .calcbar .btn { padding-inline: 14px; }
 }
+
+/* ---------- vélemények: egyforma, kompakt kártyák, a hosszú idézet lenyitható (a site.js teszi rá az is-clamp-et) ---------- */
+.reviews .reviews__list.is-clamp { --lines: 5; align-items: start; }
+.reviews .reviews__list.is-clamp .review { --rp: 24px; }
+.reviews .reviews__list.is-clamp .review blockquote { flex: none; padding: var(--rp) var(--rp) 0; }
+.reviews .reviews__list.is-clamp .review.review blockquote p {
+  font-family: var(--sans); font-weight: 400; font-size: 16px; line-height: 1.6; letter-spacing: 0;
+  min-height: calc(var(--lines) * 1.6em); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: var(--lines); line-clamp: var(--lines); overflow: hidden;
+}
+.reviews .reviews__list.is-clamp .review.is-open blockquote p { display: block; -webkit-line-clamp: none; line-clamp: none; overflow: visible; }
+.review__more { align-self: flex-start; min-height: 44px; margin: 0 var(--rp); padding: 0; border: 0; background: none; color: var(--accent); font: 500 var(--fs-14)/1.3 var(--sans); cursor: pointer; text-decoration: underline; text-decoration-color: var(--line-2); text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.review__more:hover { text-decoration-color: currentColor; }
+.review__more:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+.review__more.is-off { visibility: hidden; }
+.reviews .reviews__list.is-clamp .review .review__by { padding: 14px 0 18px; }
+.reviews .reviews__list.is-clamp .review .review__who { min-height: 38px; justify-content: center; }
+@media (min-width: 961px) and (max-width: 1200px) { .reviews .reviews__list.is-clamp .review .review__who { min-height: 56px; } } /* két soros dátum helye */
+@media (max-width: 600px) { .reviews .reviews__list.is-clamp { --lines: 6; } .reviews .reviews__list.is-clamp .review { --rp: 20px; } .reviews .reviews__list.is-clamp .review .review__who { min-height: 56px; } }
+@media (max-width: 360px) { .reviews .reviews__list.is-clamp .review .review__who { min-height: 74px; } }
+.reviews__list.is-clamp .review__orig { padding-bottom: 10px; }

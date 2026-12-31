@@ -917,22 +917,46 @@
     if (!list) return;
     var cards = Array.prototype.slice.call(list.querySelectorAll('.review'));
     var mq = window.matchMedia('(min-width: 601px)');
-    var T = { hu: { prev: 'Előző vélemények', next: 'Következő vélemények', of: ' / ' }, en: { prev: 'Previous reviews', next: 'Next reviews', of: ' / ' }, de: { prev: 'Vorherige Bewertungen', next: 'Weitere Bewertungen', of: ' / ' } };
+    var T = { hu: { prev: 'Előző vélemények', next: 'Következő vélemények', of: ' / ', more: 'Tovább olvasom', less: 'Kevesebb' }, en: { prev: 'Previous reviews', next: 'Next reviews', of: ' / ', more: 'Read more', less: 'Show less' }, de: { prev: 'Vorherige Bewertungen', next: 'Weitere Bewertungen', of: ' / ', more: 'Weiterlesen', less: 'Weniger' } };
     var pager = document.createElement('div'); pager.className = 'reviews__pager';
     pager.innerHTML = '<p class="reviews__count" aria-live="polite"></p><div class="reviews__btns"><button type="button" class="rv-btn" data-d="-1"><span aria-hidden="true">←</span></button><button type="button" class="rv-btn" data-d="1"><span aria-hidden="true">→</span></button></div>';
     list.parentNode.appendChild(pager);
     var cnt = pager.querySelector('.reviews__count'), bPrev = pager.querySelector('[data-d="-1"]'), bNext = pager.querySelector('[data-d="1"]');
     var size = 3, page = 0, pages = 3, busy = false;
-    var perPage = function () { return window.matchMedia('(min-width: 961px)').matches ? 6 : 2; };
+    // egyforma kártyák: a hosszú idézet pár sorra vágva, gombbal lenyitható (JS nélkül a teljes szöveg látszik)
+    list.classList.add('is-clamp');
+    var more = cards.map(function (c, i) {
+      var q = c.querySelector('blockquote'), b = document.createElement('button');
+      q.id = q.id || 'velemeny-' + (i + 1);
+      b.type = 'button'; b.className = 'review__more'; b.setAttribute('aria-controls', q.id); b.setAttribute('aria-expanded', 'false');
+      q.parentNode.insertBefore(b, q.nextSibling);
+      b.addEventListener('click', function () { setOpen(i, b.getAttribute('aria-expanded') !== 'true'); rowFit(); });
+      return b;
+    });
+    var setOpen = function (i, open) {
+      cards[i].classList.toggle('is-open', open);
+      more[i].setAttribute('aria-expanded', open ? 'true' : 'false');
+      more[i].textContent = T[lang()][open ? 'less' : 'more'];
+    };
+    var closeAll = function () { cards.forEach(function (c, i) { setOpen(i, false); }); };
+    // a gomb csak ott látszik, ahol tényleg van levágott szöveg (a helye mindenhol megmarad)
+    var needMore = function () {
+      cards.forEach(function (c, i) {
+        if (c.hidden || c.classList.contains('is-open')) return;
+        var t = c.querySelector('blockquote p'); more[i].classList.toggle('is-off', t.scrollHeight <= t.clientHeight + 2);
+      });
+    };
+    var perPage = function () { return window.matchMedia('(min-width: 961px)').matches ? 3 : 2; };
     var label = function () {
       var t = T[lang()];
       bPrev.setAttribute('aria-label', t.prev); bNext.setAttribute('aria-label', t.next);
       cnt.textContent = (page + 1) + t.of + pages;
       bPrev.disabled = page === 0; bNext.disabled = page === pages - 1;
+      more.forEach(function (b) { b.textContent = t[b.getAttribute('aria-expanded') === 'true' ? 'less' : 'more']; });
     };
     var show = function () {
       cards.forEach(function (c, i) { c.hidden = !(i >= page * size && i < (page + 1) * size); });
-      label();
+      label(); needMore();
     };
     var fit = function () {
       list.style.minHeight = '';
@@ -947,6 +971,7 @@
     var off = function () {
       list.classList.remove('is-paged'); pager.hidden = true; list.style.minHeight = '';
       cards.forEach(function (c) { c.hidden = false; });
+      label(); needMore();
     };
     // telefonon: a sáv magassága az éppen látszó kártyáéhoz igazodik (nincs üres köz a rövid vélemények alatt)
     var rowFit = function () {
@@ -958,15 +983,16 @@
     var rf = 0;
     list.addEventListener('scroll', function () { cancelAnimationFrame(rf); rf = requestAnimationFrame(rowFit); }, { passive: true });
     window.addEventListener('load', rowFit);
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(rowFit);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { needMore(); rowFit(); });
+    list.addEventListener('toggle', rowFit, true);
     var setup = function () { if (mq.matches) on(); else off(); rowFit(); };
     var go = function (d) {
       var n = page + d; if (busy || n < 0 || n >= pages) return;
       busy = true; list.classList.add('is-fading');
-      setTimeout(function () { page = n; show(); list.classList.remove('is-fading'); busy = false; }, 260);
+      setTimeout(function () { page = n; closeAll(); show(); list.classList.remove('is-fading'); busy = false; }, 260);
     };
     pager.addEventListener('click', function (e) { var b = e.target.closest('[data-d]'); if (b) go(+b.getAttribute('data-d')); });
-    var rt; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(setup, 150); });
+    var rt, lastW = innerWidth; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { if (innerWidth === lastW) return; lastW = innerWidth; closeAll(); setup(); }, 150); });
     new MutationObserver(label).observe(root, { attributes: true, attributeFilter: ['data-lang'] });
     setup();
   })();
