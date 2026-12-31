@@ -82,7 +82,4 @@ html = f'''      <div class="seasons strand reveal" id="strand">
 {spa}
 {dog}
         </div>
-        <p class="near__note strand__note">{bi("Az adatokat 2026. december 26-án ellenőriztük. A&nbsp;2027-es árak és nyitvatartás eltérhetnek. Források: strand.hu, infostart.hu, <span class=\"nowrap\">thermal-camping.hu</span>.",
-               "Checked on 26 December 2026. Prices and opening times for 2027 may differ. Sources: strand.hu, infostart.hu, <span class=\"nowrap\">thermal-camping.hu</span>.",
-               "Stand: 26. Dezember 2026. Preise und Öffnungszeiten für 2027 können abweichen. Quellen: strand.hu, infostart.hu, <span class=\"nowrap\">thermal-camping.hu</span>.")}</p>
       </div>'''
