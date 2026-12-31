@@ -8,10 +8,11 @@
 
   function store(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
   function lang() { var l = root.getAttribute('data-lang'); return l === 'en' || l === 'de' ? l : 'hu'; }
-  // last minute: ma (teszthez ?lmtoday=ÉÉÉÉ-HH-NN), az ablak vége = a jövő hét vasárnapja; júl–aug nincs last minute
+  // last minute: ma (teszthez ?lmtoday=ÉÉÉÉ-HH-NN, de csak helyi gépen, az élő oldalon hatástalan), az ablak vége = a jövő hét vasárnapja; júl–aug nincs last minute
   var LM_SKIP = [7, 8];
+  var LM_Q = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) ? /[?&]lmtoday=(\d{4})-(\d\d)-(\d\d)/.exec(location.search) : null;
   function lmToday() {
-    var q = /[?&]lmtoday=(\d{4})-(\d\d)-(\d\d)/.exec(location.search);
+    var q = LM_Q;
     var t = q ? new Date(+q[1], +q[2] - 1, +q[3]) : new Date(); t.setHours(0, 0, 0, 0); return t;
   }
   function lmEnd(t0) { var e = new Date(t0); e.setDate(e.getDate() + (7 - e.getDay()) % 7 + 7); return e; }
@@ -1042,8 +1043,8 @@
       pct = +((prices.rules || {}).lmp) || 0;
       slots = []; runs = [];
       if (pct <= 0) return;
-      var mo = lmToday().getMonth() + 1; if (!/[?&]lmtoday=/.test(location.search) && (mo < 4 || mo > 10)) return;
-      var t0 = lmToday(); if (!/[?&]lmtoday=/.test(location.search) && new Date().getHours() >= 18) t0 = addD(t0, 1);
+      var mo = lmToday().getMonth() + 1; if (!LM_Q && (mo < 4 || mo > 10)) return;
+      var t0 = lmToday(); if (!LM_Q && new Date().getHours() >= 18) t0 = addD(t0, 1);
       var end = lmEnd(lmToday());
       (prices.apartments || []).forEach(function (a) {
         var band = function (d) { var k = isoD(d); var r = null; (prices.rates || []).forEach(function (b) { if (b.apartment === a.name && b.channel === 'privat' && String(b.from).slice(0, 10) <= k && k <= String(b.to).slice(0, 10)) r = b; }); return r; };
@@ -1073,7 +1074,7 @@
     }
     function href(s) {
       var q = 'apt=' + encodeURIComponent(s.apt) + '&arr=' + isoD(s.a) + '&dep=' + isoD(s.d);
-      var t = /[?&](lmtoday=[\d-]+)/.exec(location.search); if (t) q += '&' + t[1];
+      if (LM_Q) q += '&' + LM_Q[0].slice(1);
       return 'index.html?' + q + '#kalkulator';
     }
     function render() {
