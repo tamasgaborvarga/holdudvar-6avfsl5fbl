@@ -1349,3 +1349,14 @@
 
   init();
 })();
+
+/* Cloudflare Web Analytics (süti nélküli látogatottságmérés). Csak az élő oldalon indul, és nem indul
+   a saját eszközeinken (a jelölést a CRM teszi le: naptar.holdudvarvendeghaz.hu/sajat), sem automata teszt alatt. */
+(function () {
+  if (location.hostname !== 'holdudvarvendeghaz.hu' || navigator.webdriver) return;
+  if (/(?:^|; )holdudvar_sajat=1/.test(document.cookie)) return;
+  var s = document.createElement('script');
+  s.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+  s.setAttribute('data-cf-beacon', '{"token": "36b6561cd39e46a3b02e07c2aa555173"}');
+  document.body.appendChild(s);
+})();
