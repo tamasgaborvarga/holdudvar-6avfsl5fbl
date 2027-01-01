@@ -27,6 +27,7 @@ GROUP_LABEL = {"hu": "Nyelv", "en": "Language", "de": "Sprache"}
 # A német változat az angol szövegekből készül: tools/de-strings.json = {angol szöveg: német szöveg}
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from de_table import EXTRA as DE_EXTRA  # noqa: E402
+from build_gallery import GROUPS, P as PHOTO  # noqa: E402
 DE = json.loads((ROOT / "tools" / "de-strings.json").read_text(encoding="utf-8"))
 DE["Language"] = "Sprache"
 MISSING = set()
@@ -79,6 +80,24 @@ PAGES = {
         "desc": {"hu": "Önálló kisház Tiszafüreden, a Tisza-tónál, 2–4 főre: privát bejárat, saját fedett terasz, felszerelt konyha, klíma. Fotók, árak és szabad időpontok.",
                  "en": "A standalone cottage in Tiszafüred at Lake Tisza for 2–4 guests: private entrance, own covered terrace, equipped kitchen, AC. Photos, prices and availability.",
                  "de": "Freistehendes Häuschen in Tiszafüred am Theiß-See für 2–4 Personen: eigener Eingang, überdachte Terrasse, ausgestattete Küche, Klimaanlage. Fotos, Preise, freie Termine."},
+        "sitemap": True,
+    },
+    "felhold": {
+        "title": {"hu": "Félhold apartman 2–4 főre, Tiszafüred – Holdudvar Vendégház",
+                  "en": "Félhold apartment for 2–4, Tiszafüred – Holdudvar Guesthouse",
+                  "de": "Apartment Félhold für 2–4 Personen, Tiszafüred – Holdudvar"},
+        "desc": {"hu": "Önálló apartman Tiszafüreden, a Tisza-tónál, 2–4 főre: franciaágy és 2 heverő, saját teraszrész, felszerelt konyha, klíma. Fotók, árak és szabad időpontok.",
+                 "en": "A self-contained apartment in Tiszafüred at Lake Tisza for 2–4 guests: double bed and two single beds, own terrace area, equipped kitchen, AC. Photos, prices, availability.",
+                 "de": "Abgeschlossenes Apartment in Tiszafüred am Theiß-See für 2–4 Personen: Doppelbett und zwei Einzelbetten, eigener Terrassenbereich, Küche, Klimaanlage. Fotos, Preise, freie Termine."},
+        "sitemap": True,
+    },
+    "holdfeny": {
+        "title": {"hu": "Holdfény apartman 2–6 főre, Tiszafüred – Holdudvar Vendégház",
+                  "en": "Holdfény apartment for 2–6, Tiszafüred – Holdudvar Guesthouse",
+                  "de": "Apartment Holdfény für 2–6 Personen, Tiszafüred – Holdudvar"},
+        "desc": {"hu": "Apartman családoknak és baráti társaságoknak Tiszafüreden, a Tisza-tónál, 2–6 főre: két külön hálószoba, tágas nappali, konyha, klíma, mosógép. Fotók, árak, szabad időpontok.",
+                 "en": "An apartment for families and groups in Tiszafüred at Lake Tisza, for 2–6 guests: two bedrooms, spacious living room, kitchen, AC, washing machine. Photos, prices, availability.",
+                 "de": "Apartment für Familien und Freundesgruppen in Tiszafüred am Theiß-See, 2–6 Personen: zwei Schlafzimmer, großes Wohnzimmer, Küche, Klimaanlage, Waschmaschine. Fotos, Preise, freie Termine."},
         "sitemap": True,
     },
     "galeria": {
@@ -324,14 +343,14 @@ def apt_jsonld(page, lang):
     name = P_NAME[page]
     graph = json.loads(re.search(r">\n(.*)\n<", jsonld(lang), flags=re.S).group(1))["@graph"]
     a = next(x for x in graph[0]["containsPlace"] if x["name"] == name)
-    imgs = sorted(p.name for p in (ROOT / "assets" / "img").glob(f"{page}-*-1600.webp") if "allo" not in p.name and "furdo" not in p.name)
+    imgs = [n + "-1600.webp" for g in GROUPS if g[0] == name for n in g[2]]
     data = {"@context": "https://schema.org", **a, "@id": url(page, "hu") + "#apartment", "url": url(page, lang),
             "image": [BASE + "assets/img/" + i for i in imgs], "address": graph[0]["address"], "petsAllowed": True,
             "containedInPlace": {"@type": "LodgingBusiness", "@id": BASE + "#lodging", "name": "Holdudvar Vendégház", "url": url("index", lang)}}
     return '<script type="application/ld+json">\n' + json.dumps(data, ensure_ascii=False, indent=1) + "\n</script>"
 
 
-P_NAME = {"telihold": "Telihold"}
+P_NAME = {"telihold": "Telihold", "felhold": "Félhold", "holdfeny": "Holdfény"}
 LOCALE = {"hu": "hu_HU", "en": "en_GB", "de": "de_DE"}
 OG_ALT = {"hu": "A Holdudvar Vendégház fehér homlokzata Tiszafüreden",
           "en": "The white front of Holdudvar Guesthouse in Tiszafüred",
@@ -341,7 +360,10 @@ OG_ALT = {"hu": "A Holdudvar Vendégház fehér homlokzata Tiszafüreden",
 def head_meta(page, lang):
     P = PAGES[page]
     robots = "index, follow" if (INDEXABLE and P["sitemap"]) else ("noindex, follow" if INDEXABLE else "noindex, nofollow")
-    og_img = BASE + "assets/img/og-image.jpg"
+    og_img, og_alt = BASE + "assets/img/og-image.jpg", OG_ALT[lang]
+    if page in P_NAME:   # megosztáskor az adott apartman fotója látszik (1200×630, a galéria első képéből)
+        first = next(g[2][0] for g in GROUPS if g[0] == P_NAME[page])
+        og_img, og_alt = BASE + f"assets/img/og-{page}.jpg", {"hu": PHOTO[first][0], "en": PHOTO[first][1], "de": DE.get(PHOTO[first][1], PHOTO[first][1])}[lang]
     lines = [
         f'<meta name="robots" content="{robots}">',
         f'<link rel="canonical" href="{url(page, lang)}">',
@@ -357,7 +379,7 @@ def head_meta(page, lang):
         f'<meta property="og:image" content="{og_img}">',
         '<meta property="og:image:width" content="1200">',
         '<meta property="og:image:height" content="630">',
-        f'<meta property="og:image:alt" content="{OG_ALT[lang]}">',
+        f'<meta property="og:image:alt" content="{og_alt}">',
         '<meta name="twitter:card" content="summary_large_image">',
     ]
     return "\n".join(lines)

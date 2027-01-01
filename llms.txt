@@ -43,4 +43,7 @@
 - Deutsch: https://holdudvarvendeghaz.hu/de/
 - Szabad időpontok: https://holdudvarvendeghaz.hu/naptar.html
 - Gyakori kérdések: https://holdudvarvendeghaz.hu/gyik.html
+- Telihold apartman (fotók, árak, naptár): https://holdudvarvendeghaz.hu/telihold.html
+- Félhold apartman: https://holdudvarvendeghaz.hu/felhold.html
+- Holdfény apartman: https://holdudvarvendeghaz.hu/holdfeny.html
 - Galéria: https://holdudvarvendeghaz.hu/galeria.html

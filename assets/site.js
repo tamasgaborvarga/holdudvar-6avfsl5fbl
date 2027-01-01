@@ -1364,18 +1364,15 @@
       var occ = (((d.rules || {}).occ || {}).privat || {})[apt] || {};
       var rates = (d.rates || []).filter(function (r) { return r.apartment === apt && r.channel === 'privat'; });
       var yr = rates.map(function (r) { return r.from.slice(0, 4); }).sort()[0];
-      tb.querySelectorAll('tr[data-m]').forEach(function (tr) {
-        var ms = tr.getAttribute('data-m').split(',');
-        tr.querySelectorAll('td[data-g]').forEach(function (td) {
-          var g = +td.getAttribute('data-g'), v = [];
-          ms.forEach(function (m) {
-            var day = yr + '-' + ('0' + m).slice(-2) + '-15';
-            rates.forEach(function (r) { if (r.from.slice(0, 10) <= day && day <= r.to.slice(0, 10)) v.push(g === 2 ? +r.price : +(occ[+r.price] || [])[g - 3]); });
-          });
-          if (v.length !== ms.length || v.some(function (x) { return !(x > 0); })) return;
-          var lo = Math.min.apply(null, v), hi = Math.max.apply(null, v);
-          td.textContent = lo === hi ? fmt(lo) : fmt(lo) + '–' + fmt(hi);
+      tb.querySelectorAll('td[data-m]').forEach(function (td) {
+        var ms = td.getAttribute('data-m').split(','), g = +td.getAttribute('data-g'), v = [];
+        ms.forEach(function (m) {
+          var day = yr + '-' + ('0' + m).slice(-2) + '-15';
+          rates.forEach(function (r) { if (r.from.slice(0, 10) <= day && day <= r.to.slice(0, 10)) v.push(g === 2 ? +r.price : +(occ[+r.price] || [])[g - 3]); });
         });
+        if (v.length !== ms.length || v.some(function (x) { return !(x > 0); })) return;
+        var lo = Math.min.apply(null, v), hi = Math.max.apply(null, v);
+        td.textContent = lo === hi ? fmt(lo) : fmt(lo) + '–' + fmt(hi);
       });
     }).catch(function () {});
 })();

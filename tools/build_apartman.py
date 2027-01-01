@@ -15,13 +15,33 @@ APTS = {
                  "A standalone cottage with a private entrance and its own covered terrace, in the quiet corner of the estate."),
         "ideal": ("pároknak, legfeljebb 4 fős családoknak", "couples or families of up to four"),
         "sleep": ("franciaágy és kihúzható ülőgarnitúra", "double bed and a pull-out sofa"),
-        "terrace": ("saját, fedett, kerti bútorokkal", "private and covered, with garden furniture"),
+        "tv": ("ingyenes wifi, TV a nappaliban", "free Wi-Fi, TV in the living room"),
+        "extra": [("roof", ("Terasz", "Terrace"), ("saját, fedett, kerti bútorokkal", "private and covered, with garden furniture"))],
+    },
+    "felhold": {
+        "name": "Félhold", "cap": "2–4", "guests": [2, 3, 4],
+        "lead": ("Önálló apartman a főépületben, saját teraszrésszel.",
+                 "A self-contained apartment in the main house with its own terrace area."),
+        "ideal": ("pároknak, legfeljebb 4 fős családoknak", "couples or families of up to four"),
+        "sleep": ("franciaágy és 2 különálló heverő", "double bed and two separate single beds"),
+        "tv": ("ingyenes wifi, TV", "free Wi-Fi, TV"),
+        "extra": [("roof", ("Terasz", "Terrace"), ("saját teraszrész", "own terrace area"))],
+    },
+    # az ágyak pontos megoszlása a két hálóban nincs meg a forrásokban, ezért nem szerepel
+    "holdfeny": {
+        "name": "Holdfény", "cap": "2–6", "guests": [2, 3, 4, 5, 6],
+        "lead": ("Két külön hálószoba és tágas, otthonos nappali, legfeljebb 6 főnek.",
+                 "Two separate bedrooms and a spacious, homely living room, for up to 6 guests."),
+        "ideal": ("családoknak, nagyobb baráti társaságoknak", "families and larger groups of friends"),
+        "sleep": ("két külön hálószoba", "two separate bedrooms"),
+        "tv": ("ingyenes wifi, TV", "free Wi-Fi, TV"),
+        "extra": [("wash", ("Mosógép", "Washing machine"), ("az apartmanban, a vendégek használhatják", "in the apartment, for guests to use"))],
     },
 }
 OTHERS = {
     "Telihold": ("telihold.html", "telihold-terasz", "2–4", ("Önálló kisház, privát terasszal.", "A standalone cottage, with private terrace.")),
-    "Félhold": ("index.html#apt-felhold", "felhold-nappali", "2–4", ("Önálló apartman a főépületben.", "A self-contained apartment in the main house.")),
-    "Holdfény": ("index.html#apt-holdfeny", "holdfeny-nappali", "2–6", ("Két hálószoba, tágas nappali.", "Two bedrooms, a spacious living room.")),
+    "Félhold": ("felhold.html", "felhold-nappali", "2–4", ("Önálló apartman a főépületben.", "A self-contained apartment in the main house.")),
+    "Holdfény": ("holdfeny.html", "holdfeny-nappali", "2–6", ("Két hálószoba, tágas nappali.", "Two bedrooms, a spacious living room.")),
 }
 MONTHS = {4: ("április", "April"), 5: ("május", "May"), 6: ("június", "June"), 7: ("július", "July"),
           8: ("augusztus", "August"), 9: ("szeptember", "September"), 10: ("október", "October")}
@@ -36,7 +56,11 @@ def fact(icon, dt, dd):
             f'<dd>{bi(*dd)}</dd></div>')
 
 
-def price_rows(index, apt, guests):
+SHORT = {4: ("ápr.", "Apr"), 5: ("máj.", "May"), 6: ("jún.", "Jun"), 7: ("júl.", "Jul"), 8: ("aug.", "Aug"), 9: ("szept.", "Sep"), 10: ("okt.", "Oct")}
+
+
+def price_table(index, apt, guests):
+    """Sorok = szezonok, oszlopok = létszám; 3-nál több létszámnál fordítva, hogy telefonon is elférjen."""
     data = json.loads(re.search(r'id="price-fallback">(.*?)</script>', index, flags=re.S).group(1))
     occ = data["rules"]["occ"]["privat"][apt]
     by_month = {}
@@ -51,14 +75,33 @@ def price_rows(index, apt, guests):
             groups[-1].append(m)
         else:
             groups.append([m])
-    out = []
-    for g in groups:
-        a, b = MONTHS[g[0]], MONTHS[g[-1]]
-        lab = (a[0].capitalize(), a[1]) if len(g) == 1 else (f"{a[0].capitalize()}–{b[0]}", f"{a[1]}–{b[1]}")
-        cells = "".join(f'<td role="cell" data-g="{n}">{bi(f"{by_month[g[0]][i]:,}".replace(",", "&nbsp;"), f"{by_month[g[0]][i]:,}")}</td>'
-                        for i, n in enumerate(guests))
-        out.append(f'              <tr role="row" data-m="{",".join(map(str, g))}"><th scope="row" role="rowheader">{bi(*lab)}</th>{cells}</tr>')
-    return "\n".join(out)
+
+    def season(g, names):
+        a, b = names[g[0]], names[g[-1]]
+        return (a[0].capitalize(), a[1]) if len(g) == 1 else (f"{a[0].capitalize()}–{b[0]}", f"{a[1]}–{b[1]}")
+
+    def cell(g, i):
+        v = f"{by_month[g[0]][i]:,}"
+        return f'<td role="cell" data-m="{",".join(map(str, g))}" data-g="{guests[i]}">{bi(v.replace(",", "&nbsp;"), v)}</td>'
+
+    def head(x):
+        return f'<th scope="col" role="columnheader">{x}</th>'
+
+    def row(label, cells):
+        return f'              <tr role="row"><th scope="row" role="rowheader">{label}</th>{cells}</tr>'
+
+    ppl = [bi(f"{n}&nbsp;fő", f"{n}&nbsp;guests") for n in guests]
+    if len(guests) <= 3:
+        heads, corner = "".join(map(head, ppl)), ("Szezon", "Season")
+        rows = [row(bi(*season(g, MONTHS)), "".join(cell(g, i) for i in range(len(guests)))) for g in groups]
+    else:
+        heads, corner = "".join(head(bi(*season(g, SHORT))) for g in groups), ("Létszám", "Guests")
+        rows = [row(ppl[i], "".join(cell(g, i) for g in groups)) for i in range(len(guests))]
+    return (f'''          <table class="ptable" role="table" data-apt-prices="{apt}">
+            <caption class="ptable__cap">{bi("Ft / éj, a teljes apartmanra", "HUF / night, for the whole apartment")}</caption>
+            <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader"><span class="sr-only">{bi(*corner)}</span></th>{heads}</tr></thead>
+            <tbody role="rowgroup">
+''' + "\n".join(rows) + "\n            </tbody>\n          </table>")
 
 
 def apartment_page(slug, index, naptar):
@@ -67,12 +110,12 @@ def apartment_page(slug, index, naptar):
     photos = next(g[2] for g in GROUPS if g[0] == name)
     gal = []
     for i, n in enumerate(photos):
-        sizes = "(max-width: 960px) 100vw, 50vw" if i == 0 else "(max-width: 960px) 50vw, 25vw"
-        gal.append(f'          <li class="g-{"sm" if i else "big"}">{link(n, img(n, sizes, lazy=i > 0))}</li>')
+        big = i == 0 and len(photos) not in (3, 4)   # mint a galériában
+        sizes = "(max-width: 960px) 100vw, 50vw" if big or len(photos) in (3, 4) else "(max-width: 960px) 50vw, 25vw"
+        gal.append(f'          <li class="g-{"big" if big else "sm"}">{link(n, img(n, sizes, lazy=i > 0))}</li>')
     # a naptár ugyanaz, mint a naptar.html-en, egy apartmanra szűkítve
     panel = naptar[naptar.index('<div class="avail__panel'):naptar.rindex("</div>\n  </section>")].rstrip()
     panel = panel.replace("data-avail>", f'data-avail data-avail-only="{name}">', 1)
-    heads = "".join(f'<th scope="col" role="columnheader">{bi(f"{n}&nbsp;fő", f"{n}&nbsp;guests")}</th>' for n in A["guests"])
     quote = f"index.html?apt={name}#kalkulator"
     others = []
     for o, (href, photo, cap, tag) in OTHERS.items():
@@ -91,7 +134,7 @@ def apartment_page(slug, index, naptar):
         <div class="btns"><a class="btn btn--primary btn--solid" href="{quote}">{bi("Ajánlatkérés erre az apartmanra", "Request a quote for this apartment")}</a><a class="btn btn--secondary" href="#szabad">{bi("Árak és szabad időpontok", "Prices and availability")}</a></div>
       </div>
       <div class="gal-group reveal">
-        <ul class="gal gal--{len(photos)}">
+        <ul class="gal gal--apt gal--{len(photos)}">
 {NL.join(gal)}
         </ul>
       </div>
@@ -109,8 +152,8 @@ def apartment_page(slug, index, naptar):
 {fact("pot", ("Konyha", "Kitchen"), ("mikrohullámú sütő, főzőlap, kávéfőző, vízforraló, kenyérpirító, edények, evőeszközök és poharak", "microwave, hob, coffee maker, kettle, toaster, pots, cutlery and glassware"))}
 {fact("shower", ("Fürdőszoba", "Bathroom"), ("zuhanyzó, törölközők, hajszárító, alapvető tisztálkodószerek", "shower, towels, hairdryer, basic toiletries"))}
 {fact("snow", ("Klíma", "AC"), ("hűtő-fűtő", "cooling and heating"))}
-{fact("wifi", ("Wifi, TV", "Wi-Fi, TV"), ("ingyenes wifi, TV a nappaliban", "free Wi-Fi, TV in the living room"))}
-{fact("roof", ("Terasz", "Terrace"), A["terrace"])}
+{fact("wifi", ("Wifi, TV", "Wi-Fi, TV"), A["tv"])}
+{NL.join(fact(*e) for e in A["extra"])}
           </dl>
         </div>
         <div class="reveal">
@@ -131,13 +174,7 @@ def apartment_page(slug, index, naptar):
       <div class="apt-cols apt-cols--cal">
         <div class="reveal">
           <h2 id="apt-price">{bi("Árak", "Prices")}</h2>
-          <table class="ptable" role="table" data-apt-prices="{name}">
-            <caption class="ptable__cap">{bi("Ft / éj, a teljes apartmanra", "HUF / night, for the whole apartment")}</caption>
-            <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader"><span class="sr-only">{bi("Szezon", "Season")}</span></th>{heads}</tr></thead>
-            <tbody role="rowgroup">
-{price_rows(index, name, A["guests"])}
-            </tbody>
-          </table>
+{price_table(index, name, A["guests"])}
           <dl class="facts">
 {fact("cal", ("Legalább", "Minimum"), ("2 éjszaka", "2 nights"))}
 {fact("star", ("Korai foglalás", "Early booking"), ("legalább 60&nbsp;nappal előre foglalva 5% kedvezmény", "5% off when you book at least 60&nbsp;days ahead"))}

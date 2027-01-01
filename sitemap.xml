@@ -43,6 +43,48 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://holdudvarvendeghaz.hu/telihold.html"/>
   </url>
   <url>
+    <loc>https://holdudvarvendeghaz.hu/felhold.html</loc>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://holdudvarvendeghaz.hu/felhold.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://holdudvarvendeghaz.hu/en/felhold.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://holdudvarvendeghaz.hu/de/felhold.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://holdudvarvendeghaz.hu/felhold.html"/>
+  </url>
+  <url>
+    <loc>https://holdudvarvendeghaz.hu/en/felhold.html</loc>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://holdudvarvendeghaz.hu/felhold.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://holdudvarvendeghaz.hu/en/felhold.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://holdudvarvendeghaz.hu/de/felhold.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://holdudvarvendeghaz.hu/felhold.html"/>
+  </url>
+  <url>
+    <loc>https://holdudvarvendeghaz.hu/de/felhold.html</loc>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://holdudvarvendeghaz.hu/felhold.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://holdudvarvendeghaz.hu/en/felhold.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://holdudvarvendeghaz.hu/de/felhold.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://holdudvarvendeghaz.hu/felhold.html"/>
+  </url>
+  <url>
+    <loc>https://holdudvarvendeghaz.hu/holdfeny.html</loc>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://holdudvarvendeghaz.hu/holdfeny.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://holdudvarvendeghaz.hu/en/holdfeny.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://holdudvarvendeghaz.hu/de/holdfeny.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://holdudvarvendeghaz.hu/holdfeny.html"/>
+  </url>
+  <url>
+    <loc>https://holdudvarvendeghaz.hu/en/holdfeny.html</loc>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://holdudvarvendeghaz.hu/holdfeny.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://holdudvarvendeghaz.hu/en/holdfeny.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://holdudvarvendeghaz.hu/de/holdfeny.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://holdudvarvendeghaz.hu/holdfeny.html"/>
+  </url>
+  <url>
+    <loc>https://holdudvarvendeghaz.hu/de/holdfeny.html</loc>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://holdudvarvendeghaz.hu/holdfeny.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://holdudvarvendeghaz.hu/en/holdfeny.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://holdudvarvendeghaz.hu/de/holdfeny.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://holdudvarvendeghaz.hu/holdfeny.html"/>
+  </url>
+  <url>
     <loc>https://holdudvarvendeghaz.hu/galeria.html</loc>
     <xhtml:link rel="alternate" hreflang="hu" href="https://holdudvarvendeghaz.hu/galeria.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://holdudvarvendeghaz.hu/en/galeria.html"/>

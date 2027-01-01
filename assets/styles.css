@@ -2034,3 +2034,4 @@ a, button, summary, select, label { touch-action: manipulation; }
 .split__body .apt-links .apt-cta, .split__body .apt-links .tlink { margin-top: 0; }
 @media (max-width: 860px) { .apt-cols { grid-template-columns: 1fr; gap: var(--s5); } }
 @media (max-width: 600px) { .apt-next { grid-template-columns: 1fr; } .apt-page__head .btns { gap: 10px; } .apt-page__head .btns .btn { width: 100%; } .apt-links { margin-top: 28px; } }
+@media (max-width: 960px) { .gal--apt.gal--3 li:first-child { grid-column: 1 / -1; } }
