@@ -108,12 +108,48 @@
     return html;
   }
 
+  // Apartmanoldal (data-avail-only): hagyományos havi naptár, hétfővel kezdődő hetekkel. Csak a nyitott hónapok között lép.
+  var only = panel.getAttribute('data-avail-only');
+  var months = [], mi = 0;
+  function listMonths() {
+    for (var k = 0; k <= LAST; k++) {
+      var idx = base + k, y = Math.floor(idx / 12), m = idx % 12, nd = new Date(Date.UTC(y, m + 1, 0)).getUTCDate();
+      if (!isClosed(m) || hasBooking(y, m, nd)) months.push([y, m, nd]);
+    }
+  }
+  function renderMonth() {
+    var L = T[lang()], M = months[mi], y = M[0], m = M[1], nd = M[2], bk = booked[only] || {}, i, d;
+    var lead = (new Date(Date.UTC(y, m, 1)).getUTCDay() + 6) % 7;
+    var html = '<thead><tr>' + L.wd.map(function (w) { return '<th scope="col">' + w + '</th>'; }).join('') + '</tr></thead><tbody>';
+    for (i = 0; i < 42; i++) {   // mindig 6 hét, hogy lapozáskor ne ugráljon az oldal
+      if (i % 7 === 0) html += '<tr>';
+      d = i - lead + 1;
+      if (d < 1 || d > nd) html += '<td class="is-out"></td>';
+      else {
+        var dn = dayNum(y, m, d), b = !!bk[dn], past = dn < today, lr = !b && !past && lmRun(only, dn);
+        var cls = past ? 'is-past' : b ? 'is-booked' : lr ? 'is-free is-lm' : 'is-free';
+        if (b && !past) cls += (i % 7 > 0 && d > 1 && dn > today && bk[dn - 1] ? '' : ' run-l') + (i % 7 < 6 && d < nd && bk[dn + 1] ? '' : ' run-r');
+        if (dn === today) cls += ' is-today';
+        html += '<td class="' + cls + '">' + (lr
+          ? '<a href="' + esc(lmLink(only, dn, lr)) + '" aria-label="' + esc(L.lmA(only, dayLabel(m, d, y), lm.pct)) + '">' + d + '<small>−' + lm.pct + '%</small></a>'
+          : '<span>' + d + '</span>' + (past ? '' : '<span class="sr-only"> ' + (b ? L.booked : L.free) + '</span>')) + '</td>';
+      }
+      if (i % 7 === 6) html += '</tr>';
+    }
+    var t = document.createElement('table'); t.className = 'avail__cal'; t.innerHTML = html + '</tbody>';
+    t.setAttribute('aria-label', only + ', ' + monthName(y, m));
+    monthsEl.textContent = ''; monthsEl.appendChild(t); scroller = t;
+    rangeEl.textContent = monthName(y, m);
+    prevB.disabled = mi === 0; nextB.disabled = mi >= months.length - 1;
+  }
+
   function render() {
     var keep = scroller ? scroller.scrollTop : 0;
     var L = T[lang()];
     keyEl.innerHTML = '<span class="avail__sw avail__sw--free"></span>' + L.free.toLowerCase() +
       '<span class="avail__sw avail__sw--booked"></span>' + L.booked.toLowerCase() +
       (lm && lm.pct && lm.runs.length ? '<span class="avail__sw avail__sw--lm"></span>' + L.lm + ' −' + lm.pct + '%' : '');
+    if (only) { renderMonth(); return; }
     monthsEl.textContent = '';
     scroller = document.createElement('div'); scroller.className = 'avail__month avail__scroll';
     scroller.tabIndex = 0;
@@ -135,8 +171,8 @@
     nextB.disabled = c >= mrows.length - 1;
   }
   function jump(r) { scroller.scrollTo({ top: scroller.scrollTop + rowTop(r), behavior: 'smooth' }); }
-  prevB.addEventListener('click', function () { var c = current(); jump(rowTop(mrows[c]) < -1 ? mrows[c] : mrows[Math.max(0, c - 1)]); });
-  nextB.addEventListener('click', function () { var c = current(); if (c < mrows.length - 1) jump(mrows[c + 1]); });
+  prevB.addEventListener('click', function () { if (only) { if (mi > 0) { mi--; renderMonth(); } return; } var c = current(); jump(rowTop(mrows[c]) < -1 ? mrows[c] : mrows[Math.max(0, c - 1)]); });
+  nextB.addEventListener('click', function () { if (only) { if (mi < months.length - 1) { mi++; renderMonth(); } return; } var c = current(); if (c < mrows.length - 1) jump(mrows[c + 1]); });
   new MutationObserver(function () { if (scroller) render(); }).observe(root, { attributes: true, attributeFilter: ['data-lang', 'lang'] });
 
   function load() {
@@ -155,10 +191,10 @@
           for (var d = parse(r.arrival), e = parse(r.departure); d < e; d++) booked[r.apartment][d] = 1;
         });
         // az apartmanok sorrendje a kezdőlap három apartmanjáé; ami nincs a válaszban (nincs foglalás), is megjelenik
-        var only = panel.getAttribute('data-avail-only');   // apartmanoldal: csak az az egy oszlop
         if (only) { var o = {}; o[only] = booked[only] || {}; booked = o; }
         apts = only ? [only] : ['Telihold', 'Félhold', 'Holdfény'];
         Object.keys(booked).forEach(function (n) { if (apts.indexOf(n) < 0) apts.push(n); });
+        if (only) listMonths();
         section.hidden = false;
         render();
       })
