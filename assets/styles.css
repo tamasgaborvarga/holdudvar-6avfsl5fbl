@@ -49,6 +49,9 @@
   color-scheme: light;
 }
 
+/* telefon: tiszta fehér alap, hogy egybeérjen a böngésző sávjával (a theme-color is követi) */
+@media (max-width: 600px) { :root { --bg: #FFFFFF; } }
+
 /* ---------- kétnyelvűség: a nem aktív nyelvű elem rejtve ---------- */
 /* csak a forrásban (tools/src) van mindkét nyelv; az eredeti nyelvű idézetek (blockquote lang) mindig látszanak */
 html:not([data-lang="en"]) body span[lang="en"],
