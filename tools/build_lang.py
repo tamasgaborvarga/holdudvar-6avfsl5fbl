@@ -249,6 +249,9 @@ def lang_row(page, lang):
     return f'<div class="lang-row"><span class="lang-row__lbl">{lbl}</span><span class="lang-seg">{"".join(opts)}</span></div>'
 
 
+M2 = {"Telihold": 40, "Félhold": 38, "Holdfény": 52}
+
+
 def jsonld(lang):
     T = lambda hu, en_, de_: de_ if lang == "de" else (en_ if lang == "en" else hu)
     en = lang == "en"
@@ -303,6 +306,7 @@ def jsonld(lang):
                 "amenityFeature": [{"@type": "LocationFeatureSpecification", "name": T(h, e, g), "value": True} for h, e, g in am],
                 "containsPlace": [
                     {"@type": "Apartment", "name": n, "url": url(frag[4:], lang) if frag[4:] in PAGES else f"{home}#{frag}", "description": T(hu, en_, de_),
+                     "floorSize": {"@type": "QuantitativeValue", "value": M2[n], "unitCode": "MTK"},
                      "occupancy": {"@type": "QuantitativeValue", "minValue": 2, "maxValue": mx}}
                     for n, frag, mx, hu, en_, de_ in apts
                 ],

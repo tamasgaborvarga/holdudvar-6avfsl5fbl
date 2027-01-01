@@ -10,30 +10,30 @@ from build_gallery import P, GROUPS, img, link
 
 APTS = {
     "telihold": {
-        "name": "Telihold", "cap": "2–4", "guests": [2, 3, 4],
+        "name": "Telihold", "m2": 40, "cap": "2–4", "guests": [2, 3, 4],
         "lead": ("Önálló kisház privát bejárattal és saját, fedett terasszal, a porta csendes sarkában.",
                  "A standalone cottage with a private entrance and its own covered terrace, in the quiet corner of the estate."),
         "ideal": ("pároknak, legfeljebb 4 fős családoknak", "couples or families of up to four"),
-        "sleep": ("franciaágy és kihúzható ülőgarnitúra", "double bed and a pull-out sofa"),
+        "sleep": ("160&nbsp;cm széles franciaágy és kihúzható ülőgarnitúra", "double bed (160&nbsp;cm wide) and a pull-out sofa"),
         "tv": ("ingyenes wifi, TV a nappaliban", "free Wi-Fi, TV in the living room"),
         "extra": [("roof", ("Terasz", "Terrace"), ("saját, fedett, kerti bútorokkal", "private and covered, with garden furniture"))],
     },
     "felhold": {
-        "name": "Félhold", "cap": "2–4", "guests": [2, 3, 4],
+        "name": "Félhold", "m2": 38, "cap": "2–4", "guests": [2, 3, 4],
         "lead": ("Önálló apartman a főépületben, saját teraszrésszel.",
                  "A self-contained apartment in the main house with its own terrace area."),
         "ideal": ("pároknak, legfeljebb 4 fős családoknak", "couples or families of up to four"),
-        "sleep": ("franciaágy és 2 különálló heverő", "double bed and two separate single beds"),
+        "sleep": ("160&nbsp;cm széles franciaágy és 2&nbsp;különálló heverő", "double bed (160&nbsp;cm wide) and two separate single beds"),
         "tv": ("ingyenes wifi, TV", "free Wi-Fi, TV"),
         "extra": [("roof", ("Terasz", "Terrace"), ("saját teraszrész", "own terrace area"))],
     },
-    # az ágyak pontos megoszlása a két hálóban nincs meg a forrásokban, ezért nem szerepel
+    # alapterület és a Holdfény ágybeosztása: Szállás.hu-adatlap, 2027-01-01; franciaágyak szélessége: tulajdonos
     "holdfeny": {
-        "name": "Holdfény", "cap": "2–6", "guests": [2, 3, 4, 5, 6],
+        "name": "Holdfény", "m2": 52, "cap": "2–6", "guests": [2, 3, 4, 5, 6],
         "lead": ("Két külön hálószoba és tágas, otthonos nappali, legfeljebb 6 főnek.",
                  "Two separate bedrooms and a spacious, homely living room, for up to 6 guests."),
         "ideal": ("családoknak, nagyobb baráti társaságoknak", "families and larger groups of friends"),
-        "sleep": ("két külön hálószoba", "two separate bedrooms"),
+        "sleep": ("szobánként két összetolható ágy, a&nbsp;nappaliban kihúzható ülőgarnitúra és még egy ágy", "two beds in each bedroom (can be pushed together), plus a pull-out sofa and another bed in the living room"),
         "tv": ("ingyenes wifi, TV", "free Wi-Fi, TV"),
         "extra": [("wash", ("Mosógép", "Washing machine"), ("az apartmanban, a vendégek használhatják", "in the apartment, for guests to use"))],
     },
@@ -148,6 +148,7 @@ def apartment_page(slug, index, naptar):
           <h2 id="apt-in">{bi("Az apartmanban", "In the apartment")}</h2>
           <dl class="facts">
 {fact("users", ("Ideális", "Ideal for"), A["ideal"])}
+{fact("home", ("Alapterület", "Size"), (f"{A['m2']}&nbsp;m²", f"{A['m2']}&nbsp;m²"))}
 {fact("bed", ("Alvás", "Sleeping"), A["sleep"])}
 {fact("pot", ("Konyha", "Kitchen"), ("mikrohullámú sütő, főzőlap, kávéfőző, vízforraló, kenyérpirító, edények, evőeszközök és poharak", "microwave, hob, coffee maker, kettle, toaster, pots, cutlery and glassware"))}
 {fact("shower", ("Fürdőszoba", "Bathroom"), ("zuhanyzó, törölközők, hajszárító, alapvető tisztálkodószerek", "shower, towels, hairdryer, basic toiletries"))}
