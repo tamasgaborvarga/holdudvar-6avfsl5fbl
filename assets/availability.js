@@ -155,7 +155,9 @@
           for (var d = parse(r.arrival), e = parse(r.departure); d < e; d++) booked[r.apartment][d] = 1;
         });
         // az apartmanok sorrendje a kezdőlap három apartmanjáé; ami nincs a válaszban (nincs foglalás), is megjelenik
-        apts = ['Telihold', 'Félhold', 'Holdfény'];
+        var only = panel.getAttribute('data-avail-only');   // apartmanoldal: csak az az egy oszlop
+        if (only) { var o = {}; o[only] = booked[only] || {}; booked = o; }
+        apts = only ? [only] : ['Telihold', 'Félhold', 'Holdfény'];
         Object.keys(booked).forEach(function (n) { if (apts.indexOf(n) < 0) apts.push(n); });
         section.hidden = false;
         render();

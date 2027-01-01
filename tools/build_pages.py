@@ -12,6 +12,8 @@ Futtatás (a sorrend számít):
 import re
 from pathlib import Path
 
+from build_apartman import APTS, apartment_page
+
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "tools" / "src"
 
@@ -81,6 +83,9 @@ def main():
                         (SRC / "_kornyek-tartalom.html").read_text(encoding="utf-8").split("\n", 1)[1])
     pages["naptar"] = ("Szabad időpontok — Holdudvar Vendégház", "Availability — Holdudvar Guesthouse", False,
                        (ROOT / "tools" / "_naptar_body.html").read_text(encoding="utf-8"))
+    for slug, a in APTS.items():
+        pages[slug] = (f"{a['name']} apartman — Holdudvar Vendégház", f"{a['name']} apartment — Holdudvar Guesthouse", True,
+                       apartment_page(slug, index, pages["naptar"][3]))
     for slug, (thu, ten, lb, body) in pages.items():
         head, header, footer = shell(index, slug, thu, ten, lb)
         page = (head + '</head>\n<body id="top">\n' + header

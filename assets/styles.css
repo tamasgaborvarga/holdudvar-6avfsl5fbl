@@ -2012,3 +2012,25 @@ a, button, summary, select, label { touch-action: manipulation; }
 @media (max-width: 600px) { .reviews .reviews__list.is-clamp { --lines: 6; } .reviews .reviews__list.is-clamp .review { --rp: 20px; } .reviews .reviews__list.is-clamp .review .review__who { min-height: 56px; } }
 @media (max-width: 360px) { .reviews .reviews__list.is-clamp .review .review__who { min-height: 74px; } }
 .reviews__list.is-clamp .review__orig { padding-bottom: 10px; }
+
+/* ---------- apartmanoldal (telihold.html) ---------- */
+.apt-page__head .btns { margin-top: var(--s4); }
+.apt-cols { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s6) clamp(32px, 6vw, 96px); align-items: start; }
+.apt-cols > * { min-width: 0; }
+.apt-cols h2, #apt-next { font-size: var(--fs-32); letter-spacing: -0.02em; line-height: 1.14; margin-bottom: var(--s3); }
+.apt-cols .ptable + .facts { margin-top: var(--s4); }
+.apt-cols .facts dt.dt-ic { align-items: flex-start; padding-top: 2px; }
+.apt-cols .facts dt.dt-ic .ic { margin-top: 2px; }
+.apt-cols .facts dt.dt-ic + dd { align-self: start; }
+.apt-next { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: var(--s4) var(--gap); }
+.apt-next__a { display: grid; gap: 6px; color: var(--ink); text-decoration: none; }
+.apt-next__a .ph { display: block; margin-bottom: 10px; }
+.apt-next__h { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; font-size: var(--fs-24); font-weight: 600; letter-spacing: -0.014em; }
+.apt-next__c { font-size: var(--fs-14); font-weight: 500; letter-spacing: 0; color: var(--accent); white-space: nowrap; }
+.apt-next__t { color: var(--muted); font-size: var(--fs-16); }
+.apt-next__a:hover .apt-next__h { color: var(--accent); }
+.apt-next__a:focus-visible { outline: 2px solid var(--accent); outline-offset: 6px; border-radius: var(--r-btn); }
+.apt-links { display: flex; flex-wrap: wrap; align-items: center; gap: 20px 24px; margin-top: 32px; }
+.split__body .apt-links .apt-cta, .split__body .apt-links .tlink { margin-top: 0; }
+@media (max-width: 860px) { .apt-cols { grid-template-columns: 1fr; gap: var(--s5); } }
+@media (max-width: 600px) { .apt-next { grid-template-columns: 1fr; } .apt-page__head .btns { gap: 10px; } .apt-page__head .btns .btn { width: 100%; } .apt-links { margin-top: 28px; } }

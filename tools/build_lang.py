@@ -72,6 +72,15 @@ PAGES = {
                  "de": "Drei abgeschlossene Apartments für Paare, Familien und Freundesgruppen in Tiszafüred am Theiß-See. Gepflegter Garten, überdachte Terrasse, kostenloses Parken. Direkte Angebotsanfrage."},
         "sitemap": True,
     },
+    "telihold": {
+        "title": {"hu": "Telihold apartman 2–4 főre, Tiszafüred – Holdudvar Vendégház",
+                  "en": "Telihold apartment for 2–4, Tiszafüred – Holdudvar Guesthouse",
+                  "de": "Apartment Telihold für 2–4 Personen, Tiszafüred – Holdudvar"},
+        "desc": {"hu": "Önálló kisház Tiszafüreden, a Tisza-tónál, 2–4 főre: privát bejárat, saját fedett terasz, felszerelt konyha, klíma. Fotók, árak és szabad időpontok.",
+                 "en": "A standalone cottage in Tiszafüred at Lake Tisza for 2–4 guests: private entrance, own covered terrace, equipped kitchen, AC. Photos, prices and availability.",
+                 "de": "Freistehendes Häuschen in Tiszafüred am Theiß-See für 2–4 Personen: eigener Eingang, überdachte Terrasse, ausgestattete Küche, Klimaanlage. Fotos, Preise, freie Termine."},
+        "sitemap": True,
+    },
     "galeria": {
         "title": {"hu": "Galéria – Holdudvar Vendégház, Tiszafüred",
                   "en": "Gallery – Holdudvar Guesthouse, Tiszafüred",
@@ -274,7 +283,7 @@ def jsonld(lang):
                 "identifier": {"@type": "PropertyValue", "propertyID": "NTAK", "value": "MA20015846"},
                 "amenityFeature": [{"@type": "LocationFeatureSpecification", "name": T(h, e, g), "value": True} for h, e, g in am],
                 "containsPlace": [
-                    {"@type": "Apartment", "name": n, "url": f"{home}#{frag}", "description": T(hu, en_, de_),
+                    {"@type": "Apartment", "name": n, "url": url(frag[4:], lang) if frag[4:] in PAGES else f"{home}#{frag}", "description": T(hu, en_, de_),
                      "occupancy": {"@type": "QuantitativeValue", "minValue": 2, "maxValue": mx}}
                     for n, frag, mx, hu, en_, de_ in apts
                 ],
@@ -310,6 +319,19 @@ def faq_jsonld(html):
     return '<script type="application/ld+json">\n' + json.dumps(data, ensure_ascii=False, indent=1) + "\n</script>"
 
 
+def apt_jsonld(page, lang):
+    """Apartman-oldal: a főoldali Apartment-elem saját címmel, képekkel, a vendégházhoz kötve."""
+    name = P_NAME[page]
+    graph = json.loads(re.search(r">\n(.*)\n<", jsonld(lang), flags=re.S).group(1))["@graph"]
+    a = next(x for x in graph[0]["containsPlace"] if x["name"] == name)
+    imgs = sorted(p.name for p in (ROOT / "assets" / "img").glob(f"{page}-*-1600.webp") if "allo" not in p.name and "furdo" not in p.name)
+    data = {"@context": "https://schema.org", **a, "@id": url(page, "hu") + "#apartment", "url": url(page, lang),
+            "image": [BASE + "assets/img/" + i for i in imgs], "address": graph[0]["address"], "petsAllowed": True,
+            "containedInPlace": {"@type": "LodgingBusiness", "@id": BASE + "#lodging", "name": "Holdudvar Vendégház", "url": url("index", lang)}}
+    return '<script type="application/ld+json">\n' + json.dumps(data, ensure_ascii=False, indent=1) + "\n</script>"
+
+
+P_NAME = {"telihold": "Telihold"}
 LOCALE = {"hu": "hu_HU", "en": "en_GB", "de": "de_DE"}
 OG_ALT = {"hu": "A Holdudvar Vendégház fehér homlokzata Tiszafüreden",
           "en": "The white front of Holdudvar Guesthouse in Tiszafüred",
@@ -373,6 +395,8 @@ def build(page, lang):
     h = relink(h, lang)
     if page == "gyik":
         h = h.replace("</head>", faq_jsonld(h) + "\n</head>", 1)
+    if page in P_NAME:
+        h = h.replace("</head>", apt_jsonld(page, lang) + "\n</head>", 1)
     out = ROOT / (LANG_DIR[lang] + f"{page}.html")
     out.parent.mkdir(exist_ok=True)
     out.write_text(h, encoding="utf-8")
