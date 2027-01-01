@@ -110,7 +110,7 @@ def apartment_page(slug, index, naptar):
 {fact("users", ("Ideális", "Ideal for"), A["ideal"])}
 {fact("home", ("Alapterület", "Size"), (f"{A['m2']}&nbsp;m²", f"{A['m2']}&nbsp;m²"))}
 {fact("bed", ("Alvás", "Sleeping"), A["sleep"])}
-{fact("pot", ("Konyha", "Kitchen"), ("mikrohullámú sütő, főzőlap, kávéfőző, vízforraló, kenyérpirító, edények, evőeszközök és poharak", "microwave, hob, coffee maker, kettle, toaster, pots, cutlery and glassware"))}
+{fact("pot", ("Konyha", "Kitchen"), ("hűtőszekrény, mikrohullámú sütő, főzőlap, kávéfőző, vízforraló, kenyérpirító, edények, evőeszközök és poharak", "fridge, microwave, hob, coffee maker, kettle, toaster, pots, cutlery and glassware"))}
 {fact("shower", ("Fürdőszoba", "Bathroom"), ("zuhanyzó, törölközők, hajszárító, alapvető tisztálkodószerek", "shower, towels, hairdryer, basic toiletries"))}
 {fact("snow", ("Klíma", "AC"), ("hűtő-fűtő", "cooling and heating"))}
 {fact("wifi", ("Wifi, TV", "Wi-Fi, TV"), A["tv"])}
