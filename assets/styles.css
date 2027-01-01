@@ -2018,7 +2018,7 @@ a, button, summary, select, label { touch-action: manipulation; }
 .apt-cols { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s6) clamp(32px, 6vw, 96px); align-items: start; }
 .apt-cols > * { min-width: 0; }
 .apt-cols h2, #apt-next { font-size: var(--fs-32); letter-spacing: -0.02em; line-height: 1.14; margin-bottom: var(--s3); }
-.apt-cols .facts .inline-link { display: inline-block; margin-top: 4px; }
+
 .apt-cols .facts dt.dt-ic { align-items: flex-start; padding-top: 2px; }
 .apt-cols .facts dt.dt-ic .ic { margin-top: 2px; }
 .apt-cols .facts dt.dt-ic + dd { align-self: start; }
@@ -2069,5 +2069,5 @@ a, button, summary, select, label { touch-action: manipulation; }
 .avail__clear:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 [data-avail-only] .avail__sw--free { background: #DFEAE4; }
 @media (max-width: 720px) { .avail__cal td, .avail__cal button { height: 46px; } }
-#arak { scroll-margin-top: 110px; }
+
 @media (max-width: 860px) { .apt-cols--cal > :last-child { order: -1; } }

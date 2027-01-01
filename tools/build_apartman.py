@@ -136,7 +136,7 @@ def apartment_page(slug, index, naptar):
         <div class="reveal">
           <h2 id="apt-price">{bi("Jó tudni", "Good to know")}</h2>
           <dl class="facts">
-            <div><dt class="dt-ic"><svg class="ic" aria-hidden="true"><use href="#i-home"/></svg>{bi("Ár", "Price")}</dt><dd><span data-apt-from="{name}">{bi(f"2 főre {lo_hu} Ft/éjtől", f"from HUF {lo_en} per night for 2 guests")}</span><br><a class="inline-link" href="gyik.html#arak">{bi("Árak havonta a GYIK-ben", "Monthly prices in the FAQ")}</a></dd></div>
+            <div><dt class="dt-ic"><svg class="ic" aria-hidden="true"><use href="#i-home"/></svg>{bi("Ár", "Price")}</dt><dd><span data-apt-from="{name}">{bi(f"2 főre {lo_hu} Ft/éjtől", f"from HUF {lo_en} per night for 2 guests")}</span></dd></div>
 {fact("cal", ("Legalább", "Minimum"), ("2 éjszaka", "2 nights"))}
 {fact("star", ("Korai foglalás", "Early booking"), ("legalább 60&nbsp;nappal előre foglalva 5% kedvezmény", "5% off when you book at least 60&nbsp;days ahead"))}
 {fact("users", ("Gyermekek", "Children"), ("2&nbsp;éves korig ingyen, 3&nbsp;és&nbsp;5&nbsp;év között a&nbsp;további felnőtt felárának fele", "free up to age&nbsp;2; ages 3&nbsp;to&nbsp;5 pay half the&nbsp;extra-adult supplement"))}
