@@ -117,6 +117,53 @@
       if (!isClosed(m) || hasBooking(y, m, nd)) months.push([y, m, nd]);
     }
   }
+  // Érkezés és távozás kijelölése: legalább 2 éj, foglalt vagy zárt éjszaka nem eshet bele.
+  // A távozás napja lehet egy következő foglalás érkezési napja is (10:00-ig távozás, 15:00-tól érkezés).
+  var MIN = 2, pA = null, pD = null, note = '', pick = null, pickP, pickGo, pickX;
+  var P = {
+    hu: { start: 'Kattintson az érkezés napjára.', arr: function (a) { return 'Érkezés: ' + a + ' Most válassza ki a távozás napját.'; }, sum: function (a, d, n) { return a.charAt(0).toUpperCase() + a.slice(1) + ' – ' + d + ' · ' + n + ' éjszaka'; },
+      min: 'Legalább 2 éjszakára lehet foglalni.', gap: 'Ettől a naptól nincs 2 egymást követő szabad éjszaka.', cross: 'A két nap között foglalt éjszaka van, ezért ez lett az új érkezési nap.', go: 'Ajánlatkérés ezekre a napokra', x: 'Törlés', a: 'érkezés', d: 'távozás' },
+    en: { start: 'Click your arrival day.', arr: function (a) { return 'Arrival: ' + a + '. Now choose your departure day.'; }, sum: function (a, d, n) { return a + ' – ' + d + ' · ' + n + ' nights'; },
+      min: 'The minimum stay is 2 nights.', gap: 'There are no 2 consecutive free nights from this day.', cross: 'There is a booked night in between, so this is now your arrival day.', go: 'Request a quote for these dates', x: 'Clear', a: 'arrival', d: 'departure' },
+    de: { start: 'Klicken Sie auf Ihren Anreisetag.', arr: function (a) { return 'Anreise: ' + a + '. Wählen Sie nun den Abreisetag.'; }, sum: function (a, d, n) { return a + ' – ' + d + ' · ' + n + ' Nächte'; },
+      min: 'Der Mindestaufenthalt beträgt 2 Nächte.', gap: 'Ab diesem Tag sind keine 2 Nächte in Folge frei.', cross: 'Dazwischen liegt eine belegte Nacht, daher ist dies nun Ihr Anreisetag.', go: 'Angebot für diese Tage anfragen', x: 'Löschen', a: 'Anreise', d: 'Abreise' }
+  };
+  function closedDay(dn) { return isClosed(new Date(dn * DAY).getUTCMonth()); }
+  function nightFree(dn) { return dn >= today && !closedDay(dn) && !(booked[only] || {})[dn]; }
+  function canArrive(dn) { for (var i = 0; i < MIN; i++) if (!nightFree(dn + i)) return false; return !closedDay(dn + MIN); }
+  function lastDep(a) { var e = a; while (nightFree(e)) e++; return e; }
+  function longDay(dn) { return new Date(dn * DAY).toLocaleDateString(T[lang()].loc, { month: 'long', day: 'numeric', timeZone: 'UTC' }); }
+  function makePick() {
+    pick = document.createElement('div'); pick.className = 'avail__pick';
+    pickP = document.createElement('p'); pickP.setAttribute('aria-live', 'polite');
+    pickGo = document.createElement('a'); pickGo.className = 'btn btn--primary btn--solid';
+    pickX = document.createElement('button'); pickX.type = 'button'; pickX.className = 'avail__clear';
+    pickX.addEventListener('click', function () { pA = pD = null; note = ''; renderMonth(); var f = monthsEl.querySelector('button'); if (f) f.focus({ preventScroll: true }); });
+    pick.appendChild(pickP); pick.appendChild(pickGo); pick.appendChild(pickX); monthsEl.after(pick);
+    monthsEl.addEventListener('click', function (e) {
+      var b = e.target.closest('button[data-dn]'); if (!b) return;
+      choose(+b.getAttribute('data-dn')); renderMonth();
+      var f = monthsEl.querySelector('button[data-dn="' + b.getAttribute('data-dn') + '"]'); if (f) f.focus({ preventScroll: true });
+    });
+  }
+  function choose(dn) {
+    note = '';
+    if (pA !== null && pD === null && dn > pA) {
+      if (dn < pA + MIN) { note = 'min'; return; }
+      if (dn <= lastDep(pA)) { pD = dn; return; }
+      if (canArrive(dn)) { pA = dn; note = 'cross'; return; }
+    }
+    if (!canArrive(dn)) { note = 'gap'; if (pD !== null) pA = pD = null; return; }
+    pA = dn; pD = null;
+  }
+  function renderPick() {
+    var t = P[lang()], both = pA !== null && pD !== null;
+    pickP.textContent = (note ? t[note] + ' ' : '') + (both ? t.sum(longDay(pA), longDay(pD), pD - pA) : pA !== null ? t.arr(longDay(pA)) : t.start);
+    pickP.classList.toggle('is-set', both);
+    pickGo.hidden = !both; pickX.hidden = pA === null;
+    pickGo.textContent = t.go; pickX.textContent = t.x;
+    if (both) pickGo.href = 'index.html?apt=' + encodeURIComponent(only) + '&arr=' + isoOf(pA) + '&dep=' + isoOf(pD) + '#kalkulator';
+  }
   function renderMonth() {
     var L = T[lang()], M = months[mi], y = M[0], m = M[1], nd = M[2], bk = booked[only] || {}, i, d;
     var lead = (new Date(Date.UTC(y, m, 1)).getUTCDay() + 6) % 7;
@@ -130,8 +177,13 @@
         var cls = past ? 'is-past' : b ? 'is-booked' : lr ? 'is-free is-lm' : 'is-free';
         if (b && !past) cls += (i % 7 > 0 && d > 1 && dn > today && bk[dn - 1] ? '' : ' run-l') + (i % 7 < 6 && d < nd && bk[dn + 1] ? '' : ' run-r');
         if (dn === today) cls += ' is-today';
-        html += '<td class="' + cls + '">' + (lr
-          ? '<a href="' + esc(lmLink(only, dn, lr)) + '" aria-label="' + esc(L.lmA(only, dayLabel(m, d, y), lm.pct)) + '">' + d + '<small>−' + lm.pct + '%</small></a>'
+        // foglalt nap csak akkor kattintható, ha a kijelölt érkezéshez távozási nap lehet
+        var can = !past && (!b || (pA !== null && pD === null && dn >= pA + MIN && dn === lastDep(pA)));
+        var end = dn === pA ? 'a' : dn === pD ? 'd' : '';
+        if (end) cls += ' is-pick is-pick-' + end; else if (pD !== null && dn > pA && dn < pD) cls += ' is-in';
+        if (end === 'a' && pD !== null) cls += ' has-d';
+        html += '<td class="' + cls + '">' + (can || end
+          ? '<button type="button" data-dn="' + dn + '" aria-pressed="' + !!end + '" aria-label="' + esc(longDay(dn) + ', ' + (end ? P[lang()][end] : b ? L.booked : lr ? L.free + ', ' + L.lm + ' −' + lm.pct + '%' : L.free)) + '">' + d + (lr ? '<small>−' + lm.pct + '%</small>' : '') + '</button>'
           : '<span>' + d + '</span>' + (past ? '' : '<span class="sr-only"> ' + (b ? L.booked : L.free) + '</span>')) + '</td>';
       }
       if (i % 7 === 6) html += '</tr>';
@@ -141,6 +193,7 @@
     monthsEl.textContent = ''; monthsEl.appendChild(t); scroller = t;
     rangeEl.textContent = monthName(y, m);
     prevB.disabled = mi === 0; nextB.disabled = mi >= months.length - 1;
+    renderPick();
   }
 
   function render() {
@@ -194,7 +247,7 @@
         if (only) { var o = {}; o[only] = booked[only] || {}; booked = o; }
         apts = only ? [only] : ['Telihold', 'Félhold', 'Holdfény'];
         Object.keys(booked).forEach(function (n) { if (apts.indexOf(n) < 0) apts.push(n); });
-        if (only) listMonths();
+        if (only) { listMonths(); makePick(); }
         section.hidden = false;
         render();
       })
