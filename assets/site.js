@@ -147,13 +147,13 @@
   /* ---- ragadós alsó sáv (telefon) ----
      Determinisztikus: minden görgetésnél/átméretezésnél a tényleges pozíciókból számolja az állapotot (nincs eseménysorrend-függés).
      Látszik: a hero gombjai (ha van) már kigörgettek, vagy (hero nélküli oldalon) 400 px-nél lejjebb vagyunk.
-     Rejtve: kalkulátor / kapcsolat / lábléc a képernyőn, megnyitott menü vagy nagyító, alacsony (fekvő) nézet. */
+     Rejtve: apartmanoldal naptára / kalkulátor / kapcsolat / lábléc a képernyőn, megnyitott menü vagy nagyító, alacsony (fekvő) nézet. */
   (function () {
     var bar = document.getElementById('callbar'), header = document.querySelector('.site-header');
     if (!bar) return;
     var mq = window.matchMedia('(max-width: 600px)');
     var heroBtns = document.querySelector('.hero .btns');
-    var zones = ['#kalkulator', '#kapcsolat', '.site-footer'].map(function (q) { return document.querySelector(q); }).filter(Boolean);
+    var zones = ['[data-avail-only]', '#kalkulator', '#kapcsolat', '.site-footer'].map(function (q) { return document.querySelector(q); }).filter(Boolean);
     var raf = 0, shown = null;
     function calc() {
       raf = 0;
