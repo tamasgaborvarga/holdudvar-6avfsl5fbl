@@ -1593,9 +1593,9 @@ a, button, summary, select, label { touch-action: manipulation; }
 .calc__out { grid-column: 1 / -1 !important; border-left: 0; padding-left: 0; min-height: 0; display: grid; gap: var(--s3); }
 .calc__out:empty { display: none; }
 .calc__lbl { font-size: var(--fs-14); font-weight: 500; color: var(--ink); }
-.calc__nf, .calc__pets { display: grid; gap: 6px; align-content: start; }
+.calc__nf { display: grid; gap: 6px; align-content: start; }
 .calc__nf b { font-family: var(--display); font-weight: 600; font-size: var(--fs-24); line-height: 44px; color: var(--ink); font-variant-numeric: tabular-nums; }
-@container (min-width: 600px) { .calc__form { grid-template-columns: 1fr 1fr auto auto; } .calc__form > .field--full, .calc__form > .calc__step { grid-column: 1 / -1; } }
+@container (min-width: 600px) { .calc__form { grid-template-columns: 1fr 1fr auto; } .calc__form > .field--full, .calc__form > .calc__step { grid-column: 1 / -1; } }
 .qstep { display: inline-flex; align-items: center; width: max-content; border: 1px solid var(--field); border-radius: var(--r-btn); background: var(--field-bg, var(--bg)); }
 .qstep button, .qround button { appearance: none; width: 44px; height: 44px; border: 0; background: transparent; color: var(--ink); font: 500 20px/1 var(--sans); cursor: pointer; border-radius: 999px; }
 .qstep output, .qround output { min-width: 32px; text-align: center; font: 600 var(--fs-18)/1 var(--sans); color: var(--ink); font-variant-numeric: tabular-nums; }
@@ -1946,9 +1946,8 @@ a, button, summary, select, label { touch-action: manipulation; }
 .qbusy__f .inline-link { padding: 11px 0; }
 .qdet > summary { display: none; }
 .calc__apts legend.calc__step { margin-bottom: 12px; }
-.calc__nf, .calc__pets { gap: 8px; }
+.calc__nf { gap: 8px; }
 .calc__nf b { line-height: 48px; }
-.calc__pets .qstep { height: 48px; box-sizing: border-box; }
 .calc__sum { display: none; }
 @container (min-width: 1000px) {
   .calc__contact { max-width: none; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr); }
@@ -1984,7 +1983,7 @@ a, button, summary, select, label { touch-action: manipulation; }
   .calcbar .btn { flex: none; }
 }
 @media (max-width: 374px) {
-  .calc__form > .field:not(.calc__nf, .calc__pets) { grid-column: 1 / -1; }
+  .calc__form > .field:not(.calc__nf) { grid-column: 1 / -1; }
   .calc__form { grid-template-columns: minmax(0, 1fr) auto; }
   .calcbar b { font-size: var(--fs-18); white-space: nowrap; }
   .calcbar .btn { padding-inline: 14px; }
@@ -2078,3 +2077,10 @@ a, button, summary, select, label { touch-action: manipulation; }
   .nm-select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 }
 @media (min-width: 721px) and (max-width: 1023px) { .nm-select { max-width: 420px; } }
+
+/* Ajánlatkérő: súgósor az üzenet alatt; telefonon az éjszakák száma egy sorban */
+.calc__tip { margin: 8px 0 0; font-size: var(--fs-14); color: var(--muted); }
+@container (max-width: 599px) {
+  .calc__form > .calc__nf { grid-column: 1 / -1; display: flex; align-items: baseline; justify-content: space-between; }
+  .calc__nf b { line-height: 1.3; }
+}

@@ -34,7 +34,7 @@
 </script>
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/google-sans-latin.woff2" crossorigin>
 <link rel="stylesheet" href="assets/fonts.css?v=zs52">
-<link rel="stylesheet" href="assets/styles.css?v=zs62">
+<link rel="stylesheet" href="assets/styles.css?v=zs63">
 <link rel="preload" as="image" href="assets/img/homlokzat-1600.webp" imagesrcset="assets/img/homlokzat-480.webp 480w, assets/img/homlokzat-800.webp 800w, assets/img/homlokzat-1600.webp 1672w" imagesizes="(max-width: 960px) 100vw, 46vw">
 <script type="application/ld+json">
 {
@@ -477,12 +477,6 @@
             <span class="calc__lbl">Éjszaka</span>
             <b id="c-nights">–</b>
           </div>
-          <div class="field calc__pets">
-            <span class="calc__lbl" id="c-pets-l">Kisállat</span>
-            <div class="qstep" role="group" aria-labelledby="c-pets-l">
-              <button type="button" data-pets="-1" aria-label="Kevesebb kisállat">−</button><output id="c-pets" aria-live="polite">0</output><button type="button" data-pets="1" aria-label="Több kisállat">+</button>
-            </div>
-          </div>
           <fieldset class="calc__apts field--full">
             <legend class="calc__step">Apartmanok és vendégek <span class="opt">(több is választható)</span></legend>
             <div class="calc__aptlist" id="c-apts"></div>
@@ -504,7 +498,8 @@
           <input class="hp" id="f-website" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
           <div class="field field--full">
             <label for="f-message">Üzenet</label>
-            <textarea id="f-message" name="message" rows="5"></textarea>
+            <textarea id="f-message" name="message" rows="5" aria-describedby="f-message-tip"></textarea>
+            <p class="calc__tip" id="f-message-tip">Kisállattal érkezne? Írja meg az üzenetben.</p>
           </div>
           <div class="field field--full">
             <label class="check" for="f-consent">
@@ -756,6 +751,6 @@
 </dialog>
 <!-- NAGYITO:END -->
 
-<script src="assets/site.js?v=zs62" defer></script>
+<script src="assets/site.js?v=zs63" defer></script>
 </body>
 </html>

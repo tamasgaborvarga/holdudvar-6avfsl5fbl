@@ -22,7 +22,7 @@
 </script>
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/google-sans-latin.woff2" crossorigin>
 <link rel="stylesheet" href="assets/fonts.css?v=zs52">
-<link rel="stylesheet" href="assets/styles.css?v=zs62">
+<link rel="stylesheet" href="assets/styles.css?v=zs63">
 <link rel="preload" as="image" href="assets/img/homlokzat-1600.webp" imagesrcset="assets/img/homlokzat-480.webp 480w, assets/img/homlokzat-800.webp 800w, assets/img/homlokzat-1600.webp 1672w" imagesizes="(max-width: 960px) 100vw, 46vw">
 <script type="application/ld+json">
 {
@@ -329,12 +329,6 @@
             <span class="calc__lbl"><span lang="hu">Éjszaka</span><span lang="en">Nights</span></span>
             <b id="c-nights">–</b>
           </div>
-          <div class="field calc__pets">
-            <span class="calc__lbl" id="c-pets-l"><span lang="hu">Kisállat</span><span lang="en">Pets</span></span>
-            <div class="qstep" role="group" aria-labelledby="c-pets-l">
-              <button type="button" data-pets="-1" aria-label="Kevesebb kisállat" data-en-aria="Fewer pets">−</button><output id="c-pets" aria-live="polite">0</output><button type="button" data-pets="1" aria-label="Több kisállat" data-en-aria="More pets">+</button>
-            </div>
-          </div>
           <fieldset class="calc__apts field--full">
             <legend class="calc__step"><span lang="hu">Apartmanok és vendégek</span><span lang="en">Apartments and guests</span> <span class="opt"><span lang="hu">(több is választható)</span><span lang="en">(choose one or more)</span></span></legend>
             <div class="calc__aptlist" id="c-apts"></div>
@@ -356,7 +350,8 @@
           <input class="hp" id="f-website" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
           <div class="field field--full">
             <label for="f-message"><span lang="hu">Üzenet</span><span lang="en">Message</span></label>
-            <textarea id="f-message" name="message" rows="5"></textarea>
+            <textarea id="f-message" name="message" rows="5" aria-describedby="f-message-tip"></textarea>
+            <p class="calc__tip" id="f-message-tip"><span lang="hu">Kisállattal érkezne? Írja meg az üzenetben.</span><span lang="en">Bringing a pet? Please mention it in your message.</span></p>
           </div>
           <div class="field field--full">
             <label class="check" for="f-consent">
@@ -620,6 +615,6 @@
 </dialog>
 <!-- NAGYITO:END -->
 
-<script src="assets/site.js?v=zs62" defer></script>
+<script src="assets/site.js?v=zs63" defer></script>
 </body>
 </html>

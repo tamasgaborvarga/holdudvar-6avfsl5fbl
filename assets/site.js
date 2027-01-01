@@ -319,8 +319,8 @@
     };
     var cIn = document.getElementById('c-arrive'), cOut = document.getElementById('c-depart');
     var aptBox = document.getElementById('c-apts'), out = document.getElementById('c-out');
-    var nOut = document.getElementById('c-nights'), petOut = document.getElementById('c-pets');
-    var Q = { a: {}, pets: 0 };
+    var nOut = document.getElementById('c-nights');
+    var Q = { a: {} };
     var DAY = 864e5;
     var parse = function (v) { var p = v.split('-'); return new Date(+p[0], +p[1] - 1, +p[2]); };
     var iso = function (d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
@@ -340,7 +340,7 @@
         earlyB: function (p, d) { return 'Most foglalva ' + p + '% korai foglalási kedvezményt kap (érkezés előtt legalább ' + d + ' nappal).'; },
         direct: 'Közvetlenül velünk egyeztet, közvetítő nélkül.',
         dep: function (v) { return 'Foglaláskor 20% foglaló: ' + v + ', a többit a helyszínen fizeti.'; }, pay: 'Fizethet készpénzzel, átutalással vagy OTP SZÉP-kártyával.',
-        onsite: 'Külön, a helyszínen fizetendő', ifa: 'Idegenforgalmi adó', ifaW: function (p, n, v) { return p + ' fő × ' + n + ' éj × ' + v; }, pet: 'Kisállat', petW: function (p, n, v) { return p + ' × ' + n + ' éj × ' + v; },
+        onsite: 'Külön, a helyszínen fizetendő', ifa: 'Idegenforgalmi adó', ifaW: function (p, n, v) { return p + ' fő × ' + n + ' éj × ' + v; },
         loading: 'Árak betöltése…', none: 'Válasszon legalább egy apartmant.', pick: 'Válassza ki az érkezés és a távozás napját.',
         order: 'A távozás az érkezés utáni nap vagy később legyen.', past: 'Az érkezés nem lehet múltbeli nap.',
         min: function (n) { return 'Legalább ' + n + ' éjszakára fogadunk vendégeket.'; }, over: function (a, n, c) { return a + ': ' + n + ' vendég, a férőhely ' + c + ' fő.'; },
@@ -356,7 +356,7 @@
         earlyB: function (p, d) { return 'Book now and get ' + p + '% early booking discount (at least ' + d + ' days before arrival).'; },
         direct: 'You arrange everything directly with us, no middleman.',
         dep: function (v) { return '20% deposit when booking: ' + v + ', the rest is paid on site.'; }, pay: 'Pay by cash, bank transfer or OTP SZÉP card.',
-        onsite: 'Paid separately on site', ifa: 'Tourist tax', ifaW: function (p, n, v) { return p + ' × ' + n + ' nights × ' + v; }, pet: 'Pets', petW: function (p, n, v) { return p + ' × ' + n + ' nights × ' + v; },
+        onsite: 'Paid separately on site', ifa: 'Tourist tax', ifaW: function (p, n, v) { return p + ' × ' + n + ' nights × ' + v; },
         loading: 'Loading prices…', none: 'Choose at least one apartment.', pick: 'Choose your arrival and departure dates.',
         order: 'Departure must be at least one day after arrival.', past: 'Arrival cannot be in the past.',
         min: function (n) { return 'The minimum stay is ' + n + ' nights.'; }, over: function (a, n, c) { return a + ': ' + n + ' guests, it sleeps ' + c + '.'; },
@@ -372,7 +372,7 @@
         earlyB: function (p, d) { return 'Jetzt buchen und ' + p + ' % Frühbucherrabatt erhalten (mindestens ' + d + ' Tage vor Anreise).'; },
         direct: 'Sie vereinbaren alles direkt mit uns, ohne Vermittler.',
         dep: function (v) { return '20 % Anzahlung bei Buchung: ' + v + ', der Rest wird vor Ort bezahlt.'; }, pay: 'Zahlung bar, per Überweisung oder mit der OTP SZÉP-Karte.',
-        onsite: 'Separat vor Ort zu zahlen', ifa: 'Ortstaxe', ifaW: function (p, n, v) { return p + ' × ' + n + ' Nächte × ' + v; }, pet: 'Haustiere', petW: function (p, n, v) { return p + ' × ' + n + ' Nächte × ' + v; },
+        onsite: 'Separat vor Ort zu zahlen', ifa: 'Ortstaxe', ifaW: function (p, n, v) { return p + ' × ' + n + ' Nächte × ' + v; },
         loading: 'Preise werden geladen…', none: 'Bitte wählen Sie mindestens ein Apartment.', pick: 'Bitte wählen Sie An- und Abreisetag.',
         order: 'Die Abreise muss mindestens einen Tag nach der Anreise liegen.', past: 'Die Anreise kann nicht in der Vergangenheit liegen.',
         min: function (n) { return 'Der Mindestaufenthalt beträgt ' + n + ' Nächte.'; }, over: function (a, n, c) { return a + ': ' + n + ' Gäste, Platz für ' + c + '.'; },
@@ -463,9 +463,6 @@
       else return;
       if (t.getAttribute('data-act') === 'on') { renderApts(); var f = aptBox.querySelector('[data-apt="' + box.getAttribute('data-apt') + '"] input'); if (f) f.focus(); }
       renderCalc();
-    });
-    calc.querySelectorAll('[data-pets]').forEach(function (b) {
-      b.addEventListener('click', function () { Q.pets = Math.max(0, Math.min(4, Q.pets + +b.getAttribute('data-pets'))); petOut.textContent = Q.pets; renderCalc(); });
     });
 
     // szabad / foglalt címke a naptár nyilvános adatából (public_availability)
@@ -609,10 +606,8 @@
       if (ePct) ben.push(m.earlyB(ePct, ePct === R.e1p ? R.e1d : R.e2d));
       ben.push(m.dep(fmt(Math.round(total * 0.2))), m.pay);
       var ifaP = 0; list.forEach(function (x) { ifaP += x.ad + x.kids.filter(function (a) { return a >= R.ifaAge; }).length; });
-      var ifaT = ifaP * nights.length * R.ifa, petT = Q.pets * nights.length * R.pet, ons = '';
+      var ifaT = ifaP * nights.length * R.ifa, ons = '';
       if (R.ifa && ifaP) ons += '<li><span>' + m.ifa + '</span><span>' + m.ifaW(ifaP, nights.length, fmt(R.ifa)) + '</span><b>' + fmt(ifaT) + '</b></li>';
-      if (R.pet && Q.pets) ons += '<li><span>' + m.pet + '</span><span>' + m.petW(Q.pets, nights.length, fmt(R.pet)) + '</span><b>' + fmt(petT) + '</b></li>';
-      if (ifaT && petT) ons += '<li class="qons__t"><span>' + m.sum + '</span><span></span><b>' + fmt(ifaT + petT) + '</b></li>';
       var chips = BUSY ? list.map(function (x) { return '<span class="qchip is-free"><b>' + esc(x.name) + '</b> ' + m.free + '</span>'; }).join('') : '';
       if (ePct) chips += '<span class="qchip is-info"><b>' + m.earlyC(ePct) + '</b></span>';
       if (lmPct) chips += '<span class="qchip is-info"><b>' + m.lmC(lmPct) + '</b></span>';
@@ -666,15 +661,14 @@
       if (list.length && cIn.value && cOut.value && cOut.value > cIn.value && !last.block) {
         var n = nightsOf(cIn.value, cOut.value).length;
         var apts = list.map(function (x) { return x.name + (L === 'en' ? ' apartment: ' : L === 'de' ? ' Apartment: ' : ' apartman: ') + who(x) + (last.total && list.length > 1 ? ' – ' + fmt(last.sums[x.name]) : ''); });
-        var pets = Q.pets ? [(L === 'en' ? 'Pets: ' : L === 'de' ? 'Haustiere: ' : 'Kisállat: ') + Q.pets] : [];
         if (L === 'en') {
-          t = ['I would like to enquire about the following stay:', '', 'Dates: ' + range(cIn.value, cOut.value) + ' (' + n + ' nights)'].concat(apts, pets)
+          t = ['I would like to enquire about the following stay:', '', 'Dates: ' + range(cIn.value, cOut.value) + ' (' + n + ' nights)'].concat(apts)
             .concat(['Estimated price: ' + (last.total ? fmt(last.total) : 'please send an offer')].concat(last.saving ? [CT[L].msgSz + fmt(last.sz)] : []).concat(['', BUSY ? CT[L].ask : 'Could you let me know whether these dates are available?'])).join('\n');
         } else if (L === 'de') {
-          t = ['Ich möchte mich nach folgendem Aufenthalt erkundigen:', '', 'Zeitraum: ' + range(cIn.value, cOut.value) + ' (' + n + ' Nächte)'].concat(apts, pets)
+          t = ['Ich möchte mich nach folgendem Aufenthalt erkundigen:', '', 'Zeitraum: ' + range(cIn.value, cOut.value) + ' (' + n + ' Nächte)'].concat(apts)
             .concat(['Geschätzter Preis: ' + (last.total ? fmt(last.total) : 'bitte senden Sie mir ein Angebot')].concat(last.saving ? [CT[L].msgSz + fmt(last.sz)] : []).concat(['', BUSY ? CT[L].ask : 'Bitte teilen Sie mir mit, ob die Termine frei sind.'])).join('\n');
         } else {
-          t = ['Az alábbi időpontra szeretnék érdeklődni:', '', 'Időszak: ' + range(cIn.value, cOut.value) + ' (' + n + ' éjszaka)'].concat(apts, pets)
+          t = ['Az alábbi időpontra szeretnék érdeklődni:', '', 'Időszak: ' + range(cIn.value, cOut.value) + ' (' + n + ' éjszaka)'].concat(apts)
             .concat(['Becsült szállásdíj: ' + (last.total ? fmt(last.total) : 'ajánlatban kérem')].concat(last.saving ? [CT[L].msgSz + fmt(last.sz)] : []).concat(['', BUSY ? CT[L].ask : 'Kérem, jelezzék, hogy szabad-e az időpont.'])).join('\n');
         }
       }
@@ -744,7 +738,7 @@
     } else loaded = true;
     loaded = true;
     window.holdudvarCalc = function () {
-      return { list: chosen(), pets: Q.pets, arrive: cIn.value, depart: cOut.value, nights: last.nights, total: last.total, err: last.err, block: last.block };
+      return { list: chosen(), arrive: cIn.value, depart: cOut.value, nights: last.nights, total: last.total, err: last.err, block: last.block };
     };
   }
 
@@ -865,7 +859,6 @@
       });
       rows.push(
         'Vendégek összesen / Guests total: ' + c.list.reduce(function (s, x) { return s + x.ad + x.kids.length; }, 0),
-        'Kisállat / Pets: ' + (c.pets || 0),
         'Becsült szállásdíj Ft / Estimated price HUF: ' + (c.total ? c.total : 'ajánlatban / on request'),
         'Név / Name: ' + v('f-name'),
         'E-mail: ' + v('f-email'),
@@ -890,7 +883,7 @@
       var btn = form.querySelector('button[type="submit"]');
       if (btn) btn.disabled = true;
       st.textContent = m.sending;
-      fetch(FORM_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ name: v('f-name'), email: v('f-email'), subject: subj, body: body, lang: L, website: hp ? hp.value : '', calc: { arrive: c.arrive, depart: c.depart, pets: c.pets, list: (c.list || []).map(function (x) { return { name: x.name, ad: x.ad, kids: x.kids }; }) } }) })
+      fetch(FORM_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ name: v('f-name'), email: v('f-email'), subject: subj, body: body, lang: L, website: hp ? hp.value : '', calc: { arrive: c.arrive, depart: c.depart, pets: 0, list: (c.list || []).map(function (x) { return { name: x.name, ad: x.ad, kids: x.kids }; }) } }) })
         .then(function (r) { return r.json(); })
         .then(function (d) {
           if (!d || !d.ok) throw new Error((d && d.error) || 'fail');
