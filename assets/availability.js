@@ -135,11 +135,11 @@
   function longDay(dn) { return new Date(dn * DAY).toLocaleDateString(T[lang()].loc, { month: 'long', day: 'numeric', timeZone: 'UTC' }); }
   function makePick() {
     pick = document.createElement('div'); pick.className = 'avail__pick';
-    pickP = document.createElement('p'); pickP.setAttribute('aria-live', 'polite');
+    pickP = document.createElement('p'); pickP.className = 'avail__say'; pickP.setAttribute('aria-live', 'polite');
     pickGo = document.createElement('a'); pickGo.className = 'btn btn--primary btn--solid';
     pickX = document.createElement('button'); pickX.type = 'button'; pickX.className = 'avail__clear';
     pickX.addEventListener('click', function () { pA = pD = null; note = ''; renderMonth(); var f = monthsEl.querySelector('button'); if (f) f.focus({ preventScroll: true }); });
-    pick.appendChild(pickP); pick.appendChild(pickGo); pick.appendChild(pickX); monthsEl.after(pick);
+    monthsEl.before(pickP); pick.appendChild(pickGo); pick.appendChild(pickX); monthsEl.after(pick);
     monthsEl.addEventListener('click', function (e) {
       var b = e.target.closest('button[data-dn]'); if (!b) return;
       choose(+b.getAttribute('data-dn')); renderMonth();

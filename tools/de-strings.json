@@ -501,5 +501,9 @@
   "Size": "Wohnfläche",
   "40&nbsp;m²": "40&nbsp;m²",
   "38&nbsp;m²": "38&nbsp;m²",
-  "52&nbsp;m²": "52&nbsp;m²"
+  "52&nbsp;m²": "52&nbsp;m²",
+  "Price": "Preis",
+  "from HUF 25,000 per night for 2 guests": "für 2 Personen ab 25.000 HUF pro Nacht",
+  "from HUF 36,000 per night for 2 guests": "für 2 Personen ab 36.000 HUF pro Nacht",
+  "Monthly prices in the FAQ": "Monatspreise in den FAQ"
 }

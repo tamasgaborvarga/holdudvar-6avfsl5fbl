@@ -1,7 +1,7 @@
 """Külön oldal egy apartmannak (telihold.html). A tools/build_pages.py hívja, önállóan nem kell futtatni.
 
 Csak a főoldalon, a GYIK-ban és a CRM-ben már szereplő adatokból épül. Az ártáblát a build a kezdőlap
-price-fallback adatából tölti ki, élőben a site.js a CRM áraival frissíti (table[data-apt-prices]).
+price-fallback adatából tölti ki, élőben a site.js a CRM áraival frissíti ([data-apt-from]).
 """
 import json
 import re
@@ -56,52 +56,10 @@ def fact(icon, dt, dd):
             f'<dd>{bi(*dd)}</dd></div>')
 
 
-SHORT = {4: ("ápr.", "Apr"), 5: ("máj.", "May"), 6: ("jún.", "Jun"), 7: ("júl.", "Jul"), 8: ("aug.", "Aug"), 9: ("szept.", "Sep"), 10: ("okt.", "Oct")}
-
-
-def price_table(index, apt, guests):
-    """Sorok = szezonok, oszlopok = létszám; 3-nál több létszámnál fordítva, hogy telefonon is elférjen."""
+def from_price(index, apt):
+    """A legalacsonyabb kétfős ár a kezdőlap tartalék árlistájából; élőben a site.js a CRM-ből frissíti."""
     data = json.loads(re.search(r'id="price-fallback">(.*?)</script>', index, flags=re.S).group(1))
-    occ = data["rules"]["occ"]["privat"][apt]
-    by_month = {}
-    for r in data["rates"]:
-        if r["apartment"] == apt and r["channel"] == "privat":
-            for m in range(int(r["from"][5:7]), int(r["to"][5:7]) + 1):
-                base = int(r["price"])
-                by_month[m] = [base] + occ[str(base)]
-    groups = []
-    for m in sorted(by_month):
-        if groups and by_month[groups[-1][0]] == by_month[m]:
-            groups[-1].append(m)
-        else:
-            groups.append([m])
-
-    def season(g, names):
-        a, b = names[g[0]], names[g[-1]]
-        return (a[0].capitalize(), a[1]) if len(g) == 1 else (f"{a[0].capitalize()}–{b[0]}", f"{a[1]}–{b[1]}")
-
-    def cell(g, i):
-        v = f"{by_month[g[0]][i]:,}"
-        return f'<td role="cell" data-m="{",".join(map(str, g))}" data-g="{guests[i]}">{bi(v.replace(",", "&nbsp;"), v)}</td>'
-
-    def head(x):
-        return f'<th scope="col" role="columnheader">{x}</th>'
-
-    def row(label, cells):
-        return f'              <tr role="row"><th scope="row" role="rowheader">{label}</th>{cells}</tr>'
-
-    ppl = [bi(f"{n}&nbsp;fő", f"{n}&nbsp;guests") for n in guests]
-    if len(guests) <= 3:
-        heads, corner = "".join(map(head, ppl)), ("Szezon", "Season")
-        rows = [row(bi(*season(g, MONTHS)), "".join(cell(g, i) for i in range(len(guests)))) for g in groups]
-    else:
-        heads, corner = "".join(head(bi(*season(g, SHORT))) for g in groups), ("Létszám", "Guests")
-        rows = [row(ppl[i], "".join(cell(g, i) for g in groups)) for i in range(len(guests))]
-    return (f'''          <table class="ptable" role="table" data-apt-prices="{apt}">
-            <caption class="ptable__cap">{bi("Ft / éj, a teljes apartmanra", "HUF / night, for the whole apartment")}</caption>
-            <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader"><span class="sr-only">{bi(*corner)}</span></th>{heads}</tr></thead>
-            <tbody role="rowgroup">
-''' + "\n".join(rows) + "\n            </tbody>\n          </table>")
+    return min(int(r["price"]) for r in data["rates"] if r["apartment"] == apt and r["channel"] == "privat")
 
 
 def apartment_page(slug, index, naptar):
@@ -117,6 +75,8 @@ def apartment_page(slug, index, naptar):
     panel = naptar[naptar.index('<div class="avail__panel'):naptar.rindex("</div>\n  </section>")].rstrip()
     panel = panel.replace("data-avail>", f'data-avail data-avail-only="{name}">', 1)
     quote = f"index.html?apt={name}#kalkulator"
+    lo = f"{from_price(index, name):,}"
+    lo_hu, lo_en = lo.replace(",", "\u00a0"), lo
     others = []
     for o, (href, photo, cap, tag) in OTHERS.items():
         if o == name:
@@ -131,7 +91,7 @@ def apartment_page(slug, index, naptar):
       <div class="section__head apt-page__head reveal">
         <div class="apt-head"><h1 id="apt-h">{name}</h1><span class="apt-cap"><svg class="ic" aria-hidden="true"><use href="#i-users"/></svg>{bi(f"{A['cap']} fő", f"{A['cap']} guests")}</span></div>
         <p>{bi(*A["lead"])}</p>
-        <div class="btns"><a class="btn btn--primary btn--solid" href="{quote}">{bi("Ajánlatkérés erre az apartmanra", "Request a quote for this apartment")}</a><a class="btn btn--secondary" href="#szabad">{bi("Árak és szabad időpontok", "Prices and availability")}</a></div>
+        <div class="btns"><a class="btn btn--primary btn--solid" href="{quote}">{bi("Ajánlatkérés erre az apartmanra", "Request a quote for this apartment")}</a><a class="btn btn--secondary" href="#szabad">{bi("Szabad időpontok", "Availability")}</a></div>
       </div>
       <div class="gal-group reveal">
         <ul class="gal gal--apt gal--{len(photos)}">
@@ -174,9 +134,9 @@ def apartment_page(slug, index, naptar):
     <div class="wrap">
       <div class="apt-cols apt-cols--cal">
         <div class="reveal">
-          <h2 id="apt-price">{bi("Árak", "Prices")}</h2>
-{price_table(index, name, A["guests"])}
+          <h2 id="apt-price">{bi("Jó tudni", "Good to know")}</h2>
           <dl class="facts">
+            <div><dt class="dt-ic"><svg class="ic" aria-hidden="true"><use href="#i-home"/></svg>{bi("Ár", "Price")}</dt><dd><span data-apt-from="{name}">{bi(f"2 főre {lo_hu} Ft/éjtől", f"from HUF {lo_en} per night for 2 guests")}</span><br><a class="inline-link" href="gyik.html#arak">{bi("Árak havonta a GYIK-ben", "Monthly prices in the FAQ")}</a></dd></div>
 {fact("cal", ("Legalább", "Minimum"), ("2 éjszaka", "2 nights"))}
 {fact("star", ("Korai foglalás", "Early booking"), ("legalább 60&nbsp;nappal előre foglalva 5% kedvezmény", "5% off when you book at least 60&nbsp;days ahead"))}
 {fact("users", ("Gyermekek", "Children"), ("2&nbsp;éves korig ingyen, 3&nbsp;és&nbsp;5&nbsp;év között a&nbsp;további felnőtt felárának fele", "free up to age&nbsp;2; ages 3&nbsp;to&nbsp;5 pay half the&nbsp;extra-adult supplement"))}

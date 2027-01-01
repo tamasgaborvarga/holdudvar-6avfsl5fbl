@@ -2018,7 +2018,7 @@ a, button, summary, select, label { touch-action: manipulation; }
 .apt-cols { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s6) clamp(32px, 6vw, 96px); align-items: start; }
 .apt-cols > * { min-width: 0; }
 .apt-cols h2, #apt-next { font-size: var(--fs-32); letter-spacing: -0.02em; line-height: 1.14; margin-bottom: var(--s3); }
-.apt-cols .ptable + .facts { margin-top: var(--s4); }
+.apt-cols .facts .inline-link { display: inline-block; margin-top: 4px; }
 .apt-cols .facts dt.dt-ic { align-items: flex-start; padding-top: 2px; }
 .apt-cols .facts dt.dt-ic .ic { margin-top: 2px; }
 .apt-cols .facts dt.dt-ic + dd { align-self: start; }
@@ -2060,11 +2060,14 @@ a, button, summary, select, label { touch-action: manipulation; }
 .avail__cal .has-d::before { right: 0; border-top-right-radius: 0; border-bottom-right-radius: 0; }
 .avail__cal .is-pick-d::before { left: 0; border-top-left-radius: 0; border-bottom-left-radius: 0; }
 @media (hover: hover) { .avail__cal .is-free:not(.is-pick):not(.is-in):hover::before { background: #C6DBD2; } }
-.avail__pick { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2) var(--s3); min-height: 112px; align-content: flex-start; }
-.avail__pick p { flex: 1 0 100%; margin: 0; font-size: var(--fs-16); color: var(--ink-2); }
-.avail__pick p.is-set { font-weight: 600; color: var(--ink); }
+.avail__pick { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2) var(--s3); min-height: 48px; }
+.avail__say { margin: 0; font-size: var(--fs-16); line-height: 1.5; color: var(--ink); }
+@media (max-width: 720px) { .avail__say { min-height: 3em; } }
+.avail__say.is-set { font-weight: 600; }
 .avail__pick [hidden] { display: none; }
 .avail__clear { min-height: 44px; padding: 0 4px; border: 0; background: none; font: 500 var(--fs-16)/1 var(--sans); color: var(--accent); text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
 .avail__clear:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 [data-avail-only] .avail__sw--free { background: #DFEAE4; }
 @media (max-width: 720px) { .avail__cal td, .avail__cal button { height: 46px; } }
+#arak { scroll-margin-top: 110px; }
+@media (max-width: 860px) { .apt-cols--cal > :last-child { order: -1; } }

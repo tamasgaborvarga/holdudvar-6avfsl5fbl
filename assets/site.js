@@ -1352,28 +1352,18 @@
   init();
 })();
 
-/* Apartmanoldal ártáblája: a beépített árakat a CRM élő árai írják felül (public_prices), hiba esetén marad a beépített. */
+/* Apartmanoldal „-tól” ára: a beépített árat a CRM élő árai írják felül (public_prices), hiba esetén marad a beépített. */
 (function () {
-  var tb = document.querySelector('table[data-apt-prices]'), c = document.getElementById('avail-config');
-  if (!tb || !c || !window.fetch) return;
-  var cfg = JSON.parse(c.textContent), apt = tb.getAttribute('data-apt-prices'), L = document.documentElement.getAttribute('data-lang');
-  var fmt = function (n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, L === 'en' ? ',' : L === 'de' ? '.' : '\u00a0'); };
+  var el = document.querySelector('[data-apt-from]'), c = document.getElementById('avail-config');
+  if (!el || !c || !window.fetch) return;
+  var cfg = JSON.parse(c.textContent), apt = el.getAttribute('data-apt-from'), L = document.documentElement.getAttribute('data-lang');
   fetch(cfg.url + '/rest/v1/rpc/public_prices', { method: 'POST', headers: { apikey: cfg.key, Authorization: 'Bearer ' + cfg.key, 'Content-Type': 'application/json' }, body: JSON.stringify({ p_tenant: cfg.tenant }) })
     .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then(function (d) {
-      var occ = (((d.rules || {}).occ || {}).privat || {})[apt] || {};
-      var rates = (d.rates || []).filter(function (r) { return r.apartment === apt && r.channel === 'privat'; });
-      var yr = rates.map(function (r) { return r.from.slice(0, 4); }).sort()[0];
-      tb.querySelectorAll('td[data-m]').forEach(function (td) {
-        var ms = td.getAttribute('data-m').split(','), g = +td.getAttribute('data-g'), v = [];
-        ms.forEach(function (m) {
-          var day = yr + '-' + ('0' + m).slice(-2) + '-15';
-          rates.forEach(function (r) { if (r.from.slice(0, 10) <= day && day <= r.to.slice(0, 10)) v.push(g === 2 ? +r.price : +(occ[+r.price] || [])[g - 3]); });
-        });
-        if (v.length !== ms.length || v.some(function (x) { return !(x > 0); })) return;
-        var lo = Math.min.apply(null, v), hi = Math.max.apply(null, v);
-        td.textContent = lo === hi ? fmt(lo) : fmt(lo) + '–' + fmt(hi);
-      });
+      var v = (d.rates || []).filter(function (r) { return r.apartment === apt && r.channel === 'privat' && +r.price > 0; }).map(function (r) { return +r.price; });
+      if (!v.length) return;
+      var n = String(Math.min.apply(null, v)).replace(/\B(?=(\d{3})+(?!\d))/g, L === 'en' ? ',' : L === 'de' ? '.' : '\u00a0');
+      el.textContent = L === 'en' ? 'from HUF ' + n + ' per night for 2 guests' : L === 'de' ? 'für 2 Personen ab ' + n + ' HUF pro Nacht' : '2 főre ' + n + ' Ft/éjtől';
     }).catch(function () {});
 })();
 
