@@ -1338,16 +1338,28 @@
   // szűrés csoportra
   var box = fig.querySelector('.nm-chips');
   box.addEventListener('click', function (e) {
-    var b = e.target.closest('.nm-chip'); if (!b) return;
-    var g = b.getAttribute('data-g');
-    box.querySelectorAll('.nm-chip').forEach(function (c) { c.setAttribute('aria-pressed', c === b ? 'true' : 'false'); });
+    var b = e.target.closest('.nm-chip'); if (b) pickGroup(b.getAttribute('data-g'));
+  });
+  // telefonon és tableten a gombok helyett legördülő választó (a feliratok a gombokéi)
+  var sel = document.createElement('select'), pl = document.documentElement.getAttribute('data-lang');
+  sel.className = 'nm-select'; sel.setAttribute('aria-label', box.getAttribute('aria-label') || '');
+  box.querySelectorAll('.nm-chip').forEach(function (c) {
+    var g = c.getAttribute('data-g');
+    sel.add(new Option(g === '0' ? (pl === 'en' ? 'All categories' : pl === 'de' ? 'Alle Kategorien' : 'Minden kategória') : c.textContent.trim(), g));
+  });
+  sel.addEventListener('change', function () { pickGroup(sel.value); });
+  box.before(sel); box.classList.add('has-select');
+  function pickGroup(g) {
+    sel.value = g;
+    box.querySelectorAll('.nm-chip').forEach(function (c) { c.setAttribute('aria-pressed', c.getAttribute('data-g') === g ? 'true' : 'false'); });
     pins.forEach(function (el) { el.classList.toggle('is-off', g !== '0' && el.getAttribute('data-g') !== g); });
     document.querySelectorAll('.near__group[data-g]').forEach(function (el) {
       if (g === '0' || el.getAttribute('data-g') === g) el.removeAttribute('hidden'); else el.setAttribute('hidden', '');
     });
     hideCard();
     if (ready) layout();
-  });
+  }
+  pickGroup('0');
 
   init();
 })();

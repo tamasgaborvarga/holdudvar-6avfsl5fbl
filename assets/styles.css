@@ -2071,3 +2071,13 @@ a, button, summary, select, label { touch-action: manipulation; }
 @media (max-width: 720px) { .avail__cal td, .avail__cal button { height: 46px; } }
 
 @media (max-width: 860px) { .apt-cols--cal > :last-child { order: -1; } }
+
+/* Környék: telefonon és tableten legördülő választó a szűrőgombok helyett */
+.nm-select { display: none; }
+@media (max-width: 1023px) {
+  .nm-chips.has-select { display: none; }
+  .nm-select { display: block; width: 100%; height: 48px; margin-bottom: 12px; padding: 0 44px 0 16px; border: 1px solid var(--field); border-radius: var(--r-input); color: var(--ink); font: 500 var(--fs-16)/1.3 var(--sans); cursor: pointer;
+    -webkit-appearance: none; appearance: none; background: var(--bg) linear-gradient(45deg, transparent 50%, var(--ink-2) 50%) calc(100% - 22px) 21px / 6px 6px no-repeat; background-image: linear-gradient(45deg, transparent 50%, var(--ink-2) 50%), linear-gradient(135deg, var(--ink-2) 50%, transparent 50%); background-position: calc(100% - 22px) 21px, calc(100% - 16px) 21px; background-size: 6px 6px, 6px 6px; background-repeat: no-repeat; }
+  .nm-select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+}
+@media (min-width: 721px) and (max-width: 1023px) { .nm-select { max-width: 420px; } }
